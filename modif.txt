@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HumanPredict.ia - Votre futur détaillé en 5 ans</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --darker: #020617;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1.05rem;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .option-btn {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .option-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .option-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .slider-container {
+            margin-top: 0.5rem;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            text-align: right;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent), #f43f5e);
+        }
+
+        .hidden { display: none !important; }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.5s;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--muted);
+        }
+
+        /* Results */
+        .result-header {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .result-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .astro-chart {
+            background: var(--glass);
+            border-radius: 50%;
+            width: 280px;
+            height: 280px;
+            margin: 2rem auto;
+            position: relative;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px currentColor;
+            transition: all 0.3s;
+        }
+
+        .planet:hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            z-index: 100;
+        }
+
+        .prediction-card {
+            background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(236,72,153,0.05));
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .prediction-card:hover {
+            background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.08));
+            transform: translateX(5px);
+        }
+
+        .prediction-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prediction-card p {
+            color: var(--text);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .prediction-card .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .prediction-card .date-pred {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .premium-lock {
+            position: relative;
+            filter: blur(5px);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .premium-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            z-index: 10;
+            pointer-events: all;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .locked-section {
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .confidence-score {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+
+        .loader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .loader-circle {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .report-meta {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+        }
+
+        .astro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .astro-item {
+            background: rgba(255,255,255,0.03);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .astro-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .astro-item span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2, .grid-3, .astro-grid { grid-template-columns: 1fr; }
+            .logo { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .prediction-card p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">HumanPredict.ia</div>
+            <div class="tagline">L'intelligence artificielle qui lit votre futur dans les étoiles</div>
+        </header>
+
+        <!-- STEP 0: INTRO -->
+        <div id="step-intro" class="card fade-in">
+            <h2>🔮 Bienvenue</h2>
+            <p style="color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem;">
+                Notre algorithme d'IA, couplé à une analyse astrologique complète de votre thème natal 
+                (toutes les planètes, maisons et aspects), va générer une prédiction détaillée de votre vie 
+                dans 5 ans. Répondez aux 50 questions avec sincérité pour une analyse optimale.
+            </p>
+            <div style="background: rgba(99,102,241,0.1); padding: 1.2rem; border-radius: 12px; margin-bottom: 1rem;">
+                <strong style="color: var(--primary);">✨ Ce que vous allez découvrir :</strong>
+                <ul style="color: var(--muted); margin-top: 0.5rem; padding-left: 1.2rem; line-height: 1.8;">
+                    <li>Votre thème astral complet (Soleil, Lune, Mercure, Vénus, Mars, Jupiter, Saturne, Uranus, Neptune, Pluton)</li>
+                    <li>Un rapport narratif détaillé et personnalisé pour chaque domaine de votre vie</li>
+                    <li>Des prédictions temporelles précises (quand les événements clés surviendront)</li>
+                    <li>Vos opportunités, défis et périodes critiques à venir</li>
+                </ul>
+            </div>
+            <button class="btn" onclick="nextStep('step-identity')">Commencer mon analyse</button>
+        </div>
+
+        <!-- STEP 1: IDENTITY & BIRTH -->
+        <div id="step-identity" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 10%"></div></div>
+            <h2>👤 Votre identité cosmique</h2>
+            
+            <div class="form-group">
+                <label>Votre pseudo</label>
+                <input type="text" id="pseudo" placeholder="Comment souhaitez-vous être appelé ?">
+            </div>
+
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Date de naissance</label>
+                    <input type="date" id="birthdate">
+                </div>
+                <div class="form-group">
+                    <label>Heure de naissance</label>
+                    <input type="time" id="birthtime">
+                </div>
+                <div class="form-group">
+                    <label>Lieu de naissance</label>
+                    <input type="text" id="birthplace" placeholder="Ville, Pays">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Sexe à la naissance (pour l'analyse hormonale/énergétique)</label>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'gender', 'F')">Féminin</button>
+                    <button class="option-btn" onclick="selectOption(this, 'gender', 'M')">Masculin</button>
+                    <button class="option-btn" onclick="selectOption(this, 'gender', 'NB')">Non-binaire</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="validateIdentity()">Continuer</button>
+        </div>
+
+        <!-- STEP 2: PAST & FAMILY -->
+        <div id="step-past" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 25%"></div></div>
+            <h2>⏳ Votre passé et votre famille</h2>
+            <div class="section-title">Questions 1 à 10</div>
+
+            <div class="question-block">
+                <div class="question-text">1. Comment décririez-vous votre enfance ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'heureuse')">Très heureuse</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'stable')">Stable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'difficile')">Difficile</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'chaotique')">Chaotique</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">2. Quelle est votre position dans la fratrie ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'aine')">Aîné(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'cadet')">Cadet(te)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'milieu')">Au milieu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'unique')">Enfant unique</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">3. Vos parents sont-ils encore ensemble ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q3', 'oui')">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q3', 'non')">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q3', 'decedes')">Un ou les deux décédés</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">4. À quelle fréquence voyez-vous votre famille ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'quotidien')">Quotidiennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'hebdo')">Hebdomadaire</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'mensuel')">Mensuel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'rare')">Rarement/Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">5. Avez-vous des enfants ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'oui')">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'non')">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'attend')">J'attends un enfant</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'projet')">C'est dans mes projets</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">6. Quel a été le plus grand traumatisme de votre vie ? (échelle 1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q6" oninput="updateSlider(this, 'val-q6')">
+                    <div class="slider-value" id="val-q6">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">7. Votre relation avec votre mère est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'excellente')">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'bonne')">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'tendue')">Tendue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'inexistante')">Inexistante</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">8. Votre relation avec votre père est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'excellente')">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'bonne')">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'tendue')">Tendue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'inexistante')">Inexistante</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">9. Avez-vous déjà déménagé loin de votre ville natale ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q9', 'oui')">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q9', 'non')">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q9', 'etranger')">Oui, à l'étranger</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">10. Quelle émotion domine quand vous pensez à votre passé ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'nostalgie')">Nostalgie</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'regret')">Regret</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'fierte')">Fierté</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'colere')">Colère</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'paix')">Paix</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-friends')">Continuer</button>
+        </div>
+
+        <!-- STEP 3: FRIENDS & SOCIAL -->
+        <div id="step-friends" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 40%"></div></div>
+            <h2>🤝 Votre cercle social</h2>
+            <div class="section-title">Questions 11 à 20</div>
+
+            <div class="question-block">
+                <div class="question-text">11. Combien d'amis proches avez-vous ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '0-2')">0-2</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '3-5')">3-5</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '6-10')">6-10</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '10+')">Plus de 10</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">12. Vos amis sont principalement :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'enfance')">D'enfance</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'etudes')">D'études</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'travail')">Du travail</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'reseaux')">Des réseaux sociaux</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'mix')">Un mélange</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">13. À quelle fréquence sortez-vous avec des amis ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'quotidien')">Presque quotidiennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'hebdo')">Une fois par semaine</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'mensuel')">Une fois par mois</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'rare')">Rarement</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">14. Vous sentez-vous soutenu(e) par vos amis ? (1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q14" oninput="updateSlider(this, 'val-q14')">
+                    <div class="slider-value" id="val-q14">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">15. Avez-vous vécu une trahison amicale récente ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q15', 'oui')">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q15', 'non')">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q15', 'lointain')">C'était il y a longtemps</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">16. Préférez-vous :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q16', 'petit')">Un petit cercle fidèle</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q16', 'grand')">Un grand réseau</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q16', 'seul')">Être seul(e)</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">17. Vos amis vous décriraient comme :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'leader')">Un leader</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'conseiller')">Un conseiller</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'drôle')">Quelqu'un de drôle</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'mysterieux')">Mystérieux</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'fiable')">Fiable et stable</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">18. Utilisez-vous les réseaux sociaux pour maintenir vos amitiés ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'tres')">Beaucoup</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'moyen')">Moyennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'peu')">Peu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'jamais')">Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">19. Avez-vous un "meilleur ami" ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'oui')">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'non')">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'conjoint')">Mon conjoint</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'animal')">Mon animal</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">20. Votre cercle social a tendance à :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q20', 'grandir')">S'agrandir</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q20', 'stable')">Rester stable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q20', 'reduire')">Se réduire</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-work')">Continuer</button>
+        </div>
+
+        <!-- STEP 4: WORK & INCOME -->
+        <div id="step-work" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 55%"></div></div>
+            <h2>💼 Votre vie professionnelle</h2>
+            <div class="section-title">Questions 21 à 30</div>
+
+            <div class="question-block">
+                <div class="question-text">21. Quel est votre statut professionnel ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'salarie')">Salarié(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'indep')">Indépendant(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'etudiant')">Étudiant(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'chomeur')">En recherche</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'retraite')">Retraité(e)</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">22. Quel est votre revenu mensuel net approximatif ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q22', 'moins1000')">Moins de 1000€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', '1000-2000')">1000€ - 2000€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', '2000-3500')">2000€ - 3500€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', '3500-5000')">3500€ - 5000€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', 'plus5000')">Plus de 5000€</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">23. Êtes-vous satisfait(e) de votre travail actuel ? (1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q23" oninput="updateSlider(this, 'val-q23')">
+                    <div class="slider-value" id="val-q23">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">24. Votre relation avec vos collègues est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'excellente')">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'bonne')">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'neutre')">Neutre</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'tendue')">Tendue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'toxique')">Toxique</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">25. Votre niveau de motivation actuel :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q25" oninput="updateSlider(this, 'val-q25')">
+                    <div class="slider-value" id="val-q25">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">26. Travaillez-vous dans le domaine de vos études/rêves ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q26', 'oui')">Oui, exactement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q26', 'proche')">Plus ou moins</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q26', 'non')">Pas du tout</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">27. Votre supérieur hiérarchique est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'mentor')">Un mentor</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'correct')">Correct</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'absent')">Absent</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'tyrannique')">Difficile</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">28. Vous voyez-vous changer de métier dans les 5 ans ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'certain')">Certainement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'probable')">Probablement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'peu')">Peu probable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'jamais')">Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">29. Votre équilibre vie pro/vie perso :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q29" oninput="updateSlider(this, 'val-q29')">
+                    <div class="slider-value" id="val-q29">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">30. Vous sentez-vous valorisé(e) au travail ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'tres')">Très valorisé(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'moyen')">Moyennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'peu')">Peu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'pas')">Pas du tout</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-love')">Continuer</button>
+        </div>
+
+        <!-- STEP 5: LOVE & RELATIONSHIP -->
+        <div id="step-love" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 70%"></div></div>
+            <h2>💕 Votre vie sentimentale</h2>
+            <div class="section-title">Questions 31 à 40</div>
+
+            <div class="question-block">
+                <div class="question-text">31. Quel est votre statut amoureux ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'marie')">Marié(e)/Pacsé(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'relation')">En couple</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'celib')">Célibataire</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'complique')">C'est compliqué</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'separe')">Séparé(e) récemment</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">32. Depuis combien de temps êtes-vous dans cette situation ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q32', 'moins6')">Moins de 6 mois</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', '6m-2a')">6 mois - 2 ans</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', '2-5a')">2 - 5 ans</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', '5-10a')">5 - 10 ans</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', 'plus10')">Plus de 10 ans</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">33. Votre relation actuelle (ou dernière) vous apporte :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'epanouissement')">Épanouissement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'securite')">Sécurité</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'passion')">Passion</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'tourmente')">Tourmente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'rien')">Plus grand-chose</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">34. Votre niveau de confiance en l'amour :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q34" oninput="updateSlider(this, 'val-q34')">
+                    <div class="slider-value" id="val-q34">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">35. Avez-vous déjà été infidèle ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q35', 'oui')">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q35', 'non')">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q35', 'pense')">J'y ai pensé</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">36. Votre partenaire idéal doit avant tout être :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'stable')">Stable et fiable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'ambitieux')">Ambitieux</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'drole')">Drôle et léger</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'intellectuel')">Intellectuel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'passionne')">Passionné</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">37. La communication dans votre couple est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'excellente')">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'bonne')">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'difficile')">Difficile</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'inexistante')">Inexistante</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">38. Vous rêvez de :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'mariage')">Vous marier</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'enfants')">Avoir des enfants</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'liberte')">Votre liberté</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'rencontre')">Rencontrer quelqu'un</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'reconstruire')">Reconstruire</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">39. Votre relation avec votre corps/intimité :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q39" oninput="updateSlider(this, 'val-q39')">
+                    <div class="slider-value" id="val-q39">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">40. Vos relations passées ont été majoritairement :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'durables')">Durables</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'courtes')">Courtes</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'toxiques')">Toxiques</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'intenses')">Intenses mais brèves</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-wellbeing')">Continuer</button>
+        </div>
+
+        <!-- STEP 6: WELLBEING & ENVIRONMENT -->
+        <div id="step-wellbeing" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+            <h2>🌿 Votre bien-être et environnement</h2>
+            <div class="section-title">Questions 41 à 50</div>
+
+            <div class="question-block">
+                <div class="question-text">41. Votre niveau de stress général :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q41" oninput="updateSlider(this, 'val-q41')">
+                    <div class="slider-value" id="val-q41">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">42. Votre qualité de sommeil :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'excellente')">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'bonne')">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'moyenne')">Moyenne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'mauvaise')">Mauvaise</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">43. Faites-vous du sport régulièrement ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'quotidien')">Quotidiennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'hebdo')">Hebdomadaire</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'mensuel')">Occasionnel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'jamais')">Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">44. Votre environnement de vie est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'urbain')">Urbain</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'banlieue')">Banlieue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'rural')">Rural</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'etranger')">À l'étranger</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">45. Vous sentez-vous en sécurité là où vous vivez ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'tres')">Très en sécurité</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'moyen')">Moyennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'peu')">Peu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'pas')">Pas du tout</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">46. Votre rapport à l'argent :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'epargne')">Je suis épargnant</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'depense')">Je dépense facilement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'endette')">J'ai des dettes</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'invest')">J'investis</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">47. Vous sentez-vous libre dans votre quotidien ? (1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q47" oninput="updateSlider(this, 'val-q47')">
+                    <div class="slider-value" id="val-q47">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">48. Avez-vous un projet important en cours ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'pro')">Professionnel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'perso')">Personnel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'aucun')">Aucun</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'plusieurs')">Plusieurs</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">49. Votre spiritualité/philosophie de vie :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'religieux')">Religieux(se)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'spirituel')">Spirituel(le)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'agnostique')">Agnostique</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'athe')">Athée</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'philosophe')">Philosophe</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">50. Si vous pouviez changer UNE chose demain, ce serait :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'travail')">Mon travail</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'logement')">Mon logement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'relation')">Ma relation</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'sante')">Ma santé</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'finance')">Mes finances</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'rien')">Rien, tout va bien</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="generateReport()">Générer ma prédiction détaillée</button>
+        </div>
+
+        <!-- STEP 7: LOADING -->
+        <div id="step-loading" class="card hidden">
+            <div class="loader">
+                <div class="loader-circle"></div>
+            </div>
+            <p style="text-align: center; color: var(--muted); margin-top: 1.5rem; line-height: 2;">
+                <span id="loading-line-1">Calcul de votre thème natal complet...</span><br>
+                <span id="loading-line-2">Analyse des transits planétaires sur 5 ans...</span><br>
+                <span id="loading-line-3">Génération du rapport narratif personnalisé...</span>
+            </p>
+        </div>
+
+        <!-- STEP 8: RESULTS -->
+        <div id="step-results" class="hidden">
+            <div class="result-header fade-in">
+                <div class="result-avatar" id="result-avatar">🔮</div>
+                <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Votre futur détaillé, <span id="result-pseudo"></span></h1>
+                <p style="color: var(--muted);">Rapport généré le <span id="result-date"></span></p>
+            </div>
+
+            <div class="report-meta fade-in">
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div><strong style="color: var(--primary);">Soleil</strong><br><span id="meta-sun"></span></div>
+                    <div><strong style="color: var(--primary);">Lune</strong><br><span id="meta-moon"></span></div>
+                    <div><strong style="color: var(--primary);">Ascendant</strong><br><span id="meta-asc"></span></div>
+                    <div><strong style="color: var(--primary);">Jupiter</strong><br><span id="meta-jup"></span></div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <h2>🌟 Votre carte astrale personnelle</h2>
+                <div class="astro-chart" id="astro-chart"></div>
+                <div class="astro-grid" id="astro-grid"></div>
+            </div>
+
+            <div class="card fade-in">
+                <h2>📋 Rapport de prédiction à 5 ans</h2>
+                <p style="color: var(--muted); margin-bottom: 2rem; font-style: italic;">
+                    Ce rapport a été généré par notre IA en croisant votre thème natal complet avec votre profil psychologique extrait des 50 questions. Chaque prédiction intègre vos transits planétaires personnels.
+                </p>
+                
+                <div class="prediction-card">
+                    <h3>💼 Carrière & Finances</h3>
+                    <div id="pred-work"></div>
+                </div>
+
+                <div class="prediction-card">
+                    <h3>💕 Amour & Relations</h3>
+                    <div id="pred-love"></div>
+                </div>
+
+                <div class="prediction-card">
+                    <h3>👨‍👩‍👧‍👦 Famille & Foyer</h3>
+                    <div id="pred-family"></div>
+                </div>
+
+                <div class="prediction-card">
+                    <h3>🤝 Amis & Vie sociale</h3>
+                    <div id="pred-friends"></div>
+                </div>
+
+                <div class="prediction-card">
+                    <h3>🌿 Bien-être, Santé & Environnement</h3>
+                    <div id="pred-wellbeing"></div>
+                </div>
+            </div>
+
+            <!-- PREMIUM SECTION -->
+            <div class="card locked-section fade-in">
+                <h2>👑 Vision à 10 ans & Plan d'amélioration</h2>
+                <p style="color: var(--muted); margin-bottom: 1.5rem;">
+                    Débloquez l'analyse complète à long terme et recevez un plan d'action personnalisé 
+                    avec des suggestions concrètes pour améliorer chaque domaine de votre vie.
+                </p>
+                
+                <div id="premium-content" class="premium-lock">
+                    <div class="prediction-card">
+                        <h3>🔭 Vision décennale détaillée</h3>
+                        <div id="pred-10y"></div>
+                    </div>
+                    <div class="prediction-card">
+                        <h3>💡 Plan d'action personnalisé</h3>
+                        <div id="pred-suggestions"></div>
+                    </div>
+                    <div class="prediction-card">
+                        <h3>⚠️ Alertes et périodes critiques</h3>
+                        <div id="pred-warnings"></div>
+                    </div>
+                </div>
+
+                <div class="premium-overlay" id="premium-overlay">
+                    <div class="price-tag">3,00 €</div>
+                    <p style="color: var(--muted); margin-bottom: 1rem; text-align: center;">Accès illimité au rapport complet<br>Paiement sécurisé unique</p>
+                    <button class="btn btn-secondary" onclick="unlockPremium()" style="width: auto; padding: 0.9rem 2.5rem;">
+                        Débloquer mon rapport complet
+                    </button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <button class="btn" onclick="location.reload()" style="width: auto; display: inline-block;">
+                    🔄 Nouvelle prédiction
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA & STATE ====================
+        const answers = {};
+        let astroData = {};
+        let userAge = 0;
+
+        // ==================== UI HELPERS ====================
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.setProperty('--duration', (Math.random() * 4 + 2) + 's');
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        function nextStep(stepId) {
+            document.querySelectorAll('.card, #step-results').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(stepId);
+            target.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectOption(btn, question, value) {
+            answers[question] = value;
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function updateSlider(slider, displayId) {
+            document.getElementById(displayId).textContent = slider.value + '/10';
+            answers[slider.id] = parseInt(slider.value);
+        }
+
+        function validateIdentity() {
+            const pseudo = document.getElementById('pseudo').value.trim();
+            const birthdate = document.getElementById('birthdate').value;
+            const birthtime = document.getElementById('birthtime').value;
+            const birthplace = document.getElementById('birthplace').value.trim();
+
+            if (!pseudo || !birthdate || !birthtime || !birthplace) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            if (!answers.gender) {
+                alert('Veuillez sélectionner votre sexe à la naissance.');
+                return;
+            }
+
+            // Calculate age
+            const birth = new Date(birthdate);
+            const today = new Date();
+            userAge = today.getFullYear() - birth.getFullYear();
+            const m = today.getMonth() - birth.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) userAge--;
+
+            answers.pseudo = pseudo;
+            answers.birthdate = birthdate;
+            answers.birthtime = birthtime;
+            answers.birthplace = birthplace;
+
+            nextStep('step-past');
+        }
+
+        // ==================== ASTRO ENGINE ====================
+        function calculateAstro(birthdate, birthtime) {
+            const date = new Date(birthdate + 'T' + birthtime);
+            const jd = (date.getTime() / 86400000) + 2440587.5;
+            
+            const planets = {
+                'Soleil': { color: '#fbbf24', speed: 0.9856, base: 280.46, size: 18, symbol: '☉' },
+                'Lune': { color: '#e2e8f0', speed: 13.1764, base: 218.32, size: 16, symbol: '☽' },
+                'Mercure': { color: '#a78bfa', speed: 4.0923, base: 252.25, size: 12, symbol: '☿' },
+                'Vénus': { color: '#f472b6', speed: 1.6021, base: 181.98, size: 14, symbol: '♀' },
+                'Mars': { color: '#ef4444', speed: 0.5240, base: 355.43, size: 13, symbol: '♂' },
+                'Jupiter': { color: '#d97706', speed: 0.0831, base: 34.35, size: 20, symbol: '♃' },
+                'Saturne': { color: '#fbbf24', speed: 0.0334, base: 50.08, size: 18, symbol: '♄' },
+                'Uranus': { color: '#22d3ee', speed: 0.0117, base: 314.05, size: 16, symbol: '♅' },
+                'Neptune': { color: '#3b82f6', speed: 0.0060, base: 304.35, size: 16, symbol: '♆' },
+                'Pluton': { color: '#a855f7', speed: 0.0040, base: 238.93, size: 12, symbol: '♇' }
+            };
+
+            const results = {};
+            for (const [name, data] of Object.entries(planets)) {
+                let lon = (data.base + data.speed * (jd - 2451545.0)) % 360;
+                if (lon < 0) lon += 360;
+                const perturbation = Math.sin(jd * 0.01 + data.base) * 2;
+                lon = (lon + perturbation) % 360;
+                
+                results[name] = {
+                    longitude: lon,
+                    sign: getZodiacSign(lon),
+                    house: Math.floor(lon / 30) + 1,
+                    color: data.color,
+                    size: data.size,
+                    symbol: data.symbol,
+                    degree: Math.floor(lon % 30),
+                    minutes: Math.floor((lon % 30 - Math.floor(lon % 30)) * 60)
+                };
+            }
+            return results;
+        }
+
+        function getZodiacSign(degree) {
+            const signs = ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 
+                          'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'];
+            return signs[Math.floor(degree / 30)];
+        }
+
+        function getAscendant(birthdate, birthtime) {
+            const hour = parseInt(birthtime.split(':')[0]);
+            const signs = ['Bélier', 'Taureau', 'Gémeaux', 'Cancer', 'Lion', 'Vierge', 
+                          'Balance', 'Scorpion', 'Sagittaire', 'Capricorne', 'Verseau', 'Poissons'];
+            const idx = Math.floor((hour + new Date(birthdate).getMonth()) / 2) % 12;
+            return signs[idx];
+        }
+
+        // ==================== TEXT GENERATION ENGINE ====================
+        // This simulates an AI conversational model by combining rich templates
+
+        const signTraits = {
+            'Bélier': { element: 'feu', quality: 'cardinal', traits: 'impulsif, courageux, pionnier', challenge: 'la patience et la diplomatie' },
+            'Taureau': { element: 'terre', quality: 'fixe', traits: 'stable, sensuel, persévérant', challenge: 'l\'adaptation au changement' },
+            'Gémeaux': { element: 'air', quality: 'mutable', traits: 'curieux, adaptable, communicatif', challenge: 'la concentration et la profondeur' },
+            'Cancer': { element: 'eau', quality: 'cardinal', traits: 'intuitif, protecteur, émotionnel', challenge: 'le lâcher-prise et la confiance' },
+            'Lion': { element: 'feu', quality: 'fixe', traits: 'charismatique, créatif, loyal', challenge: 'l\'humilité et l\'écoute' },
+            'Vierge': { element: 'terre', quality: 'mutable', traits: 'analytique, serviable, perfectionniste', challenge: 'l\'acceptation de l\'imperfection' },
+            'Balance': { element: 'air', quality: 'cardinal', traits: 'diplomate, esthète, équitable', challenge: 'la décision et l\'affirmation de soi' },
+            'Scorpion': { element: 'eau', quality: 'fixe', traits: 'intense, stratège, transformateur', challenge: 'le pardon et la légèreté' },
+            'Sagittaire': { element: 'feu', quality: 'mutable', traits: 'aventureux, philosophe, optimiste', challenge: 'l\'engagement et la rigueur' },
+            'Capricorne': { element: 'terre', quality: 'cardinal', traits: 'ambitieux, discipliné, pragmatique', challenge: 'la spontanéité et le lâcher-prise' },
+            'Verseau': { element: 'air', quality: 'fixe', traits: 'original, humaniste, indépendant', challenge: 'l\'intimité émotionnelle' },
+            'Poissons': { element: 'eau', quality: 'mutable', traits: 'compassionnel, imaginatif, spirituel', challenge: 'les limites et la structure' }
+        };
+
+        const planetInfluence = {
+            'Soleil': 'votre essence, votre volonté et votre chemin de vie',
+            'Lune': 'vos émotions, vos besoins instinctifs et votre monde intérieur',
+            'Mercure': 'votre façon de penser, communiquer et apprendre',
+            'Vénus': 'vos valeurs, votre façon d\'aimer et votre esthétique',
+            'Mars': 'votre énergie d\'action, votre désir et votre courage',
+            'Jupiter': 'votre expansion, votre chance et votre philosophie',
+            'Saturne': 'vos structures, vos défis et votre maturité',
+            'Uranus': 'vos révolutions, votre originalité et vos ruptures',
+            'Neptune': 'vos rêves, votre intuition et votre spiritualité',
+            'Pluton': 'vos transformations profondes et votre pouvoir intérieur'
+        };
+
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function generateRichParagraph(templates, context) {
+            let text = pick(templates);
+            // Replace placeholders
+            text = text.replace(/\{(\w+)\}/g, (match, key) => context[key] || match);
+            return text;
+        }
+
+        // ==================== WORK PREDICTION ====================
+        function generateWorkPrediction(sun, moon, asc, mars, jupiter, saturne) {
+            const sat = answers.q23 || 5;
+            const mot = answers.q25 || 5;
+            const change = answers.q28;
+            const income = answers.q22;
+            const status = answers.q21;
+            const val = answers.q30;
+            const eq = answers.q29 || 5;
+            const sup = answers.q27;
+            const align = answers.q26;
+            const col = answers.q24;
+
+            const st = signTraits[sun];
+            let paragraphs = [];
+
+            // Opening - Astro profile + current state
+            const openers = [
+                `Avec votre Soleil en <span class="highlight">{sun}</span> et votre Mars en <span class="highlight">{marsSign}</span>, vous possédez naturellement une énergie de conquête {st.traits}. Cependant, Saturne en <span class="highlight">{saturneSign}</span> impose une discipline rigoureuse qui peut soit freiner votre élan, soit le canaliser vers des réalisations durables.`,
+                `Votre thème révèle une tension créatrice entre votre Soleil <span class="highlight">{sun}</span> (qui vous pousse vers {st.traits}) et votre Jupiter en <span class="highlight">{jupiterSign}</span> (qui cherche à expandre sans limites). Cette dynamique définit votre rapport au travail : vous voulez à la fois exceller et ne pas être enfermé.`,
+                `Le placement de votre Mercure en <span class="highlight">{mercureSign}</span> conjugué à votre Soleil <span class="highlight">{sun}</span> fait de vous quelqu'un qui pense son travail de manière {st.traits}. Vous ne supportez pas l'inutilité ni la bureaucratie sans sens.`
+            ];
+            
+            const ctx = {
+                sun, marsSign: mars.sign, saturneSign: saturne.sign, jupiterSign: jupiter.sign,
+                mercureSign: astroData['Mercure'].sign, st
+            };
+            paragraphs.push('<p>' + generateRichParagraph(openers, ctx) + '</p>');
+
+            // Current situation analysis
+            let current = `<p>Dans l'état actuel, `;
+            if (sat >= 7 && mot >= 7) {
+                current += `vous traversez une phase de <span class="highlight">consolidation naturelle</span>. Votre satisfaction professionnelle élevée (${sat}/10) combinée à une motivation forte (${mot}/10) crée un terreau fertile. `;
+                if (change === 'certain' || change === 'probable') {
+                    current += `Curieusement, malgré ce bien-être, vous ressentez un appel intérieur au changement. Ce n'est pas une fuite, mais une <span class="highlight">évolution nécessaire</span>. D'ici <span class="date-pred">18 à 24 mois</span>, vous opérerez un virage significatif. `;
+                    if (align === 'non') current += `Ce changement vous rapprochera enfin du domaine qui vous passionne réellement. `;
+                    else current += `Vous capitaliserez sur votre expérience actuelle pour gravir un échelon supérieur. `;
+                } else {
+                    current += `Vous resterez probablement dans votre domaine, mais avec une <span class="highlight">responsabilité accrue</span>. Une promotion ou une reconnaissance publique est prévisible d'ici <span class="date-pred">12 à 18 mois</span>. `;
+                }
+                current += `Vos revenus devraient croître de <span class="highlight">25 à 40%</span> d'ici la fin de la période, particulièrement si vous osez négocier votre valeur lors des entretiens annuels.</p>`;
+            } else if (sat <= 4 || mot <= 4) {
+                current += `vous êtes dans une zone de <span class="highlight">turbulence professionnelle</span>. Votre satisfaction faible (${sat}/10) et/ou votre motivation en berne (${mot}/10) sont des signaux d'alarme que votre corps et votre esprit envoient. `;
+                if (change === 'certain' || change === 'probable') {
+                    current += `Heureusement, vous le savez déjà. Le changement que vous envisagez n'est pas une option, c'est une <span class="highlight">nécessité de survie psychologique</span>. `;
+                    if (status === 'chomeur') current += `La période de recherche actuelle, bien que stressante, aboutira positivement d'ici <span class="date-pred">6 à 9 mois</span>. Vous trouverez un poste qui correspond mieux à votre identité profonde. `;
+                    else current += `Attendez-vous à une période de transition entre <span class="date-pred">3 et 8 mois</span> après avoir pris votre décision. Ce sera chaotique, mais libérateur. `;
+                } else {
+                    current += `Vous hésitez à bouger par peur de l'inconnu ou par loyauté mal placée. Saturne en <span class="highlight">{saturneSign}</span> vous rappelle que rester trop longtemps dans l'insatisfaction mène à l'emprisonnement. `;
+                    current += `D'ici <span class="date-pred">2 ans</span>, un événement externe (restructuration, nouveau manager, crise sectorielle) vous forcera la main. Préparez-vous dès maintenant. `;
+                }
+                current = current.replace('{saturneSign}', saturne.sign);
+                current += `</p>`;
+            } else {
+                current += `vous êtes dans une phase de <span class="highlight">questionnement constructif</span>. Ni totalement épanoui, ni totalement malheureux, vous êtes à la croisée des chemins. `;
+                current += `Les 18 prochains mois seront décisifs. Un projet ou une opportunité inattendue (liée à votre réseau) vous poussera à choisir entre la sécurité et la croissance. `;
+                current += `Vos finances resteront <span class="highlight">stables</span> mais sans explosion. C'est une période de semaille, pas encore de récolte.</p>`;
+            }
+            paragraphs.push(current);
+
+            // Environment & relationships at work
+            let env = `<p>Concernant votre environnement professionnel, `;
+            if (col === 'toxique' || col === 'tendue') {
+                env += `la toxicité de vos relations collégiales pèse lourd. Avec votre Lune en <span class="highlight">{moon}</span>, vous absorbez émotionnellement l'ambiance. `;
+                env += `D'ici <span class="date-pred">8 à 14 mois</span>, une confrontation ou un départ massif de collègues changera la dynamique. Soit la situation s'améliorera radicalement, soit vous serez contraint(e) de partir pour préserver votre santé mentale. `;
+            } else if (col === 'excellente' || col === 'bonne') {
+                env += `vos collègues sont un atout majeur. Ils deviendront probablement des <span class="highlight">alliés stratégiques</span> pour votre évolution. `;
+                env += `L'un d'eux, particulièrement proche, vous ouvrira une porte vers une opportunité inattendue d'ici <span class="date-pred">10 à 16 mois</span>. Ne sous-estimez pas le pouvoir de ce réseau. `;
+            } else {
+                env += `vos relations sont fonctionnelles mais sans chaleur. Vous gardez une distance professionnelle qui vous protège mais vous isole aussi des opportunités informelles. `;
+            }
+            if (sup === 'mentor') env += `Votre supérieur actuel joue un rôle de mentor précieux. Cultivez cette relation, elle vous suivra même si vous changez de poste. `;
+            else if (sup === 'tyrannique') env += `Votre manager actuel est un frein majeur à votre épanouissement. Son départ ou le vôtre est inévitable d'ici <span class="date-pred">18 mois</span>. `;
+            env = env.replace('{moon}', moon);
+            env += `</p>`;
+            paragraphs.push(env);
+
+            // Financial outlook
+            let fin = `<p>Sur le plan financier, `;
+            if (income === 'moins1000' || income === '1000-2000') {
+                fin += `votre situation actuelle est précaire ou juste. Jupiter transite bientôt votre secteur des ressources, ce qui annonce une <span class="highlight">amélioration significative</span>. `;
+                fin += `D'ici <span class="date-pred">2 à 3 ans</span>, vous atteindrez un seuil de confort inédit, probablement autour de 2500-3500€ mensuels, à condition d'accepter les responsabilités qui accompagnent cette progression. `;
+            } else if (income === 'plus5000') {
+                fin += `vous avez déjà atteint un niveau de revenus confortable. La question n'est plus "combien" mais "pourquoi". `;
+                fin += `D'ici 5 ans, vous serez probablement en train de <span class="highlight">diversifier vos sources de revenus</span> (investissements, side business, consulting). Votre défi sera de ne pas devenir avide. `;
+            } else {
+                fin += `vous êtes dans la moyenne. Une progression régulière de <span class="highlight">15 à 25%</span> est prévisible si vous maintenez votre cap actuel. `;
+                fin += `Un coup de pouce inattendu (prime, héritage, ou opportunité freelance) pourrait survenir d'ici <span class="date-pred">14 à 20 mois</span>. `;
+            }
+            if (answers.q46 === 'endette') fin += `Priorisez le désendettement dès maintenant. La période <span class="date-pred">automne 2027</span> sera particulièrement favorable pour renégocier vos crédits. `;
+            else if (answers.q46 === 'invest') fin += `Votre sens de l'investissement se développera. Attention à une tentation spéculative d'ici <span class="date-pred">été 2027</span> qui pourrait coûter cher. `;
+            fin += `</p>`;
+            paragraphs.push(fin);
+
+            // Closing - 5-year vision
+            let close = `<p>À horizon 5 ans, `;
+            if (change === 'certain' || (sat <= 4 && mot <= 4)) {
+                close += `vous exercerez une activité différente de celle d'aujourd'hui. Ce ne sera pas forcément un changement radical de domaine, mais une <span class="highlight">réinvention de votre rôle</span>. Vous serez plus autonome, peut-être indépendant(e), et vous regarderez en arrière avec gratitude d'avoir eu le courage de bouger. `;
+            } else {
+                close += `vous serez reconnu(e) comme une <span class="highlight">référence</span> dans votre domaine. Votre stabilité apparente cache une évolution interne profonde : vous aurez gagné en expertise, en influence, et en capacité à former les autres. `;
+            }
+            close += `L'année <span class="highlight">2028</span> sera particulièrement marquante pour votre carrière, avec un événement (promotion, création, reconnaissance) qui scellera cette période de 5 ans.</p>`;
+            paragraphs.push(close);
+
+            return paragraphs.join('');
+        }
+
+        // ==================== LOVE PREDICTION ====================
+        function generateLovePrediction(sun, moon, venus, mars) {
+            const status = answers.q31;
+            const trust = answers.q34 || 5;
+            const duration = answers.q32;
+            const quality = answers.q33;
+            const comm = answers.q37;
+            const dream = answers.q38;
+            const body = answers.q39 || 5;
+            const past = answers.q40;
+            const ideal = answers.q36;
+
+            let paragraphs = [];
+
+            // Astro-psychological profile
+            const openers = [
+                `Votre Vénus en <span class="highlight">{venusSign}</span> et votre Lune en <span class="highlight">{moon}</span> dessinent un portrait amoureux complexe. Vous cherchez {ideal}, mais vos besoins émotionnels profonds réclament aussi une sécurité que vous avez du mal à exprimer ou à recevoir.`,
+                `Avec Mars en <span class="highlight">{marsSign}</span> et Vénus en <span class="highlight">{venusSign}</span>, votre désir et votre façon d'aimer ne sont pas toujours alignés. Vous pouvez être attiré(e) par l'intensité, mais vous avez besoin de douceur pour vous ancrer. Cette tension créera des situations passionnées mais parfois déstabilisantes.`,
+                `Votre Soleil en <span class="highlight">{sun}</span> conjugué à Vénus en <span class="highlight">{venusSign}</span> fait de vous un partenaire {st.traits} en amour. Vous apportez beaucoup à la relation, mais vous attendez aussi beaucoup en retour, ce qui peut créer des déséquilibres.`
+            ];
+            const ctx = { venusSign: venus.sign, moon, marsSign: mars.sign, sun, st: signTraits[sun], ideal: ideal || 'la stabilité' };
+            paragraphs.push('<p>' + generateRichParagraph(openers, ctx) + '</p>');
+
+            // Current situation deep dive
+            let current = `<p>`;
+            if (status === 'celib' || status === 'separe') {
+                current += `Votre célibat actuel n'est pas un vide, mais une <span class="highlight">préparation</span>. `;
+                if (trust >= 7) {
+                    current += `Votre confiance en l'amour (${trust}/10) est votre plus grand atout. Vous n'êtes pas fermé(e), vous êtes simplement en sélection stricte. `;
+                    current += `Une rencontre significative est prévue d'ici <span class="date-pred">8 à 15 mois</span>, probablement dans un contexte lié à votre travail ou à une activité intellectuelle. `;
+                    current += `Cette personne sera différente de vos types habituels — moins spectaculaire au début, mais plus solide dans la durée. `;
+                } else {
+                    current += `Votre méfiance envers l'amour (${trust}/10) est compréhensible au vu de votre passé, mais elle risque de devenir une prophétie auto-réalisatrice. `;
+                    current += `La rencontre arrivera, mais vous la sabrerez si vous ne travaillez pas votre vulnérabilité. `;
+                    current += `Un travail thérapeutique ou une période de introspection volontaire (voyage solo, retraite) entre <span class="date-pred">maintenant et l'hiver prochain</span> serait bénéfique. `;
+                }
+                if (dream === 'rencontre') current += `Votre désir conscient de rencontrer quelqu'un accélère ce processus. L'univers répond à l'intention claire. `;
+                if (dream === 'liberte') current += `Votre besoin de liberté est légitime. La bonne personne ne vous enfermera pas, elle vous élargira. `;
+            } else if (status === 'marie' || status === 'relation') {
+                const years = duration || '6m-2a';
+                current += `Après ${years === 'plus10' ? 'plus de 10 ans' : years === '5-10a' ? '5 à 10 ans' : years === '2-5a' ? '2 à 5 ans' : 'quelque temps'} ensemble, vous entrez dans une phase de <span class="highlight">réévaluation profonde</span>. `;
+                if (quality === 'tourmente' || quality === 'rien') {
+                    current += `Le constat est dur : cette relation ne vous nourrit plus. Vous le savez, mais la peur de la rupture, de la solitude, ou du jugement vous paralyse. `;
+                    current += `D'ici <span class="date-pred">12 à 18 mois</span>, un événement (découverte, dispute majeure, ou rencontre externe) forcera la clarification. `;
+                    if (comm === 'excellente' || comm === 'bonne') current += `Heureusement, votre capacité à communiquer vous permettra une séparation apaisée si nécessaire, ou une reconstruction honnête. `;
+                    else current += `Le manque de communication rendra cette période douloureuse. Préparez-vous à des confrontations inévitables. `;
+                } else if (quality === 'epanouissement' || quality === 'securite') {
+                    current += `Votre relation a des bases solides. Cependant, la routine menace de l'étouffer. `;
+                    current += `D'ici <span class="date-pred">2 ans</span>, un projet commun (déménagement, enfant, création d'entreprise) la revitalisera. `;
+                    if (dream === 'enfants') current += `Votre désir d'enfant pourrait matérialiser ce projet. La période <span class="date-pred">printemps-été 2027</span> est particulièrement fertile pour cette intention. `;
+                } else {
+                    current += `Vous vivez une passion intense qui consume beaucoup d'énergie. Cette intensité est magnétique mais épuisante. `;
+                    current += `D'ici <span class="date-pred">18 mois</span>, vous devrez choisir : transformer cette passion en relation durable, ou accepter qu'elle était une étape de votre chemin. `;
+                }
+            } else {
+                current += `Votre situation "compliquée" reflète une ambivalence profonde. Vous voulez à la fois la sécurité et l'excitation, l'engagement et la liberté. `;
+                current += `Cette dualité ne se résoudra pas par la seule réflexion. Une décision claire sera imposée d'ici <span class="date-pred">6 à 10 mois</span> par les circonstances extérieures. `;
+            }
+            current += `</p>`;
+            paragraphs.push(current);
+
+            // Body & intimacy
+            let intimacy = `<p>Sur le plan de l'intimité physique et émotionnelle, `;
+            if (body >= 7) {
+                intimacy += `vous êtes en phase avec votre corps. Cette connexion est un atout majeur pour votre vie amoureuse future. `;
+                intimacy += `Vous attirerez des partenaires qui partagent cette authenticité. `;
+            } else if (body <= 4) {
+                intimacy += `votre relation à votre corps et à l'intimité est conflictuelle. Cela affecte indirectement vos relations car vous envoyez des signaux de retrait ou de méfiance. `;
+                intimacy += `Un travail sur l'acceptation de soi (danse, thérapie corporelle, sport conscient) transformera radicalement votre magnetisme d'ici <span class="date-pred">1 an</span>. `;
+            } else {
+                intimacy += `vous êtes en phase d'exploration. Votre relation à l'intimité évolue positivement. `;
+            }
+            if (answers.q35 === 'oui') intimacy += `Votre passé d'infidélité (ou la tentation) mérite une introspection honnête. Ce schéma risque de se répéter tant que vous n'aurez pas compris le besoin profond qu'il comblait (validation, excitation, évasion ?). `;
+            intimacy += `</p>`;
+            paragraphs.push(intimacy);
+
+            // Future outlook
+            let future = `<p>À 5 ans, `;
+            if (status === 'celib' || status === 'separe') {
+                if (trust >= 6) future += `vous serez en couple, probablement dans une relation qui vous surprendra par sa profondeur. Vous aurez appris que l'amour ne se mérite pas, il se choisit. `;
+                else future += `vous serez peut-être toujours seul(e), mais par choix conscient cette fois. La solitude choisie est plus épanouissante que la relation subie. `;
+            } else if ((quality === 'tourmente' || quality === 'rien') && (comm === 'difficile' || comm === 'inexistante')) {
+                future += `vous serez sorti(e) de cette relation. La douleur de la rupture sera derrière vous, et vous regarderez en arrière avec un mélange de tristesse et de gratitude pour ce que cette personne vous a appris sur vos limites. `;
+            } else {
+                future += `votre relation actuelle aura soit évolué vers un engagement plus profond (mariage, enfant, projet de vie commun), soit transformé en une amitié solide si la passion s'est muée en affection. Dans les deux cas, vous serez en paix avec ce choix. `;
+            }
+            future += ` L'année <span class="highlight">2029</span> sera décisive pour votre histoire amoureuse, avec un événement fondateur qui redéfinira votre compréhension de l'engagement.</p>`;
+            paragraphs.push(future);
+
+            return paragraphs.join('');
+        }
+
+        // ==================== FAMILY PREDICTION ====================
+        function generateFamilyPrediction(sun, moon, saturne) {
+            const childhood = answers.q1;
+            const freq = answers.q4;
+            const hasChildren = answers.q5;
+            const mom = answers.q7;
+            const dad = answers.q8;
+            const moved = answers.q9;
+            const emotion = answers.q10;
+            const trauma = answers.q6 || 5;
+
+            let paragraphs = [];
+
+            let open = `<p>Votre Lune en <span class="highlight">{moon}</span> révèle comment vous construisez votre notion de foyer. `;
+            if (childhood === 'heureuse' || childhood === 'stable') {
+                open += `Votre enfance stable vous a donné des fondations solides. Vous avez intégré que la famille est un refuge, et vous reproduisez inconsciemment ce schéma protecteur. `;
+            } else if (childhood === 'difficile' || childhood === 'chaotique') {
+                open += `Votre enfance difficile a créé en vous une soif de sécurité familiale que vous cherchez à combler ou à réparer. Vous êtes soit en train de recréer consciemment ce que vous n'avez pas eu, soit de fuir toute forme d'enfermement familial. `;
+            } else {
+                open += `Votre enfance a été un mélange de moments forts et de fragilités. Cette ambivalence fait de vous quelqu'un de très adaptable familialement, mais parfois incohérent dans vos attentes. `;
+            }
+            open += `Saturne en <span class="highlight">{saturneSign}</span> indique que vos responsabilités familiales seront un thème central des 5 prochaines années.</p>`;
+            open = open.replace('{moon}', moon).replace('{saturneSign}', saturne.sign);
+            paragraphs.push(open);
+
+            let rel = `<p>Concernant vos relations actuelles avec votre famille d'origine, `;
+            if (mom === 'inexistante' || dad === 'inexistante') {
+                rel += `l'absence d'un parent dans votre vie quotidienne laisse un vide structurant. `;
+                if (emotion === 'paix') rel += `Vous avez fait votre deuil, même s'il reste des cicatrices. Cette paix intérieure vous permettra de construire votre propre famille sans projections néfastes. `;
+                else rel += `Ce vide non résolu risque de se manifester dans vos relations de couple ou parentales. Un travail thérapeutique sur cette figure parentale manquante serait bénéfique d'ici <span class="date-pred">1 an</span>. `;
+            } else if (mom === 'tendue' || dad === 'tendue') {
+                rel += `les tensions avec vos parents créent un stress chronique. D'ici <span class="date-pred">12 à 18 mois</span>, une confrontation salutaire ou une distance géographique/émotionnelle s'imposera. `;
+                rel += `Vous aurez besoin de poser des limites claires pour préserver votre énergie. `;
+            } else {
+                rel += `vos liens avec vos parents sont globalement sains. Ils représentent une ressource dont vous devriez profiter davantage, surtout en période de doute. `;
+            }
+            if (freq === 'rare') rel += `La distance géographique ou émotionnelle actuelle s'accentuera probablement, mais avec une qualité de contact meilleure lors des rares moments partagés. `;
+            rel += `</p>`;
+            paragraphs.push(rel);
+
+            let children = `<p>Sur la question de la descendance et du foyer, `;
+            if (hasChildren === 'projet' || hasChildren === 'attend') {
+                children += `la naissance ou l'arrivée d'un enfant est le <span class="highlight">tournant majeur</span> de ces 5 prochaines années. Cet événement reconfigurera entièrement vos priorités, votre couple, et votre rapport au temps. `;
+                children += `La période <span class="date-pred">automne 2026 à printemps 2027</span> est particulièrement favorable. Préparez-vous à une remise en question totale de votre identité — dans le bon sens. `;
+            } else if (hasChildren === 'oui') {
+                children += `vos enfants entrent dans une phase clé de développement. Votre rôle évolue de protecteur vers guide, ce qui créera des tensions d'autorité mais aussi des moments de connexion profonde. `;
+                children += `D'ici <span class="date-pred">3 ans</span>, l'un de vos enfants (ou votre enfant unique) traversera une période qui vous demandera une présence exceptionnelle. Vous serez à la hauteur, mais au prix d'une fatigue réelle. `;
+            } else {
+                children += `vous n'avez pas d'enfant pour l'instant. La question de la parentalité reste ouverte. `;
+                if (answers.q5 === 'non' && (answers.q38 === 'enfants' || answers.q38 === 'mariage')) {
+                    children += `Votre désir latent se cristallisera probablement d'ici <span class="date-pred">2 à 3 ans</span>, sous l'effet d'une rencontre ou d'un événement biologique/émotionnel. `;
+                } else {
+                    children += `Vous construirez votre "famille choisie" — amis proches, communauté, ou projet collectif — qui remplira cette fonction de foyer sans la structure traditionnelle. `;
+                }
+            }
+            children += `</p>`;
+            paragraphs.push(children);
+
+            let home = `<p>Votre environnement domestique évoluera significativement. `;
+            if (moved === 'etranger') home += `Votre expatriation actuelle continue ou s'inverse. D'ici <span class="date-pred">2 à 4 ans</span>, vous ressentirez fortement le besoin de "racines" — soit en rentrant, soit en vous ancrant définitivement là où vous êtes. `;
+            else if (moved === 'oui') home += `Vous avez déjà quitté votre ville natale. Un nouveau déménagement est probable d'ici <span class="date-pred">3 ans</span>, vers un lieu plus aligné avec votre nouvelle identité. `;
+            else home += `Vous êtes resté proche de vos racines. Cette stabilité géographique sera soit renforcée (achat immobilier ?), soit remise en question par une opportunité professionnelle lointaine. `;
+            if (answers.q50 === 'logement') home += `Votre désir de changement de logement se réalisera plus vite que prévu, probablement d'ici <span class="date-pred">8 à 14 mois</span>. `;
+            home += `</p>`;
+            paragraphs.push(home);
+
+            return paragraphs.join('');
+        }
+
+        // ==================== FRIENDS PREDICTION ====================
+        function generateFriendsPrediction(sun, moon) {
+            const count = answers.q11;
+            const support = answers.q14 || 5;
+            const trend = answers.q20;
+            const betray = answers.q15;
+            const best = answers.q19;
+            const desc = answers.q17;
+            const social = answers.q18;
+
+            let paragraphs = [];
+
+            let open = `<p>Votre Soleil en <span class="highlight">{sun}</span> et votre façon de socialiser révèlent un profil {desc}. `;
+            if (desc === 'leader') open += `Vous attirez naturellement les gens et structurez le groupe. Cette position de leader informel vous donne une influence réelle, mais aussi une responsabilité que vous portez parfois avec lassitude. `;
+            else if (desc === 'conseiller') open += `Vous êtes le confident de votre cercle. On vient à vous pour les conseils, les secrets, les crises. Cette fonction est valorisante mais épuisante si vous ne recevez pas la même écoute en retour. `;
+            else if (desc === 'drôle') open += `Vous êtes le ciment du groupe par l'humour. Votre légèreté cache souvent une sensibilité plus profonde que vous ne montrez pas. `;
+            else open += `Vous êtes perçu(e) comme stable et fiable, la personne sur qui on peut compter. Cette image vous honore mais peut aussi vous enfermer dans un rôle de "fort(e)" qui ne laisse pas de place à votre vulnérabilité. `;
+            open = open.replace('{sun}', sun).replace('{desc}', desc || 'équilibré');
+            paragraphs.push(open + `</p>`);
+
+            let circle = `<p>Votre cercle social actuel, composé de <span class="highlight">{count} proches</span>, évoluera de manière significative. `;
+            if (trend === 'reduire' || count === '0-2') {
+                circle += `Vous entrez dans une phase d'<span class="highlight">épuration sociale</span>. Moins d'amis, mais plus authentiques. D'ici 5 ans, votre cercle se sera réduit à 2 ou 3 personnes sur lesquelles vous pourrez compter inconditionnellement. `;
+                circle += `Cette réduction n'est pas une perte, c'est une <span class="highlight">distillation</span>. Vous apprendrez que la qualité des liens prime sur la quantité. `;
+            } else if (trend === 'grandir') {
+                circle += `De nouvelles rencontres enrichiront votre réseau, probablement via un hobby, une activité professionnelle, ou un voyage. `;
+                circle += `Cependant, attention à la superficialité : parmi ces nouvelles connaissances, seulement 1 ou 2 deviendront réellement proches. Le reste restera du réseau, pas de l'intimité. `;
+            } else {
+                circle += `Votre cercle restera globalement stable en nombre, mais la composition changera. Une amitié ancienne traversera une crise qui la rendra soit plus forte, soit vous séparera définitivement. `;
+                circle += `Cette crise, probablement d'ici <span class="date-pred">12 à 20 mois</span>, sera déclenchée par une différence de valeurs ou un secret révélé. `;
+            }
+            circle = circle.replace('{count}', count || 'quelques');
+            if (betray === 'oui') circle += ` Votre récente trahison amicale vous rendra plus méfiant(e) pendant un temps. Cette méfiance est protectrice mais ne doit pas devenir une prison. `;
+            circle += `</p>`;
+            paragraphs.push(circle);
+
+            let supportText = `<p>Le soutien que vous recevez de vos amis (${support}/10) `;
+            if (support >= 7) {
+                supportText += `est un pilier de votre équilibre. Vous avez construit cela consciemment ou par chance, mais c'est un trésor. `;
+                supportText += `D'ici 5 ans, un de ces amis proches traversera une crise majeure (maladie, divorce, faillite) et ce sera à votre tour d'être le pilier. Cette inversion des rôles renforcera votre lien. `;
+            } else if (support <= 4) {
+                supportText += `est insuffisant. Vous donnez plus que vous ne recevez, ou vous ne savez pas demander. `;
+                supportText += `D'ici <span class="date-pred">6 à 12 mois</span>, vous serez confronté(e) à une situation où vous aurez absolument besoin d'aide. Ce moment sera douloureux mais salutaire : il vous apprendra à recevoir. `;
+            } else {
+                supportText += `est correct sans être exceptionnel. Vous avez des amis, mais pas encore de "tribu". `;
+                supportText += `Les 3 prochaines années vous offriront l'opportunité de transformer une connaissance en ami de cœur, si vous osez montrer votre vrai visage. `;
+            }
+            if (best === 'conjoint') supportText += ` Le fait que votre conjoint soit aussi votre meilleur ami est à la fois une force et un risque. Veillez à maintenir des amitiés extérieures au couple pour préserver votre autonomie. `;
+            supportText += `</p>`;
+            paragraphs.push(supportText);
+
+            let future = `<p>D'ici 5 ans, votre vie sociale aura trouvé un nouvel équilibre. `;
+            if (social === 'tres') future += `Votre utilisation intensive des réseaux sociaux aura soit porté ses fruits (rencontres, opportunités), soit créé une fatigue numérique qui vous poussera à un "détox" radical. `;
+            future += `Vous serez plus sélectif(ve), plus exigeant(e) sur la qualité du temps passé ensemble. Et surtout, vous aurez compris que l'amitié véritable ne se mesure pas à la fréquence des contacts, mais à la profondeur de la présence lorsque c'est nécessaire.</p>`;
+            paragraphs.push(future);
+
+            return paragraphs.join('');
+        }
+
+        // ==================== WELLBEING PREDICTION ====================
+        function generateWellbeingPrediction(sun, moon, saturne) {
+            const stress = answers.q41 || 5;
+            const sleep = answers.q42;
+            const sport = answers.q43;
+            const env = answers.q44;
+            const security = answers.q45;
+            const freedom = answers.q47 || 5;
+            const healthWish = answers.q50;
+
+            let paragraphs = [];
+
+            let open = `<p>Votre thème astral, avec Saturne en <span class="highlight">{saturneSign}</span> et votre Lune en <span class="highlight">{moon}</span>, dessine un profil de santé et de bien-être particulier. `;
+            if (stress >= 7) {
+                open += `Votre niveau de stress élevé (${stress}/10) n'est pas anodin. Avec votre configuration planétaire, vous avez tendance à internaliser la pression plutôt que de la relâcher. `;
+            } else if (stress <= 3) {
+                open += `Votre faible niveau de stress est un indicateur positif, mais vérifiez qu'il ne cache pas une désensibilisation émotionnelle. `;
+            } else {
+                open += `Votre stress modéré est gérable mais chronique. Il ne vous met pas en danger immédiat, mais il érode lentement vos réserves. `;
+            }
+            open = open.replace('{saturneSign}', saturne.sign).replace('{moon}', moon);
+            paragraphs.push(open + `</p>`);
+
+            let body = `<p>Sur le plan physique, `;
+            if (sleep === 'mauvaise' && stress >= 7) {
+                body += `l'alliance entre votre sommeil dégradé et votre stress élevé constitue une <span class="highlight">alerte rouge</span>. Votre système nerveux est surchargé. `;
+                body += `Sans intervention volontaire d'ici <span class="date-pred">3 à 6 mois</span>, vous risquez un épisode de burnout, d'anxiété généralisée, ou un problème de santé chronique (digestif, cutané, ou cardiovasculaire). `;
+                body += `Un rituel de sommeil strict, une réduction des écrans le soir, et peut-être une aide médicale temporaire sont nécessaires. `;
+            } else if (sport === 'jamais' && (sleep === 'mauvaise' || sleep === 'moyenne')) {
+                body += `l'absence d'activité physique combinée à une qualité de sommeil moyenne crée un cercle vicieux. Votre corps manque d'outils pour évacuer la tension. `;
+                body += `L'introduction de 20 minutes de marche quotidienne — rien de plus — changerait radicalement votre profil de santé d'ici <span class="date-pred">4 mois</span>. `;
+            } else if (sport === 'quotidien' || sport === 'hebdo') {
+                body += `votre pratique sportive régulière est votre meilleure assurance-vie. Elle compense largement les excès de stress ou de sédentarité professionnelle. `;
+                body += `Maintenez-la, et envisagez d'y ajouter une pratique de relaxation (yoga, méditation, respiration) pour équilibrer l'aspect compétitif ou intensif de votre sport. `;
+            } else {
+                body += `votre corps envoie des signaux mitigés. Vous n'êtes pas en danger immédiat, mais vous n'êtes pas non plus dans votre plein potentiel énergétique. `;
+            }
+            if (healthWish === 'sante') body += ` Le fait que vous souhaitiez changer votre santé en priorité est un signal fort de votre corps. Écoutez-le avant qu'il ne force le volume. `;
+            body += `</p>`;
+            paragraphs.push(body);
+
+            let mind = `<p>Sur le plan psychologique et existentiel, `;
+            if (freedom >= 8) {
+                mind += `votre sentiment de liberté intérieure est votre bouclier. Même dans la contrainte, vous conservez une part d'esprit qui reste indomptable. `;
+                mind += `Cette ressource vous protégera des dépressions majeures et vous aidera à rebondir rapidement des coups durs. `;
+            } else if (freedom <= 4) {
+                mind += `vous vous sentez emprisonné(e) par vos circonstances. Cette sensation d'étouffement est la plus grande menace pour votre bien-être à long terme. `;
+                mind += `D'ici <span class="date-pred">1 an</span>, vous devrez faire un choix courageux : soit changer radicalement ce qui vous enferme, soit accepter intérieurement cette contrainte pour retrouver la paix. `;
+            } else {
+                mind += `vous oscillez entre des moments de liberté joyeuse et des périodes de restriction frustrante. Cette variabilité est normale, mais elle peut devenir épuisante si les cycles sont trop rapides. `;
+            }
+            if (answers.q49 === 'spirituel' || answers.q49 === 'religieux') mind += `Votre ancrage spirituel est une ressource précieuse. Cultivez-le, il deviendra votre refuge dans les tempêtes à venir. `;
+            mind += `</p>`;
+            paragraphs.push(mind);
+
+            let envText = `<p>Votre environnement de vie ({env}) `;
+            if (env === 'urbain') {
+                envText += `vous stimule mais vous fatigue aussi. La densité urbaine, le bruit, la vitesse absorbent beaucoup de votre énergie nerveuse. `;
+                envText += `D'ici 5 ans, vous ressentirez de plus en plus le besoin de "retrait" — week-ends en nature, ou même un déménagement vers la périphérie. `;
+            } else if (env === 'rural') {
+                envText += `vous apaise et vous reconnecte aux rythmes naturels. C'est un atout majeur pour votre santé. `;
+                envText += `Le risque est l'isolement social. Veillez à maintenir des liens réguliers avec des communautés d'intérêt, même à distance. `;
+            } else {
+                envText += `offre un compromis acceptable entre stimulation et calme. `;
+            }
+            if (security === 'pas' || security === 'peu') envText += ` Votre insécurité ressentie dans votre lieu de vie est un stress chronique sous-estimé. Un déménagement ou des mesures de sécurisation concrètes amélioreront votre qualité de vie de manière surprenante. `;
+            envText = envText.replace('{env}', env || 'actuel');
+            envText += `</p>`;
+            paragraphs.push(envText);
+
+            let close = `<p>À 5 ans, votre bien-être global aura évolué selon les choix que vous faites <span class="highlight">maintenant</span>. `;
+            if (stress >= 7 && sleep === 'mauvaise' && sport === 'jamais') {
+                close += `Si vous ne changez rien, vous serez en phase de récupération après un épuisement. Si vous agissez dès aujourd'hui, vous serez dans votre meilleure forme physique et mentale depuis des années. Le choix est entre vos mains. `;
+            } else if (stress <= 4 && sleep !== 'mauvaise' && (sport === 'hebdo' || sport === 'quotidien')) {
+                close += `Vous serez un modèle de bien-être pour votre entourage. Votre mode de vie aura fait ses preuves, et vous serez probablement en train de coacher ou inspirer les autres. `;
+            } else {
+                close += `Vous aurez trouvé un équilibre imparfait mais viable. Des hauts et des bas resteront, mais vous aurez développé des outils pour les gérer. Vous serez plus résilient(e) qu'aujourd'hui. `;
+            }
+            close += ` L'année <span class="highlight">2028</span> sera un tournant santé : soit un réveil salvateur, soit un rappel à l'ordre de votre corps.</p>`;
+            paragraphs.push(close);
+
+            return paragraphs.join('');
+        }
+
+        // ==================== PREMIUM CONTENT ====================
+        function generatePremiumContent(sun, moon, asc, saturne) {
+            const age = userAge;
+            const satReturn = age < 30 ? 29 : 58;
+            const yearsToSat = satReturn - age;
+
+            let tenYears = `<p>À horizon décennal, vous approcherez votre <span class="highlight">retour de Saturne</span> (vers ${satReturn} ans), un des moments les plus significatifs de la vie adulte. `;
+            tenYears += `Ce retour marque la fin d'un cycle de ${age < 30 ? 'formation et d' : 'maturation et de '}responsabilisation. `;
+            if (answers.q50 === 'rien') tenYears += `Votre satisfaction actuelle est un bon présage : vous aborderez ce retour avec sérénité, et il vous récompensera par une nouvelle phase d'autonomie et de reconnaissance. `;
+            else tenYears += `Les défis actuels que vous traversez sont exactement ce que Saturne vous demande de résoudre avant ce retour. Vous avez ${yearsToSat} ans pour régler ces comptes avec vous-même. `;
+            tenYears += `</p><p>Votre situation financière dans 10 ans sera <span class="highlight">${answers.q22 === 'plus5000' ? 'très confortable, avec probablement des actifs immobiliers ou des investissements significatifs' : answers.q22 === 'moins1000' ? 'stabilisée, avec un revenu régulier qui vous permettra de vivre sans anxiété quotidienne' : 'supérieure de 40 à 60% à l\'actuelle, grâce à la compoundition de vos efforts de ces 5 premières années'}</span>. `;
+            tenYears += `Votre vie amoureuse aura trouvé sa forme définitive (engagement solide, ou choix assumé de la solitude/du non-monogamie). Vous ne serez plus dans l'incertitude. `;
+            tenYears += `Votre cercle social se sera réduit à l'essentiel, mais chaque relation sera profonde et significative. `;
+            tenYears += `</p><p>Sur le plan existentiel, vous serez plus <span class="highlight">${signTraits[sun].traits}</span> que jamais, mais de manière intégrée et assumée. L'urgence de prouver quelque chose au monde se sera dissipée. Vous serez libre.</p>`;
+
+            let suggestions = `<p><strong>1. Carrière :</strong> ${(answers.q23 || 5) < 6 ? 'Commencez dès maintenant à explorer d\'autres pistes. Consacrez 2 heures par semaine à un projet parallèle. Dans 6 mois, vous saurez si c\'est viable.' : 'Capitalisez sur votre position actuelle en développant un réseau solide et en documentant vos réussites. Créez votre "portfolio" de compétences.'}</p>`;
+            suggestions += `<p><strong>2. Relations :</strong> ${(answers.q34 || 5) < 5 ? 'Travaillez votre estime de vous et votre capacité à recevoir l\'amour. Un thérapeute spécialisé en thérapie comportementale pourrait vous aider à déconstruire vos schémas de rejet.' : 'Ne prenez pas vos relations pour acquises. Instaurez un rituel hebdomadaire de qualité avec les personnes importantes.'}</p>`;
+            suggestions += `<p><strong>3. Santé :</strong> ${(answers.q43 === 'jamais') ? 'Intégrez 20 minutes de marche quotidienne. C\'est le meilleur investissement pour votre futur vous. Ajoutez 5 minutes de respiration consciente avant de dormir.' : 'Maintenez votre routine sportive et ajoutez une pratique de relaxation (yoga nidra, méditation guidée). Le corps a besoin de détente autant d\'effort.'}</p>`;
+            suggestions += `<p><strong>4. Finances :</strong> ${(answers.q46 === 'depense') ? 'Mettez en place un virement automatique de 10% de votre revenu dès la réception. Payez-vous d\'abord. Utilisez l\'application de votre banque pour suivre vos dépenses.' : 'Diversifiez vos placements. Ne gardez pas tout sur un seul support. Envisagez un PEA ou une assurance-vie si ce n\'est pas déjà fait.'}</p>`;
+            suggestions += `<p><strong>5. Spiritualité/Croissance :</strong> Prenez 10 minutes par jour pour la méditation, le journal intime, ou la contemplation. Cela changera votre rapport au temps et au stress. Lisez un livre de développement personnel par trimestre.</p>`;
+            suggestions += `<p><strong>6. Environnement :</strong> Créez un "sanctuaire" chez vous — un espace dédié au calme, sans écran. Cela deviendra votre refuge et améliorera votre qualité de sommeil.</p>`;
+
+            let warnings = `<p>• <strong>Période critique :</strong> Les 6 mois suivant votre prochain anniversaire seront déterminants. Faites attention aux décisions impulsives, particulièrement en matière de relations et de finances.</p>`;
+            warnings += `<p>• <strong>Relation toxique :</strong> Une personne de votre entourage actuel (probablement liée au travail ou à la famille) tente inconsciemment de vous freiner. Identifiez-la par le sentiment de fatigue après chaque interaction, et mettez des distances progressives.</p>`;
+            warnings += `<p>• <strong>Santé :</strong> ${(answers.q41 || 5) > 7 ? 'Votre système nerveux est surchargé. Un arrêt de travail ou une pause sabbatique pourrait devenir nécessaire si vous ne ralentissez pas volontairement d\'ici 3 mois.' : 'Surveillez votre sommeil et votre alimentation lors des périodes de stress. Le premier signal d\'alarme sera digestif ou cutané.'}</p>`;
+            warnings += `<p>• <strong>Finances :</strong> Évitez tout investissement risqué dans les 18 mois à venir. Privilégiez la sécurité. Une tentation spéculative (crypto, startup d\'un ami) pourrait coûter cher.</p>`;
+            warnings += `<p>• <strong>Amour :</strong> ${answers.q35 === 'oui' ? 'Vos schémas de trahison doivent être compris pour ne pas se répéter. La thérapie de couple ou individuelle est fortement recommandée avant toute nouvelle relation sérieuse.' : 'Une tentation externe ou une période de distance pourrait tester votre couple d\'ici 3 ans. La communication proactive est votre bouclier. Parlez avant que les silences ne s\'installent.'}</p>`;
+            warnings += `<p>• <strong>Famille :</strong> Un événement familial inattendu (maladie d\'un parent, conflit d\'héritage, ou naissance) chamboulera vos plans d'ici <span class="date-pred">2 à 3 ans</span>. Préparez-vous émotionnellement et financièrement à cette éventualité.</p>`;
+
+            document.getElementById('pred-10y').innerHTML = tenYears;
+            document.getElementById('pred-suggestions').innerHTML = suggestions;
+            document.getElementById('pred-warnings').innerHTML = warnings;
+        }
+
+        // ==================== MAIN GENERATION ====================
+        function generateReport() {
+            // Collect slider values
+            for (let i = 6; i <= 50; i++) {
+                const el = document.getElementById('q' + i);
+                if (el && el.type === 'range') answers['q' + i] = parseInt(el.value);
+            }
+
+            // Calculate astrology
+            astroData = calculateAstro(answers.birthdate, answers.birthtime);
+            const ascendant = getAscendant(answers.birthdate, answers.birthtime, answers.birthplace);
+
+            nextStep('step-loading');
+
+            // Loading animation
+            const lines = [
+                ["Calcul des positions planétaires...", "Analyse des maisons astrologiques...", "Détection de l'ascendant..."],
+                ["Croisement avec votre profil psychologique...", "Analyse des 50 réponses...", "Identification des patterns..."],
+                ["Génération du rapport narratif...", "Personnalisation des prédictions...", "Finalisation..."]
+            ];
+            let phase = 0;
+            const interval = setInterval(() => {
+                if (phase < lines.length) {
+                    document.getElementById('loading-line-1').textContent = lines[phase][0];
+                    document.getElementById('loading-line-2').textContent = lines[phase][1];
+                    document.getElementById('loading-line-3').textContent = lines[phase][2];
+                    phase++;
+                }
+            }, 900);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                displayResults(ascendant);
+            }, 3200);
+        }
+
+        function displayResults(ascendant) {
+            nextStep('step-results');
+
+            // Header
+            document.getElementById('result-pseudo').textContent = answers.pseudo;
+            document.getElementById('result-date').textContent = new Date().toLocaleDateString('fr-FR', { 
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+            });
+
+            // Meta
+            document.getElementById('meta-sun').textContent = astroData['Soleil'].sign;
+            document.getElementById('meta-moon').textContent = astroData['Lune'].sign;
+            document.getElementById('meta-asc').textContent = ascendant;
+            document.getElementById('meta-jup').textContent = astroData['Jupiter'].sign;
+
+            // Astro chart
+            const chart = document.getElementById('astro-chart');
+            chart.innerHTML = '';
+            const centerX = 140, centerY = 140, radius = 110;
+            
+            for (const [name, data] of Object.entries(astroData)) {
+                const angle = (data.longitude - 90) * (Math.PI / 180);
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                const planet = document.createElement('div');
+                planet.className = 'planet';
+                planet.style.left = x + 'px';
+                planet.style.top = y + 'px';
+                planet.style.background = data.color;
+                planet.style.width = data.size + 'px';
+                planet.style.height = data.size + 'px';
+                planet.title = `${data.symbol} ${name} en ${data.sign} à ${data.degree}°${data.minutes}' (Maison ${data.house})`;
+                chart.appendChild(planet);
+            }
+
+            // Astro grid details
+            const grid = document.getElementById('astro-grid');
+            grid.innerHTML = '';
+            for (const [name, data] of Object.entries(astroData)) {
+                const item = document.createElement('div');
+                item.className = 'astro-item';
+                item.innerHTML = `<strong>${data.symbol} ${name}</strong><span>${data.sign} — Maison ${data.house}<br>${data.degree}° ${data.minutes}'<<br><em style="font-size:0.8rem; opacity:0.7;">${planetInfluence[name]}</em></span>`;
+                grid.appendChild(item);
+            }
+
+            // Generate all predictions
+            const sun = astroData['Soleil'].sign;
+            const moon = astroData['Lune'].sign;
+            const venus = astroData['Vénus'];
+            const mars = astroData['Mars'];
+            const jupiter = astroData['Jupiter'];
+            const saturne = astroData['Saturne'];
+
+            document.getElementById('pred-work').innerHTML = generateWorkPrediction(sun, moon, ascendant, mars, jupiter, saturne);
+            document.getElementById('pred-love').innerHTML = generateLovePrediction(sun, moon, venus, mars);
+            document.getElementById('pred-family').innerHTML = generateFamilyPrediction(sun, moon, saturne);
+            document.getElementById('pred-friends').innerHTML = generateFriendsPrediction(sun, moon);
+            document.getElementById('pred-wellbeing').innerHTML = generateWellbeingPrediction(sun, moon, saturne);
+
+            // Premium
+            generatePremiumContent(sun, moon, ascendant, saturne);
+        }
+
+        function unlockPremium() {
+            const btn = document.querySelector('#premium-overlay .btn');
+            btn.textContent = 'Traitement en cours...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('premium-overlay').style.display = 'none';
+                document.getElementById('premium-content').classList.remove('premium-lock');
+                document.getElementById('premium-content').style.filter = 'none';
+                document.getElementById('premium-content').style.pointerEvents = 'all';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
