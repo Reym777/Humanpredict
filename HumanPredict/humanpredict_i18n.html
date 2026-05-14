@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HumanPredict.ia - Your Future in 5 Years</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6366f1; --secondary: #8b5cf6; --accent: #ec4899;
+            --dark: #0f172a; --darker: #020617; --glass: rgba(255,255,255,0.05);
+            --text: #e2e8f0; --muted: #94a3b8;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--darker); color: var(--text); min-height: 100vh;
+            overflow-x: hidden; line-height: 1.6;
+        }
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--duration) ease-in-out infinite; }
+        @keyframes twinkle { 0%,100% { opacity: 0.2; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
+        .container { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 2rem; }
+        header { text-align: center; padding: 2rem 0; }
+        .logo { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
+        .tagline { color: var(--muted); font-size: 1.1rem; }
+        .lang-selector { position: fixed; top: 1rem; right: 1rem; z-index: 1000; display: flex; gap: 0.5rem; background: rgba(15,23,42,0.8); padding: 0.5rem; border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .lang-btn { padding: 0.4rem 0.8rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--muted); border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; }
+        .lang-btn:hover, .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .card { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2.5rem; margin-bottom: 1.5rem; transition: all 0.3s; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(99,102,241,0.1); }
+        h2 { color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+        input, select, textarea { width: 100%; padding: 0.9rem 1.2rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--text); font-size: 1rem; transition: all 0.3s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: rgba(255,255,255,0.08); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+        .question-block { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .question-block:last-child { border-bottom: none; }
+        .question-text { font-weight: 600; margin-bottom: 1rem; color: var(--text); font-size: 1.05rem; }
+        .options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .option-btn { padding: 0.6rem 1.2rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; color: var(--muted); cursor: pointer; transition: all 0.3s; font-size: 0.9rem; }
+        .option-btn:hover { background: rgba(99,102,241,0.2); border-color: var(--primary); color: var(--text); }
+        .option-btn.selected { background: var(--primary); color: white; border-color: var(--primary); }
+        .slider-container { margin-top: 0.5rem; }
+        input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; outline: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; background: var(--primary); border-radius: 50%; cursor: pointer; }
+        .slider-value { text-align: right; color: var(--primary); font-weight: 600; margin-top: 0.3rem; }
+        .btn { display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 1rem; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99,102,241,0.3); }
+        .btn-secondary { background: linear-gradient(135deg, var(--accent), #f43f5e); }
+        .hidden { display: none !important; }
+        .progress-bar { width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.5s; border-radius: 2px; }
+        .section-title { text-align: center; margin-bottom: 2rem; color: var(--muted); }
+        .result-header { text-align: center; padding: 2rem 0; }
+        .result-avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 1.5rem; box-shadow: 0 0 40px rgba(99,102,241,0.4); }
+        .astro-chart { background: var(--glass); border-radius: 50%; width: 280px; height: 280px; margin: 2rem auto; position: relative; border: 2px solid rgba(99,102,241,0.3); box-shadow: 0 0 30px rgba(99,102,241,0.1); }
+        .planet { position: absolute; border-radius: 50%; transform: translate(-50%,-50%); box-shadow: 0 0 15px currentColor; transition: all 0.3s; }
+        .planet:hover { transform: translate(-50%,-50%) scale(1.5); z-index: 100; }
+        .prediction-card { background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(236,72,153,0.05)); border-left: 4px solid var(--primary); padding: 2rem; border-radius: 0 16px 16px 0; margin-bottom: 1.5rem; transition: all 0.3s; }
+        .prediction-card:hover { background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.08)); transform: translateX(5px); }
+        .prediction-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+        .prediction-card p { color: var(--text); line-height: 1.9; font-size: 1.05rem; text-align: justify; }
+        .prediction-card .highlight { color: var(--accent); font-weight: 600; }
+        .prediction-card .date-pred { display: inline-block; background: rgba(99,102,241,0.15); color: var(--primary); padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+        .premium-lock { position: relative; filter: blur(5px); user-select: none; pointer-events: none; }
+        .premium-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15,23,42,0.85); backdrop-filter: blur(8px); border-radius: 16px; z-index: 10; pointer-events: all; }
+        .price-tag { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; }
+        .locked-section { position: relative; margin-top: 2rem; }
+        .report-meta { text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px; }
+        .astro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+        .astro-item { background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 10px; border-left: 3px solid var(--primary); }
+        .astro-item strong { color: var(--primary); display: block; margin-bottom: 0.3rem; }
+        .astro-item span { color: var(--muted); font-size: 0.9rem; }
+        .loader { display: flex; justify-content: center; align-items: center; height: 200px; }
+        .loader-circle { width: 60px; height: 60px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .timeline { display: flex; justify-content: space-between; margin: 2rem 0; position: relative; }
+        .timeline::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.1); }
+        .timeline-point { width: 40px; height: 40px; border-radius: 50%; background: var(--glass); border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; position: relative; z-index: 2; }
+        .timeline-point.active { background: var(--primary); }
+        @media (max-width: 600px) { .grid-2, .grid-3, .astro-grid { grid-template-columns: 1fr; } .logo { font-size: 2rem; } .container { padding: 1rem; } .card { padding: 1.5rem; } .lang-selector { flex-wrap: wrap; justify-content: center; top: 0.5rem; right: 0.5rem; left: 0.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="lang-selector">
+        <button class="lang-btn active" onclick="setLanguage('fr')" data-lang="fr">FR</button>
+        <button class="lang-btn" onclick="setLanguage('en')" data-lang="en">EN</button>
+        <button class="lang-btn" onclick="setLanguage('es')" data-lang="es">ES</button>
+        <button class="lang-btn" onclick="setLanguage('it')" data-lang="it">IT</button>
+        <button class="lang-btn" onclick="setLanguage('de')" data-lang="de">DE</button>
+        <button class="lang-btn" onclick="setLanguage('ru')" data-lang="ru">RU</button>
+        <button class="lang-btn" onclick="setLanguage('zh')" data-lang="zh">中文</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">HumanPredict.ia</div>
+            <div class="tagline" data-i18n="tagline">L'intelligence artificielle qui lit votre futur dans les etoiles</div>
+        </header>
+
+        <!-- STEP 0: INTRO -->
+        <div id="step-intro" class="card fade-in">
+            <h2 data-i18n="welcome_title">🔮 Bienvenue</h2>
+            <p style="color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem;" data-i18n="welcome_desc">
+                Notre algorithme d'IA, couple a une analyse astrologique complete de votre theme natal 
+                (toutes les planetes, maisons et aspects), va generer une prediction detaillee de votre vie 
+                dans 5 ans. Repondez aux 50 questions avec sincerite pour une analyse optimale.
+            </p>
+            <div style="background: rgba(99,102,241,0.1); padding: 1.2rem; border-radius: 12px; margin-bottom: 1rem;">
+                <strong style="color: var(--primary);" data-i18n="discover_title">✨ Ce que vous allez decouvrir :</strong>
+                <ul style="color: var(--muted); margin-top: 0.5rem; padding-left: 1.2rem; line-height: 1.8;">
+                    <li data-i18n="discover_1">Votre theme astral complet (Soleil, Lune, Mercure, Venus, Mars, Jupiter, Saturne, Uranus, Neptune, Pluton)</li>
+                    <li data-i18n="discover_2">Un rapport narratif detaille et personnalise pour chaque domaine de votre vie</li>
+                    <li data-i18n="discover_3">Des predictions temporelles precises (quand les evenements cles surviendront)</li>
+                    <li data-i18n="discover_4">Vos opportunites, defis et periodes critiques a venir</li>
+                </ul>
+            </div>
+            <button class="btn" onclick="nextStep('step-identity')" data-i18n="btn_start">Commencer mon analyse</button>
+        </div>
+
+        <!-- STEP 1: IDENTITY -->
+        <div id="step-identity" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 10%"></div></div>
+            <h2 data-i18n="identity_title">👤 Votre identite cosmique</h2>
+            <div class="form-group">
+                <label data-i18n="label_pseudo">Votre pseudo</label>
+                <input type="text" id="pseudo" placeholder="Comment souhaitez-vous etre appele ?" data-i18n-placeholder="ph_pseudo">
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label data-i18n="label_birthdate">Date de naissance</label>
+                    <input type="date" id="birthdate">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_birthtime">Heure de naissance</label>
+                    <input type="time" id="birthtime">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_birthplace">Lieu de naissance</label>
+                    <input type="text" id="birthplace" placeholder="Ville, Pays" data-i18n-placeholder="ph_birthplace">
+                </div>
+            </div>
+            <div class="form-group">
+                <label data-i18n="label_gender">Sexe a la naissance (pour l'analyse energetique)</label>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'gender', 'F')" data-i18n="opt_female">Feminin</button>
+                    <button class="option-btn" onclick="selectOption(this, 'gender', 'M')" data-i18n="opt_male">Masculin</button>
+                    <button class="option-btn" onclick="selectOption(this, 'gender', 'NB')" data-i18n="opt_nb">Non-binaire</button>
+                </div>
+            </div>
+            <button class="btn" onclick="validateIdentity()" data-i18n="btn_continue">Continuer</button>
+        </div>
+
+        <!-- STEP 2: PAST & FAMILY -->
+        <div id="step-past" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 25%"></div></div>
+            <h2 data-i18n="past_title">⏳ Votre passe et votre famille</h2>
+            <div class="section-title" data-i18n="q_range_1_10">Questions 1 a 10</div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q1">1. Comment decririez-vous votre enfance ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'heureuse')" data-i18n="q1_opt1">Tres heureuse</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'stable')" data-i18n="q1_opt2">Stable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'difficile')" data-i18n="q1_opt3">Difficile</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q1', 'chaotique')" data-i18n="q1_opt4">Chaotique</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q2">2. Quelle est votre position dans la fratrie ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'aine')" data-i18n="q2_opt1">Aine(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'cadet')" data-i18n="q2_opt2">Cadet(te)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'milieu')" data-i18n="q2_opt3">Au milieu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q2', 'unique')" data-i18n="q2_opt4">Enfant unique</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q3">3. Vos parents sont-ils encore ensemble ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q3', 'oui')" data-i18n="q3_opt1">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q3', 'non')" data-i18n="q3_opt2">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q3', 'decedes')" data-i18n="q3_opt3">Un ou les deux decedes</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q4">4. A quelle frequence voyez-vous votre famille ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'quotidien')" data-i18n="q4_opt1">Quotidiennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'hebdo')" data-i18n="q4_opt2">Hebdomadaire</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'mensuel')" data-i18n="q4_opt3">Mensuel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q4', 'rare')" data-i18n="q4_opt4">Rarement/Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q5">5. Avez-vous des enfants ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'oui')" data-i18n="q5_opt1">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'non')" data-i18n="q5_opt2">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'attend')" data-i18n="q5_opt3">J'attends un enfant</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q5', 'projet')" data-i18n="q5_opt4">C'est dans mes projets</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q6">6. Quel a ete le plus grand traumatisme de votre vie ? (echelle 1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q6" oninput="updateSlider(this, 'val-q6')">
+                    <div class="slider-value" id="val-q6">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q7">7. Votre relation avec votre mere est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'excellente')" data-i18n="q7_opt1">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'bonne')" data-i18n="q7_opt2">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'tendue')" data-i18n="q7_opt3">Tendue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q7', 'inexistante')" data-i18n="q7_opt4">Inexistante</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q8">8. Votre relation avec votre pere est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'excellente')" data-i18n="q8_opt1">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'bonne')" data-i18n="q8_opt2">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'tendue')" data-i18n="q8_opt3">Tendue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q8', 'inexistante')" data-i18n="q8_opt4">Inexistante</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q9">9. Avez-vous deja demenage loin de votre ville natale ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q9', 'oui')" data-i18n="q9_opt1">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q9', 'non')" data-i18n="q9_opt2">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q9', 'etranger')" data-i18n="q9_opt3">Oui, a l'etranger</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q10">10. Quelle emotion domine quand vous pensez a votre passe ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'nostalgie')" data-i18n="q10_opt1">Nostalgie</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'regret')" data-i18n="q10_opt2">Regret</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'fierte')" data-i18n="q10_opt3">Fierte</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'colere')" data-i18n="q10_opt4">Colere</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q10', 'paix')" data-i18n="q10_opt5">Paix</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-friends')" data-i18n="btn_continue">Continuer</button>
+        </div>
+
+        <!-- STEP 3: FRIENDS -->
+        <div id="step-friends" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 40%"></div></div>
+            <h2 data-i18n="friends_title">🤝 Votre cercle social</h2>
+            <div class="section-title" data-i18n="q_range_11_20">Questions 11 a 20</div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q11">11. Combien d'amis proches avez-vous ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '0-2')">0-2</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '3-5')">3-5</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '6-10')">6-10</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q11', '10+')" data-i18n="q11_opt4">Plus de 10</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q12">12. Vos amis sont principalement :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'enfance')" data-i18n="q12_opt1">D'enfance</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'etudes')" data-i18n="q12_opt2">D'etudes</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'travail')" data-i18n="q12_opt3">Du travail</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'reseaux')" data-i18n="q12_opt4">Des reseaux sociaux</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q12', 'mix')" data-i18n="q12_opt5">Un melange</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q13">13. A quelle frequence sortez-vous avec des amis ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'quotidien')" data-i18n="q13_opt1">Presque quotidiennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'hebdo')" data-i18n="q13_opt2">Une fois par semaine</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'mensuel')" data-i18n="q13_opt3">Une fois par mois</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q13', 'rare')" data-i18n="q13_opt4">Rarement</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q14">14. Vous sentez-vous soutenu(e) par vos amis ? (1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q14" oninput="updateSlider(this, 'val-q14')">
+                    <div class="slider-value" id="val-q14">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q15">15. Avez-vous vecu une trahison amicale recente ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q15', 'oui')" data-i18n="yes">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q15', 'non')" data-i18n="no">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q15', 'lointain')" data-i18n="q15_opt3">C'etait il y a longtemps</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q16">16. Preferez-vous :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q16', 'petit')" data-i18n="q16_opt1">Un petit cercle fidele</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q16', 'grand')" data-i18n="q16_opt2">Un grand reseau</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q16', 'seul')" data-i18n="q16_opt3">Etre seul(e)</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q17">17. Vos amis vous decriraient comme :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'leader')" data-i18n="q17_opt1">Un leader</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'conseiller')" data-i18n="q17_opt2">Un conseiller</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'drole')" data-i18n="q17_opt3">Quelqu'un de drole</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'mysterieux')" data-i18n="q17_opt4">Mysterieux</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q17', 'fiable')" data-i18n="q17_opt5">Fiable et stable</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q18">18. Utilisez-vous les reseaux sociaux pour maintenir vos amities ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'tres')" data-i18n="q18_opt1">Beaucoup</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'moyen')" data-i18n="q18_opt2">Moyennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'peu')" data-i18n="q18_opt3">Peu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q18', 'jamais')" data-i18n="q18_opt4">Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q19">19. Avez-vous un "meilleur ami" ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'oui')" data-i18n="yes">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'non')" data-i18n="no">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'conjoint')" data-i18n="q19_opt3">Mon conjoint</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q19', 'animal')" data-i18n="q19_opt4">Mon animal</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q20">20. Votre cercle social a tendance a :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q20', 'grandir')" data-i18n="q20_opt1">S'agrandir</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q20', 'stable')" data-i18n="q20_opt2">Rester stable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q20', 'reduire')" data-i18n="q20_opt3">Se reduire</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-work')" data-i18n="btn_continue">Continuer</button>
+        </div>
+
+        <!-- STEP 4: WORK -->
+        <div id="step-work" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 55%"></div></div>
+            <h2 data-i18n="work_title">💼 Votre vie professionnelle</h2>
+            <div class="section-title" data-i18n="q_range_21_30">Questions 21 a 30</div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q21">21. Quel est votre statut professionnel ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'salarie')" data-i18n="q21_opt1">Salarie(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'indep')" data-i18n="q21_opt2">Independant(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'etudiant')" data-i18n="q21_opt3">Etudiant(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'chomeur')" data-i18n="q21_opt4">En recherche</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q21', 'retraite')" data-i18n="q21_opt5">Retraite(e)</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q22">22. Quel est votre revenu mensuel net approximatif ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q22', 'moins1000')" data-i18n="q22_opt1">Moins de 1000€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', '1000-2000')">1000€ - 2000€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', '2000-3500')">2000€ - 3500€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', '3500-5000')">3500€ - 5000€</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q22', 'plus5000')" data-i18n="q22_opt5">Plus de 5000€</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q23">23. Etes-vous satisfait(e) de votre travail actuel ? (1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q23" oninput="updateSlider(this, 'val-q23')">
+                    <div class="slider-value" id="val-q23">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q24">24. Votre relation avec vos collegues est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'excellente')" data-i18n="q24_opt1">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'bonne')" data-i18n="q24_opt2">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'neutre')" data-i18n="q24_opt3">Neutre</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'tendue')" data-i18n="q24_opt4">Tendue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q24', 'toxique')" data-i18n="q24_opt5">Toxique</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q25">25. Votre niveau de motivation actuel :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q25" oninput="updateSlider(this, 'val-q25')">
+                    <div class="slider-value" id="val-q25">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q26">26. Travaillez-vous dans le domaine de vos etudes/reves ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q26', 'oui')" data-i18n="q26_opt1">Oui, exactement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q26', 'proche')" data-i18n="q26_opt2">Plus ou moins</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q26', 'non')" data-i18n="q26_opt3">Pas du tout</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q27">27. Votre superieur hierarchique est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'mentor')" data-i18n="q27_opt1">Un mentor</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'correct')" data-i18n="q27_opt2">Correct</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'absent')" data-i18n="q27_opt3">Absent</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q27', 'tyrannique')" data-i18n="q27_opt4">Difficile</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q28">28. Vous voyez-vous changer de metier dans les 5 ans ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'certain')" data-i18n="q28_opt1">Certainement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'probable')" data-i18n="q28_opt2">Probablement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'peu')" data-i18n="q28_opt3">Peu probable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q28', 'jamais')" data-i18n="q28_opt4">Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q29">29. Votre equilibre vie pro/vie perso :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q29" oninput="updateSlider(this, 'val-q29')">
+                    <div class="slider-value" id="val-q29">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q30">30. Vous sentez-vous valorise(e) au travail ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'tres')" data-i18n="q30_opt1">Tres valorise(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'moyen')" data-i18n="q30_opt2">Moyennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'peu')" data-i18n="q30_opt3">Peu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q30', 'pas')" data-i18n="q30_opt4">Pas du tout</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-love')" data-i18n="btn_continue">Continuer</button>
+        </div>
+
+        <!-- STEP 5: LOVE -->
+        <div id="step-love" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 70%"></div></div>
+            <h2 data-i18n="love_title">💕 Votre vie sentimentale</h2>
+            <div class="section-title" data-i18n="q_range_31_40">Questions 31 a 40</div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q31">31. Quel est votre statut amoureux ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'marie')" data-i18n="q31_opt1">Marie(e)/Pacse(e)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'relation')" data-i18n="q31_opt2">En couple</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'celib')" data-i18n="q31_opt3">Celibataire</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'complique')" data-i18n="q31_opt4">C'est complique</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q31', 'separe')" data-i18n="q31_opt5">Separe(e) recemment</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q32">32. Depuis combien de temps etes-vous dans cette situation ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q32', 'moins6')" data-i18n="q32_opt1">Moins de 6 mois</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', '6m-2a')" data-i18n="q32_opt2">6 mois - 2 ans</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', '2-5a')" data-i18n="q32_opt3">2 - 5 ans</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', '5-10a')" data-i18n="q32_opt4">5 - 10 ans</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q32', 'plus10')" data-i18n="q32_opt5">Plus de 10 ans</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q33">33. Votre relation actuelle (ou derniere) vous apporte :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'epanouissement')" data-i18n="q33_opt1">Epanouissement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'securite')" data-i18n="q33_opt2">Securite</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'passion')" data-i18n="q33_opt3">Passion</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'tourmente')" data-i18n="q33_opt4">Tourmente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q33', 'rien')" data-i18n="q33_opt5">Plus grand-chose</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q34">34. Votre niveau de confiance en l'amour :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q34" oninput="updateSlider(this, 'val-q34')">
+                    <div class="slider-value" id="val-q34">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q35">35. Avez-vous deja ete infidele ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q35', 'oui')" data-i18n="yes">Oui</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q35', 'non')" data-i18n="no">Non</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q35', 'pense')" data-i18n="q35_opt3">J'y ai pense</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q36">36. Votre partenaire ideal doit avant tout etre :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'stable')" data-i18n="q36_opt1">Stable et fiable</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'ambitieux')" data-i18n="q36_opt2">Ambitieux</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'drole')" data-i18n="q36_opt3">Drole et leger</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'intellectuel')" data-i18n="q36_opt4">Intellectuel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q36', 'passionne')" data-i18n="q36_opt5">Passionne</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q37">37. La communication dans votre couple est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'excellente')" data-i18n="q37_opt1">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'bonne')" data-i18n="q37_opt2">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'difficile')" data-i18n="q37_opt3">Difficile</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q37', 'inexistante')" data-i18n="q37_opt4">Inexistante</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q38">38. Vous revez de :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'mariage')" data-i18n="q38_opt1">Vous marier</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'enfants')" data-i18n="q38_opt2">Avoir des enfants</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'liberte')" data-i18n="q38_opt3">Votre liberte</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'rencontre')" data-i18n="q38_opt4">Rencontrer quelqu'un</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q38', 'reconstruire')" data-i18n="q38_opt5">Reconstruire</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q39">39. Votre relation avec votre corps/intimite :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q39" oninput="updateSlider(this, 'val-q39')">
+                    <div class="slider-value" id="val-q39">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q40">40. Vos relations passees ont ete majoritairement :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'durables')" data-i18n="q40_opt1">Durables</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'courtes')" data-i18n="q40_opt2">Courtes</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'toxiques')" data-i18n="q40_opt3">Toxiques</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q40', 'intenses')" data-i18n="q40_opt4">Intenses mais breves</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep('step-wellbeing')" data-i18n="btn_continue">Continuer</button>
+        </div>
+
+        <!-- STEP 6: WELLBEING -->
+        <div id="step-wellbeing" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+            <h2 data-i18n="wellbeing_title">🌿 Votre bien-etre et environnement</h2>
+            <div class="section-title" data-i18n="q_range_41_50">Questions 41 a 50</div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q41">41. Votre niveau de stress general :</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q41" oninput="updateSlider(this, 'val-q41')">
+                    <div class="slider-value" id="val-q41">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q42">42. Votre qualite de sommeil :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'excellente')" data-i18n="q42_opt1">Excellente</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'bonne')" data-i18n="q42_opt2">Bonne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'moyenne')" data-i18n="q42_opt3">Moyenne</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q42', 'mauvaise')" data-i18n="q42_opt4">Mauvaise</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q43">43. Faites-vous du sport regulierement ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'quotidien')" data-i18n="q43_opt1">Quotidiennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'hebdo')" data-i18n="q43_opt2">Hebdomadaire</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'mensuel')" data-i18n="q43_opt3">Occasionnel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q43', 'jamais')" data-i18n="q43_opt4">Jamais</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q44">44. Votre environnement de vie est :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'urbain')" data-i18n="q44_opt1">Urbain</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'banlieue')" data-i18n="q44_opt2">Banlieue</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'rural')" data-i18n="q44_opt3">Rural</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q44', 'etranger')" data-i18n="q44_opt4">A l'etranger</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q45">45. Vous sentez-vous en securite la ou vous vivez ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'tres')" data-i18n="q45_opt1">Tres en securite</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'moyen')" data-i18n="q45_opt2">Moyennement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'peu')" data-i18n="q45_opt3">Peu</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q45', 'pas')" data-i18n="q45_opt4">Pas du tout</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q46">46. Votre rapport a l'argent :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'epargne')" data-i18n="q46_opt1">Je suis epargnant</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'depense')" data-i18n="q46_opt2">Je depense facilement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'endette')" data-i18n="q46_opt3">J'ai des dettes</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q46', 'invest')" data-i18n="q46_opt4">J'investis</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q47">47. Vous sentez-vous libre dans votre quotidien ? (1-10)</div>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" id="q47" oninput="updateSlider(this, 'val-q47')">
+                    <div class="slider-value" id="val-q47">5/10</div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q48">48. Avez-vous un projet important en cours ?</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'pro')" data-i18n="q48_opt1">Professionnel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'perso')" data-i18n="q48_opt2">Personnel</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'aucun')" data-i18n="q48_opt3">Aucun</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q48', 'plusieurs')" data-i18n="q48_opt4">Plusieurs</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q49">49. Votre spiritualite/philosophie de vie :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'religieux')" data-i18n="q49_opt1">Religieux(se)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'spirituel')" data-i18n="q49_opt2">Spirituel(le)</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'agnostique')" data-i18n="q49_opt3">Agnostique</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'athe')" data-i18n="q49_opt4">Athee</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q49', 'philosophe')" data-i18n="q49_opt5">Philosophe</button>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text" data-i18n="q50">50. Si vous pouviez changer UNE chose demain, ce serait :</div>
+                <div class="options">
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'travail')" data-i18n="q50_opt1">Mon travail</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'logement')" data-i18n="q50_opt2">Mon logement</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'relation')" data-i18n="q50_opt3">Ma relation</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'sante')" data-i18n="q50_opt4">Ma sante</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'finance')" data-i18n="q50_opt5">Mes finances</button>
+                    <button class="option-btn" onclick="selectOption(this, 'q50', 'rien')" data-i18n="q50_opt6">Rien, tout va bien</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="generateReport()" data-i18n="btn_generate">Generer ma prediction detaillee</button>
+        </div>
+
+        <!-- STEP 7: LOADING -->
+        <div id="step-loading" class="card hidden">
+            <div class="loader"><div class="loader-circle"></div></div>
+            <p style="text-align: center; color: var(--muted); margin-top: 1.5rem; line-height: 2;">
+                <span id="loading-line-1" data-i18n="load_1">Calcul de votre theme natal complet...</span><br>
+                <span id="loading-line-2" data-i18n="load_2">Analyse des transits planetaires sur 5 ans...</span><br>
+                <span id="loading-line-3" data-i18n="load_3">Generation du rapport narratif personnalise...</span>
+            </p>
+        </div>
+
+        <!-- STEP 8: RESULTS -->
+        <div id="step-results" class="hidden">
+            <div class="result-header fade-in">
+                <div class="result-avatar" id="result-avatar">🔮</div>
+                <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem;"><span data-i18n="your_future">Votre futur detaille</span>, <span id="result-pseudo"></span></h1>
+                <p style="color: var(--muted);"><span data-i18n="report_generated">Rapport genere le</span> <span id="result-date"></span></p>
+            </div>
+
+            <div class="report-meta fade-in">
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div><strong style="color: var(--primary);" data-i18n="sun">Soleil</strong><br><span id="meta-sun"></span></div>
+                    <div><strong style="color: var(--primary);" data-i18n="moon">Lune</strong><br><span id="meta-moon"></span></div>
+                    <div><strong style="color: var(--primary);" data-i18n="ascendant">Ascendant</strong><br><span id="meta-asc"></span></div>
+                    <div><strong style="color: var(--primary);">Jupiter</strong><br><span id="meta-jup"></span></div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <h2 data-i18n="astro_map">🌟 Votre carte astrale personnelle</h2>
+                <div class="astro-chart" id="astro-chart"></div>
+                <div class="astro-grid" id="astro-grid"></div>
+            </div>
+
+            <div class="card fade-in">
+                <h2 data-i18n="report_5y">📋 Rapport de prediction a 5 ans</h2>
+                <p style="color: var(--muted); margin-bottom: 2rem; font-style: italic;" data-i18n="report_desc">
+                    Ce rapport a ete genere par notre IA en croisant votre theme natal complet avec votre profil psychologique extrait des 50 questions.
+                </p>
+
+                <div class="prediction-card">
+                    <h3>💼 <span data-i18n="pred_work_title">Carriere & Finances</span></h3>
+                    <div id="pred-work"></div>
+                </div>
+                <div class="prediction-card">
+                    <h3>💕 <span data-i18n="pred_love_title">Amour & Relations</span></h3>
+                    <div id="pred-love"></div>
+                </div>
+                <div class="prediction-card">
+                    <h3>👨‍👩‍👧‍👦 <span data-i18n="pred_family_title">Famille & Foyer</span></h3>
+                    <div id="pred-family"></div>
+                </div>
+                <div class="prediction-card">
+                    <h3>🤝 <span data-i18n="pred_friends_title">Amis & Vie sociale</span></h3>
+                    <div id="pred-friends"></div>
+                </div>
+                <div class="prediction-card">
+                    <h3>🌿 <span data-i18n="pred_wellbeing_title">Bien-etre, Sante & Environnement</span></h3>
+                    <div id="pred-wellbeing"></div>
+                </div>
+            </div>
+
+            <div class="card locked-section fade-in">
+                <h2 data-i18n="premium_title">👑 Vision a 10 ans & Plan d'amelioration</h2>
+                <p style="color: var(--muted); margin-bottom: 1.5rem;" data-i18n="premium_desc">
+                    Debloquez l'analyse complete a long terme et recevez un plan d'action personnalise.
+                </p>
+                <div id="premium-content" class="premium-lock">
+                    <div class="prediction-card">
+                        <h3>🔭 <span data-i18n="pred_10y_title">Vision decennale detaillee</span></h3>
+                        <div id="pred-10y"></div>
+                    </div>
+                    <div class="prediction-card">
+                        <h3>💡 <span data-i18n="pred_suggestions_title">Plan d'action personnalise</span></h3>
+                        <div id="pred-suggestions"></div>
+                    </div>
+                    <div class="prediction-card">
+                        <h3>⚠️ <span data-i18n="pred_warnings_title">Alertes et periodes critiques</span></h3>
+                        <div id="pred-warnings"></div>
+                    </div>
+                </div>
+                <div class="premium-overlay" id="premium-overlay">
+                    <div class="price-tag">3,00 €</div>
+                    <p style="color: var(--muted); margin-bottom: 1rem; text-align: center;" data-i18n="premium_price_text">Acces illimite au rapport complet<br>Paiement securise unique</p>
+                    <button class="btn btn-secondary" onclick="unlockPremium()" style="width: auto; padding: 0.9rem 2.5rem;" data-i18n="btn_unlock">Debloquer maintenant</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <button class="btn" onclick="location.reload()" style="width: auto; display: inline-block;" data-i18n="btn_restart">🔄 Nouvelle prediction</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ==================== I18N SYSTEM ====================
+    const i18n = {
+        fr: {
+            tagline: "L'intelligence artificielle qui lit votre futur dans les etoiles",
+            welcome_title: "🔮 Bienvenue",
+            welcome_desc: "Notre algorithme d'IA, couple a une analyse astrologique complete de votre theme natal (toutes les planetes, maisons et aspects), va generer une prediction detaillee de votre vie dans 5 ans. Repondez aux 50 questions avec sincerite pour une analyse optimale.",
+            discover_title: "✨ Ce que vous allez decouvrir :",
+            discover_1: "Votre theme astral complet (Soleil, Lune, Mercure, Venus, Mars, Jupiter, Saturne, Uranus, Neptune, Pluton)",
+            discover_2: "Un rapport narratif detaille et personnalise pour chaque domaine de votre vie",
+            discover_3: "Des predictions temporelles precises (quand les evenements cles surviendront)",
+            discover_4: "Vos opportunites, defis et periodes critiques a venir",
+            btn_start: "Commencer mon analyse",
+            identity_title: "👤 Votre identite cosmique",
+            label_pseudo: "Votre pseudo",
+            ph_pseudo: "Comment souhaitez-vous etre appele ?",
+            label_birthdate: "Date de naissance",
+            label_birthtime: "Heure de naissance",
+            label_birthplace: "Lieu de naissance",
+            ph_birthplace: "Ville, Pays",
+            label_gender: "Sexe a la naissance (pour l'analyse energetique)",
+            opt_female: "Feminin", opt_male: "Masculin", opt_nb: "Non-binaire",
+            btn_continue: "Continuer",
+            past_title: "⏳ Votre passe et votre famille",
+            q_range_1_10: "Questions 1 a 10",
+            q1: "1. Comment decririez-vous votre enfance ?",
+            q1_opt1: "Tres heureuse", q1_opt2: "Stable", q1_opt3: "Difficile", q1_opt4: "Chaotique",
+            q2: "2. Quelle est votre position dans la fratrie ?",
+            q2_opt1: "Aine(e)", q2_opt2: "Cadet(te)", q2_opt3: "Au milieu", q2_opt4: "Enfant unique",
+            q3: "3. Vos parents sont-ils encore ensemble ?",
+            q3_opt1: "Oui", q3_opt2: "Non", q3_opt3: "Un ou les deux decedes",
+            q4: "4. A quelle frequence voyez-vous votre famille ?",
+            q4_opt1: "Quotidiennement", q4_opt2: "Hebdomadaire", q4_opt3: "Mensuel", q4_opt4: "Rarement/Jamais",
+            q5: "5. Avez-vous des enfants ?",
+            q5_opt1: "Oui", q5_opt2: "Non", q5_opt3: "J'attends un enfant", q5_opt4: "C'est dans mes projets",
+            q6: "6. Quel a ete le plus grand traumatisme de votre vie ? (echelle 1-10)",
+            q7: "7. Votre relation avec votre mere est :",
+            q7_opt1: "Excellente", q7_opt2: "Bonne", q7_opt3: "Tendue", q7_opt4: "Inexistante",
+            q8: "8. Votre relation avec votre pere est :",
+            q8_opt1: "Excellente", q8_opt2: "Bonne", q8_opt3: "Tendue", q8_opt4: "Inexistante",
+            q9: "9. Avez-vous deja demenage loin de votre ville natale ?",
+            q9_opt1: "Oui", q9_opt2: "Non", q9_opt3: "Oui, a l'etranger",
+            q10: "10. Quelle emotion domine quand vous pensez a votre passe ?",
+            q10_opt1: "Nostalgie", q10_opt2: "Regret", q10_opt3: "Fierte", q10_opt4: "Colere", q10_opt5: "Paix",
+            friends_title: "🤝 Votre cercle social",
+            q_range_11_20: "Questions 11 a 20",
+            q11: "11. Combien d'amis proches avez-vous ?",
+            q11_opt4: "Plus de 10",
+            q12: "12. Vos amis sont principalement :",
+            q12_opt1: "D'enfance", q12_opt2: "D'etudes", q12_opt3: "Du travail", q12_opt4: "Des reseaux sociaux", q12_opt5: "Un melange",
+            q13: "13. A quelle frequence sortez-vous avec des amis ?",
+            q13_opt1: "Presque quotidiennement", q13_opt2: "Une fois par semaine", q13_opt3: "Une fois par mois", q13_opt4: "Rarement",
+            q14: "14. Vous sentez-vous soutenu(e) par vos amis ? (1-10)",
+            q15: "15. Avez-vous vecu une trahison amicale recente ?",
+            yes: "Oui", no: "Non",
+            q15_opt3: "C'etait il y a longtemps",
+            q16: "16. Preferez-vous :",
+            q16_opt1: "Un petit cercle fidele", q16_opt2: "Un grand reseau", q16_opt3: "Etre seul(e)",
+            q17: "17. Vos amis vous decriraient comme :",
+            q17_opt1: "Un leader", q17_opt2: "Un conseiller", q17_opt3: "Quelqu'un de drole", q17_opt4: "Mysterieux", q17_opt5: "Fiable et stable",
+            q18: "18. Utilisez-vous les reseaux sociaux pour maintenir vos amities ?",
+            q18_opt1: "Beaucoup", q18_opt2: "Moyennement", q18_opt3: "Peu", q18_opt4: "Jamais",
+            q19: "19. Avez-vous un "meilleur ami" ?",
+            q19_opt3: "Mon conjoint", q19_opt4: "Mon animal",
+            q20: "20. Votre cercle social a tendance a :",
+            q20_opt1: "S'agrandir", q20_opt2: "Rester stable", q20_opt3: "Se reduire",
+            work_title: "💼 Votre vie professionnelle",
+            q_range_21_30: "Questions 21 a 30",
+            q21: "21. Quel est votre statut professionnel ?",
+            q21_opt1: "Salarie(e)", q21_opt2: "Independant(e)", q21_opt3: "Etudiant(e)", q21_opt4: "En recherche", q21_opt5: "Retraite(e)",
+            q22: "22. Quel est votre revenu mensuel net approximatif ?",
+            q22_opt1: "Moins de 1000€", q22_opt5: "Plus de 5000€",
+            q23: "23. Etes-vous satisfait(e) de votre travail actuel ? (1-10)",
+            q24: "24. Votre relation avec vos collegues est :",
+            q24_opt1: "Excellente", q24_opt2: "Bonne", q24_opt3: "Neutre", q24_opt4: "Tendue", q24_opt5: "Toxique",
+            q25: "25. Votre niveau de motivation actuel :",
+            q26: "26. Travaillez-vous dans le domaine de vos etudes/reves ?",
+            q26_opt1: "Oui, exactement", q26_opt2: "Plus ou moins", q26_opt3: "Pas du tout",
+            q27: "27. Votre superieur hierarchique est :",
+            q27_opt1: "Un mentor", q27_opt2: "Correct", q27_opt3: "Absent", q27_opt4: "Difficile",
+            q28: "28. Vous voyez-vous changer de metier dans les 5 ans ?",
+            q28_opt1: "Certainement", q28_opt2: "Probablement", q28_opt3: "Peu probable", q28_opt4: "Jamais",
+            q29: "29. Votre equilibre vie pro/vie perso :",
+            q30: "30. Vous sentez-vous valorise(e) au travail ?",
+            q30_opt1: "Tres valorise(e)", q30_opt2: "Moyennement", q30_opt3: "Peu", q30_opt4: "Pas du tout",
+            love_title: "💕 Votre vie sentimentale",
+            q_range_31_40: "Questions 31 a 40",
+            q31: "31. Quel est votre statut amoureux ?",
+            q31_opt1: "Marie(e)/Pacse(e)", q31_opt2: "En couple", q31_opt3: "Celibataire", q31_opt4: "C'est complique", q31_opt5: "Separe(e) recemment",
+            q32: "32. Depuis combien de temps etes-vous dans cette situation ?",
+            q32_opt1: "Moins de 6 mois", q32_opt2: "6 mois - 2 ans", q32_opt3: "2 - 5 ans", q32_opt4: "5 - 10 ans", q32_opt5: "Plus de 10 ans",
+            q33: "33. Votre relation actuelle (ou derniere) vous apporte :",
+            q33_opt1: "Epanouissement", q33_opt2: "Securite", q33_opt3: "Passion", q33_opt4: "Tourmente", q33_opt5: "Plus grand-chose",
+            q34: "34. Votre niveau de confiance en l'amour :",
+            q35: "35. Avez-vous deja ete infidele ?",
+            q35_opt3: "J'y ai pense",
+            q36: "36. Votre partenaire ideal doit avant tout etre :",
+            q36_opt1: "Stable et fiable", q36_opt2: "Ambitieux", q36_opt3: "Drole et leger", q36_opt4: "Intellectuel", q36_opt5: "Passionne",
+            q37: "37. La communication dans votre couple est :",
+            q37_opt1: "Excellente", q37_opt2: "Bonne", q37_opt3: "Difficile", q37_opt4: "Inexistante",
+            q38: "38. Vous revez de :",
+            q38_opt1: "Vous marier", q38_opt2: "Avoir des enfants", q38_opt3: "Votre liberte", q38_opt4: "Rencontrer quelqu'un", q38_opt5: "Reconstruire",
+            q39: "39. Votre relation avec votre corps/intimite :",
+            q40: "40. Vos relations passees ont ete majoritairement :",
+            q40_opt1: "Durables", q40_opt2: "Courtes", q40_opt3: "Toxiques", q40_opt4: "Intenses mais breves",
+            wellbeing_title: "🌿 Votre bien-etre et environnement",
+            q_range_41_50: "Questions 41 a 50",
+            q41: "41. Votre niveau de stress general :",
+            q42: "42. Votre qualite de sommeil :",
+            q42_opt1: "Excellente", q42_opt2: "Bonne", q42_opt3: "Moyenne", q42_opt4: "Mauvaise",
+            q43: "43. Faites-vous du sport regulierement ?",
+            q43_opt1: "Quotidiennement", q43_opt2: "Hebdomadaire", q43_opt3: "Occasionnel", q43_opt4: "Jamais",
+            q44: "44. Votre environnement de vie est :",
+            q44_opt1: "Urbain", q44_opt2: "Banlieue", q44_opt3: "Rural", q44_opt4: "A l'etranger",
+            q45: "45. Vous sentez-vous en securite la ou vous vivez ?",
+            q45_opt1: "Tres en securite", q45_opt2: "Moyennement", q45_opt3: "Peu", q45_opt4: "Pas du tout",
+            q46: "46. Votre rapport a l'argent :",
+            q46_opt1: "Je suis epargnant", q46_opt2: "Je depense facilement", q46_opt3: "J'ai des dettes", q46_opt4: "J'investis",
+            q47: "47. Vous sentez-vous libre dans votre quotidien ? (1-10)",
+            q48: "48. Avez-vous un projet important en cours ?",
+            q48_opt1: "Professionnel", q48_opt2: "Personnel", q48_opt3: "Aucun", q48_opt4: "Plusieurs",
+            q49: "49. Votre spiritualite/philosophie de vie :",
+            q49_opt1: "Religieux(se)", q49_opt2: "Spirituel(le)", q49_opt3: "Agnostique", q49_opt4: "Athee", q49_opt5: "Philosophe",
+            q50: "50. Si vous pouviez changer UNE chose demain, ce serait :",
+            q50_opt1: "Mon travail", q50_opt2: "Mon logement", q50_opt3: "Ma relation", q50_opt4: "Ma sante", q50_opt5: "Mes finances", q50_opt6: "Rien, tout va bien",
+            btn_generate: "Generer ma prediction detaillee",
+            load_1: "Calcul de votre theme natal complet...",
+            load_2: "Analyse des transits planetaires sur 5 ans...",
+            load_3: "Generation du rapport narratif personnalise...",
+            your_future: "Votre futur detaille",
+            report_generated: "Rapport genere le",
+            sun: "Soleil", moon: "Lune", ascendant: "Ascendant",
+            astro_map: "🌟 Votre carte astrale personnelle",
+            report_5y: "📋 Rapport de prediction a 5 ans",
+            report_desc: "Ce rapport a ete genere par notre IA en croisant votre theme natal complet avec votre profil psychologique extrait des 50 questions.",
+            pred_work_title: "Carriere & Finances",
+            pred_love_title: "Amour & Relations",
+            pred_family_title: "Famille & Foyer",
+            pred_friends_title: "Amis & Vie sociale",
+            pred_wellbeing_title: "Bien-etre, Sante & Environnement",
+            premium_title: "👑 Vision a 10 ans & Plan d'amelioration",
+            premium_desc: "Debloquez l'analyse complete a long terme et recevez un plan d'action personnalise.",
+            pred_10y_title: "Vision decennale detaillee",
+            pred_suggestions_title: "Plan d'action personnalise",
+            pred_warnings_title: "Alertes et periodes critiques",
+            premium_price_text: "Acces illimite au rapport complet<br>Paiement securise unique",
+            btn_unlock: "Debloquer maintenant",
+            btn_restart: "🔄 Nouvelle prediction",
+            signs: ['Belier','Taureau','Gemeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'],
+            planets: {'Soleil':'Soleil','Lune':'Lune','Mercure':'Mercure','Venus':'Venus','Mars':'Mars','Jupiter':'Jupiter','Saturne':'Saturne','Uranus':'Uranus','Neptune':'Neptune','Pluton':'Pluton'},
+            planetDesc: {'Soleil':'votre essence','Lune':'vos emotions','Mercure':'votre communication','Venus':'votre amour','Mars':'votre action','Jupiter':'votre expansion','Saturne':'vos defis','Uranus':'vos ruptures','Neptune':'vos reves','Pluton':'vos transformations'},
+            signTraits: {
+                'Belier':{e:'feu',t:'impulsif, courageux, pionnier',c:'la patience'},
+                'Taureau':{e:'terre',t:'stable, sensuel, perseverant',c:'l'adaptation'},
+                'Gemeaux':{e:'air',t:'curieux, adaptable, communicatif',c:'la concentration'},
+                'Cancer':{e:'eau',t:'intuitif, protecteur, emotionnel',c:'le lacher-prise'},
+                'Lion':{e:'feu',t:'charismatique, creatif, loyal',c:'l'humilite'},
+                'Vierge':{e:'terre',t:'analytique, serviable, perfectionniste',c:'l'acceptation'},
+                'Balance':{e:'air',t:'diplomate, esthete, equitable',c:'la decision'},
+                'Scorpion':{e:'eau',t:'intense, stratege, transformateur',c:'le pardon'},
+                'Sagittaire':{e:'feu',t:'aventureux, philosophe, optimiste',c:'l'engagement'},
+                'Capricorne':{e:'terre',t:'ambitieux, discipline, pragmatique',c:'la spontaneite'},
+                'Verseau':{e:'air',t:'original, humaniste, independant',c:'l'intimite'},
+                'Poissons':{e:'eau',t:'compassionnel, imaginatif, spirituel',c:'les limites'}
+            },
+            work_openers: [
+                "Avec votre Soleil en {sun} et votre Mars en {marsSign}, vous possedez naturellement une energie de conquete {st.t}. Cependant, Saturne en {saturneSign} impose une discipline rigoureuse qui peut soit freiner votre elan, soit le canaliser vers des realisations durables.",
+                "Votre theme revele une tension creatrice entre votre Soleil {sun} (qui vous pousse vers {st.t}) et votre Jupiter en {jupiterSign} (qui cherche a expandre sans limites). Cette dynamique definit votre rapport au travail.",
+                "Le placement de votre Mercure en {mercureSign} conjugue a votre Soleil {sun} fait de vous quelqu'un qui pense son travail de maniere {st.t}. Vous ne supportez pas l'inutilite ni la bureaucratie sans sens."
+            ],
+            love_openers: [
+                "Votre Venus en {venusSign} et votre Lune en {moon} dessinent un portrait amoureux complexe. Vous cherchez {ideal}, mais vos besoins emotionnels profonds reclament aussi une securite que vous avez du mal a exprimer ou a recevoir.",
+                "Avec Mars en {marsSign} et Venus en {venusSign}, votre desir et votre facon d'aimer ne sont pas toujours alignes. Vous pouvez etre attire(e) par l'intensite, mais vous avez besoin de douceur pour vous ancrer.",
+                "Votre Soleil en {sun} conjugue a Venus en {venusSign} fait de vous un partenaire {st.t} en amour. Vous apportez beaucoup a la relation, mais vous attendez aussi beaucoup en retour."
+            ],
+            family_openers: [
+                "Votre Lune en {moon} revele comment vous construisez votre notion de foyer. {childhoodText}",
+                "Avec Saturne en {saturneSign} et votre Lune en {moon}, votre histoire familiale a forge une structure particuliere dans votre rapport a la parentalite et au foyer.",
+                "Votre theme astral, centre sur votre Lune {moon}, dessine les contours de votre vie familiale future. {childhoodText}"
+            ],
+            friends_openers: [
+                "Votre Soleil en {sun} et votre facon de socialiser revelent un profil {desc}. {descText}",
+                "Avec Mercure en {mercureSign} et Soleil en {sun}, vous construisez vos amities de maniere {st.t}. Votre cercle social reflete cette dynamique.",
+                "Votre approche des relations amicales, marquee par votre Soleil {sun}, est {st.t}. Cela determine la qualite et la duree de vos liens."
+            ],
+            wellbeing_openers: [
+                "Votre theme astral, avec Saturne en {saturneSign} et votre Lune en {moon}, dessine un profil de sante et de bien-etre particulier. {stressText}",
+                "Avec Mars en {marsSign} et votre Soleil en {sun}, votre energie physique et votre resilience sont {st.t}. Cela influence directement votre vitalite.",
+                "Votre configuration planetaire, centree sur votre Lune {moon}, revele comment votre corps et votre esprit interagissent. {stressText}"
+            ],
+            date_pred: "d'ici {months} mois",
+            date_spring: "printemps {year}",
+            date_autumn: "automne {year}",
+            date_year: "l'annee {year}",
+            alert_burnout: "Alerte rouge bien-etre",
+            consolidation: "consolidation naturelle",
+            evolution: "evolution necessaire",
+            turbulence: "turbulence professionnelle",
+            preparation: "preparation",
+            alert: "Alerte",
+            period_critical: "periode critique",
+            period_favorable: "periode favorable",
+            period_intense: "periode intense"
+        },
+
+        en: {
+            tagline: "The AI that reads your future in the stars",
+            welcome_title: "🔮 Welcome",
+            welcome_desc: "Our AI algorithm, combined with a complete astrological analysis of your natal chart (all planets, houses and aspects), will generate a detailed prediction of your life in 5 years. Answer the 50 questions sincerely for optimal analysis.",
+            discover_title: "✨ What you will discover:",
+            discover_1: "Your complete natal chart (Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto)",
+            discover_2: "A detailed and personalized narrative report for each area of your life",
+            discover_3: "Precise temporal predictions (when key events will occur)",
+            discover_4: "Your opportunities, challenges and critical periods to come",
+            btn_start: "Start my analysis",
+            identity_title: "👤 Your cosmic identity",
+            label_pseudo: "Your pseudonym",
+            ph_pseudo: "How would you like to be called?",
+            label_birthdate: "Date of birth",
+            label_birthtime: "Time of birth",
+            label_birthplace: "Place of birth",
+            ph_birthplace: "City, Country",
+            label_gender: "Sex at birth (for energetic analysis)",
+            opt_female: "Female", opt_male: "Male", opt_nb: "Non-binary",
+            btn_continue: "Continue",
+            past_title: "⏳ Your past and family",
+            q_range_1_10: "Questions 1 to 10",
+            q1: "1. How would you describe your childhood?",
+            q1_opt1: "Very happy", q1_opt2: "Stable", q1_opt3: "Difficult", q1_opt4: "Chaotic",
+            q2: "2. What is your position among siblings?",
+            q2_opt1: "Eldest", q2_opt2: "Youngest", q2_opt3: "Middle child", q2_opt4: "Only child",
+            q3: "3. Are your parents still together?",
+            q3_opt1: "Yes", q3_opt2: "No", q3_opt3: "One or both deceased",
+            q4: "4. How often do you see your family?",
+            q4_opt1: "Daily", q4_opt2: "Weekly", q4_opt3: "Monthly", q4_opt4: "Rarely/Never",
+            q5: "5. Do you have children?",
+            q5_opt1: "Yes", q5_opt2: "No", q5_opt3: "I'm expecting", q5_opt4: "It's in my plans",
+            q6: "6. What was the greatest trauma of your life? (scale 1-10)",
+            q7: "7. Your relationship with your mother is:",
+            q7_opt1: "Excellent", q7_opt2: "Good", q7_opt3: "Tense", q7_opt4: "Non-existent",
+            q8: "8. Your relationship with your father is:",
+            q8_opt1: "Excellent", q8_opt2: "Good", q8_opt3: "Tense", q8_opt4: "Non-existent",
+            q9: "9. Have you ever moved far from your hometown?",
+            q9_opt1: "Yes", q9_opt2: "No", q9_opt3: "Yes, abroad",
+            q10: "10. What emotion dominates when you think of your past?",
+            q10_opt1: "Nostalgia", q10_opt2: "Regret", q10_opt3: "Pride", q10_opt4: "Anger", q10_opt5: "Peace",
+            friends_title: "🤝 Your social circle",
+            q_range_11_20: "Questions 11 to 20",
+            q11: "11. How many close friends do you have?",
+            q11_opt4: "More than 10",
+            q12: "12. Your friends are mainly:",
+            q12_opt1: "From childhood", q12_opt2: "From studies", q12_opt3: "From work", q12_opt4: "From social media", q12_opt5: "A mix",
+            q13: "13. How often do you go out with friends?",
+            q13_opt1: "Almost daily", q13_opt2: "Once a week", q13_opt3: "Once a month", q13_opt4: "Rarely",
+            q14: "14. Do you feel supported by your friends? (1-10)",
+            q15: "15. Have you experienced a recent friendship betrayal?",
+            yes: "Yes", no: "No",
+            q15_opt3: "It was long ago",
+            q16: "16. Do you prefer:",
+            q16_opt1: "A small loyal circle", q16_opt2: "A large network", q16_opt3: "Being alone",
+            q17: "17. Your friends would describe you as:",
+            q17_opt1: "A leader", q17_opt2: "An advisor", q17_opt3: "Funny", q17_opt4: "Mysterious", q17_opt5: "Reliable and stable",
+            q18: "18. Do you use social media to maintain friendships?",
+            q18_opt1: "A lot", q18_opt2: "Moderately", q18_opt3: "Little", q18_opt4: "Never",
+            q19: "19. Do you have a "best friend"?",
+            q19_opt3: "My partner", q19_opt4: "My pet",
+            q20: "20. Your social circle tends to:",
+            q20_opt1: "Grow", q20_opt2: "Stay stable", q20_opt3: "Shrink",
+            work_title: "💼 Your professional life",
+            q_range_21_30: "Questions 21 to 30",
+            q21: "21. What is your professional status?",
+            q21_opt1: "Employee", q21_opt2: "Self-employed", q21_opt3: "Student", q21_opt4: "Job seeker", q21_opt5: "Retired",
+            q22: "22. What is your approximate monthly net income?",
+            q22_opt1: "Less than €1000", q22_opt5: "More than €5000",
+            q23: "23. Are you satisfied with your current job? (1-10)",
+            q24: "24. Your relationship with colleagues is:",
+            q24_opt1: "Excellent", q24_opt2: "Good", q24_opt3: "Neutral", q24_opt4: "Tense", q24_opt5: "Toxic",
+            q25: "25. Your current motivation level:",
+            q26: "26. Are you working in your field of study/dreams?",
+            q26_opt1: "Yes, exactly", q26_opt2: "More or less", q26_opt3: "Not at all",
+            q27: "27. Your superior is:",
+            q27_opt1: "A mentor", q27_opt2: "Okay", q27_opt3: "Absent", q27_opt4: "Difficult",
+            q28: "28. Do you see yourself changing careers in 5 years?",
+            q28_opt1: "Certainly", q28_opt2: "Probably", q28_opt3: "Unlikely", q28_opt4: "Never",
+            q29: "29. Your work-life balance:",
+            q30: "30. Do you feel valued at work?",
+            q30_opt1: "Very valued", q30_opt2: "Moderately", q30_opt3: "Little", q30_opt4: "Not at all",
+            love_title: "💕 Your love life",
+            q_range_31_40: "Questions 31 to 40",
+            q31: "31. What is your relationship status?",
+            q31_opt1: "Married/PACS", q31_opt2: "In a relationship", q31_opt3: "Single", q31_opt4: "It's complicated", q31_opt5: "Recently separated",
+            q32: "32. How long have you been in this situation?",
+            q32_opt1: "Less than 6 months", q32_opt2: "6 months - 2 years", q32_opt3: "2 - 5 years", q32_opt4: "5 - 10 years", q32_opt5: "More than 10 years",
+            q33: "33. Your current (or last) relationship brings you:",
+            q33_opt1: "Fulfillment", q33_opt2: "Security", q33_opt3: "Passion", q33_opt4: "Torment", q33_opt5: "Not much",
+            q34: "34. Your level of trust in love:",
+            q35: "35. Have you ever been unfaithful?",
+            q35_opt3: "I've thought about it",
+            q36: "36. Your ideal partner should above all be:",
+            q36_opt1: "Stable and reliable", q36_opt2: "Ambitious", q36_opt3: "Fun and light", q36_opt4: "Intellectual", q36_opt5: "Passionate",
+            q37: "37. Communication in your relationship is:",
+            q37_opt1: "Excellent", q37_opt2: "Good", q37_opt3: "Difficult", q37_opt4: "Non-existent",
+            q38: "38. You dream of:",
+            q38_opt1: "Getting married", q38_opt2: "Having children", q38_opt3: "Your freedom", q38_opt4: "Meeting someone", q38_opt5: "Rebuilding",
+            q39: "39. Your relationship with your body/intimacy:",
+            q40: "40. Your past relationships have been mostly:",
+            q40_opt1: "Long-lasting", q40_opt2: "Short", q40_opt3: "Toxic", q40_opt4: "Intense but brief",
+            wellbeing_title: "🌿 Your wellbeing and environment",
+            q_range_41_50: "Questions 41 to 50",
+            q41: "41. Your general stress level:",
+            q42: "42. Your sleep quality:",
+            q42_opt1: "Excellent", q42_opt2: "Good", q42_opt3: "Average", q42_opt4: "Poor",
+            q43: "43. Do you exercise regularly?",
+            q43_opt1: "Daily", q43_opt2: "Weekly", q43_opt3: "Occasional", q43_opt4: "Never",
+            q44: "44. Your living environment is:",
+            q44_opt1: "Urban", q44_opt2: "Suburban", q44_opt3: "Rural", q44_opt4: "Abroad",
+            q45: "45. Do you feel safe where you live?",
+            q45_opt1: "Very safe", q45_opt2: "Moderately", q45_opt3: "Little", q45_opt4: "Not at all",
+            q46: "46. Your relationship with money:",
+            q46_opt1: "I'm a saver", q46_opt2: "I spend easily", q46_opt3: "I have debts", q46_opt4: "I invest",
+            q47: "47. Do you feel free in your daily life? (1-10)",
+            q48: "48. Do you have an important project in progress?",
+            q48_opt1: "Professional", q48_opt2: "Personal", q48_opt3: "None", q48_opt4: "Several",
+            q49: "49. Your spirituality/life philosophy:",
+            q49_opt1: "Religious", q49_opt2: "Spiritual", q49_opt3: "Agnostic", q49_opt4: "Atheist", q49_opt5: "Philosopher",
+            q50: "50. If you could change ONE thing tomorrow, it would be:",
+            q50_opt1: "My job", q50_opt2: "My home", q50_opt3: "My relationship", q50_opt4: "My health", q50_opt5: "My finances", q50_opt6: "Nothing, all is well",
+            btn_generate: "Generate my detailed prediction",
+            load_1: "Calculating your complete natal chart...",
+            load_2: "Analyzing planetary transits over 5 years...",
+            load_3: "Generating personalized narrative report...",
+            your_future: "Your detailed future",
+            report_generated: "Report generated on",
+            sun: "Sun", moon: "Moon", ascendant: "Ascendant",
+            astro_map: "🌟 Your personal astrological map",
+            report_5y: "📋 5-year prediction report",
+            report_desc: "This report was generated by our AI by cross-referencing your complete natal chart with your psychological profile extracted from the 50 questions.",
+            pred_work_title: "Career & Finances",
+            pred_love_title: "Love & Relationships",
+            pred_family_title: "Family & Home",
+            pred_friends_title: "Friends & Social Life",
+            pred_wellbeing_title: "Wellbeing, Health & Environment",
+            premium_title: "👑 10-year vision & Improvement plan",
+            premium_desc: "Unlock the complete long-term analysis and receive a personalized action plan.",
+            pred_10y_title: "Detailed decadal vision",
+            pred_suggestions_title: "Personalized action plan",
+            pred_warnings_title: "Alerts and critical periods",
+            premium_price_text: "Unlimited access to complete report<br>Secure one-time payment",
+            btn_unlock: "Unlock now",
+            btn_restart: "🔄 New prediction",
+            signs: ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],
+            planets: {'Soleil':'Sun','Lune':'Moon','Mercure':'Mercury','Venus':'Venus','Mars':'Mars','Jupiter':'Jupiter','Saturne':'Saturn','Uranus':'Uranus','Neptune':'Neptune','Pluton':'Pluto'},
+            planetDesc: {'Soleil':'your essence','Lune':'your emotions','Mercure':'your communication','Venus':'your love','Mars':'your action','Jupiter':'your expansion','Saturne':'your challenges','Uranus':'your breakthroughs','Neptune':'your dreams','Pluton':'your transformations'},
+            signTraits: {
+                'Aries':{e:'fire',t:'impulsive, courageous, pioneering',c:'patience'},
+                'Taurus':{e:'earth',t:'stable, sensual, persevering',c:'adaptation'},
+                'Gemini':{e:'air',t:'curious, adaptable, communicative',c:'concentration'},
+                'Cancer':{e:'water',t:'intuitive, protective, emotional',c:'letting go'},
+                'Leo':{e:'fire',t:'charismatic, creative, loyal',c:'humility'},
+                'Virgo':{e:'earth',t:'analytical, helpful, perfectionist',c:'acceptance'},
+                'Libra':{e:'air',t:'diplomatic, aesthetic, fair',c:'decision-making'},
+                'Scorpio':{e:'water',t:'intense, strategic, transformative',c:'forgiveness'},
+                'Sagittarius':{e:'fire',t:'adventurous, philosophical, optimistic',c:'commitment'},
+                'Capricorn':{e:'earth',t:'ambitious, disciplined, pragmatic',c:'spontaneity'},
+                'Aquarius':{e:'air',t:'original, humanitarian, independent',c:'intimacy'},
+                'Pisces':{e:'water',t:'compassionate, imaginative, spiritual',c:'boundaries'}
+            },
+            work_openers: [
+                "With your Sun in {sun} and Mars in {marsSign}, you naturally possess a conquering energy {st.t}. However, Saturn in {saturneSign} imposes rigorous discipline that can either curb your momentum or channel it toward lasting achievements.",
+                "Your chart reveals a creative tension between your Sun {sun} (pushing you toward {st.t}) and Jupiter in {jupiterSign} (seeking to expand without limits). This dynamic defines your relationship with work.",
+                "The placement of your Mercury in {mercureSign} combined with your Sun {sun} makes you someone who thinks about work in a {st.t} way. You cannot stand uselessness or senseless bureaucracy."
+            ],
+            love_openers: [
+                "Your Venus in {venusSign} and Moon in {moon} draw a complex love portrait. You seek {ideal}, but your deep emotional needs also demand security that you struggle to express or receive.",
+                "With Mars in {marsSign} and Venus in {venusSign}, your desire and way of loving are not always aligned. You may be drawn to intensity, but you need gentleness to ground yourself.",
+                "Your Sun in {sun} combined with Venus in {venusSign} makes you a {st.t} partner in love. You bring much to the relationship, but you also expect much in return."
+            ],
+            family_openers: [
+                "Your Moon in {moon} reveals how you build your concept of home. {childhoodText}",
+                "With Saturn in {saturneSign} and your Moon in {moon}, your family history has forged a particular structure in your relationship to parenthood and home.",
+                "Your natal chart, centered on your Moon {moon}, draws the contours of your future family life. {childhoodText}"
+            ],
+            friends_openers: [
+                "Your Sun in {sun} and your way of socializing reveal a {desc} profile. {descText}",
+                "With Mercury in {mercureSign} and Sun in {sun}, you build friendships in a {st.t} way. Your social circle reflects this dynamic.",
+                "Your approach to friendships, marked by your Sun {sun}, is {st.t}. This determines the quality and duration of your bonds."
+            ],
+            wellbeing_openers: [
+                "Your natal chart, with Saturn in {saturneSign} and your Moon in {moon}, draws a particular health and wellbeing profile. {stressText}",
+                "With Mars in {marsSign} and your Sun in {sun}, your physical energy and resilience are {st.t}. This directly influences your vitality.",
+                "Your planetary configuration, centered on your Moon {moon}, reveals how your body and mind interact. {stressText}"
+            ],
+            date_pred: "within {months} months",
+            date_spring: "spring {year}",
+            date_autumn: "autumn {year}",
+            date_year: "the year {year}",
+            alert_burnout: "Red alert wellbeing",
+            consolidation: "natural consolidation",
+            evolution: "necessary evolution",
+            turbulence: "professional turbulence",
+            preparation: "preparation",
+            alert: "Alert",
+            period_critical: "critical period",
+            period_favorable: "favorable period",
+            period_intense: "intense period"
+        },
+
+        es: {
+            tagline: "La IA que lee tu futuro en las estrellas",
+            welcome_title: "🔮 Bienvenido",
+            welcome_desc: "Nuestro algoritmo de IA, combinado con un análisis astrológico completo de tu carta natal (todos los planetas, casas y aspectos), generará una predicción detallada de tu vida en 5 años. Responde las 50 preguntas con sinceridad para un análisis óptimo.",
+            discover_title: "✨ Lo que descubrirás:",
+            discover_1: "Tu carta natal completa (Sol, Luna, Mercurio, Venus, Marte, Júpiter, Saturno, Urano, Neptuno, Plutón)",
+            discover_2: "Un informe narrativo detallado y personalizado para cada área de tu vida",
+            discover_3: "Predicciones temporales precisas (cuándo ocurrirán los eventos clave)",
+            discover_4: "Tus oportunidades, desafíos y períodos críticos por venir",
+            btn_start: "Comenzar mi análisis",
+            identity_title: "👤 Tu identidad cósmica",
+            label_pseudo: "Tu pseudónimo",
+            ph_pseudo: "¿Cómo te gustaría ser llamado?",
+            label_birthdate: "Fecha de nacimiento",
+            label_birthtime: "Hora de nacimiento",
+            label_birthplace: "Lugar de nacimiento",
+            ph_birthplace: "Ciudad, País",
+            label_gender: "Sexo al nacer (para análisis energético)",
+            opt_female: "Femenino", opt_male: "Masculino", opt_nb: "No binario",
+            btn_continue: "Continuar",
+            past_title: "⏳ Tu pasado y familia",
+            q_range_1_10: "Preguntas 1 a 10",
+            q1: "1. ¿Cómo describirías tu infancia?",
+            q1_opt1: "Muy feliz", q1_opt2: "Estable", q1_opt3: "Difícil", q1_opt4: "Caótica",
+            q2: "2. ¿Cuál es tu posición entre hermanos?",
+            q2_opt1: "Mayor", q2_opt2: "Menor", q2_opt3: "Del medio", q2_opt4: "Hijo único",
+            q3: "3. ¿Tus padres siguen juntos?",
+            q3_opt1: "Sí", q3_opt2: "No", q3_opt3: "Uno o ambos fallecidos",
+            q4: "4. ¿Con qué frecuencia ves a tu familia?",
+            q4_opt1: "Diariamente", q4_opt2: "Semanalmente", q4_opt3: "Mensualmente", q4_opt4: "Rara vez/Nunca",
+            q5: "5. ¿Tienes hijos?",
+            q5_opt1: "Sí", q5_opt2: "No", q5_opt3: "Espero un hijo", q5_opt4: "Está en mis planes",
+            q6: "6. ¿Cuál fue el mayor trauma de tu vida? (escala 1-10)",
+            q7: "7. Tu relación con tu madre es:",
+            q7_opt1: "Excelente", q7_opt2: "Buena", q7_opt3: "Tensa", q7_opt4: "Inexistente",
+            q8: "8. Tu relación con tu padre es:",
+            q8_opt1: "Excelente", q8_opt2: "Buena", q8_opt3: "Tensa", q8_opt4: "Inexistente",
+            q9: "9. ¿Te has mudado lejos de tu ciudad natal?",
+            q9_opt1: "Sí", q9_opt2: "No", q9_opt3: "Sí, al extranjero",
+            q10: "10. ¿Qué emoción domina cuando piensas en tu pasado?",
+            q10_opt1: "Nostalgia", q10_opt2: "Arrepentimiento", q10_opt3: "Orgullo", q10_opt4: "Ira", q10_opt5: "Paz",
+            friends_title: "🤝 Tu círculo social",
+            q_range_11_20: "Preguntas 11 a 20",
+            q11: "11. ¿Cuántos amigos cercanos tienes?",
+            q11_opt4: "Más de 10",
+            q12: "12. Tus amigos son principalmente:",
+            q12_opt1: "De la infancia", q12_opt2: "De estudios", q12_opt3: "Del trabajo", q12_opt4: "De redes sociales", q12_opt5: "Una mezcla",
+            q13: "13. ¿Con qué frecuencia sales con amigos?",
+            q13_opt1: "Casi diariamente", q13_opt2: "Una vez por semana", q13_opt3: "Una vez al mes", q13_opt4: "Rara vez",
+            q14: "14. ¿Te sientes apoyado por tus amigos? (1-10)",
+            q15: "15. ¿Has vivido una traición amistosa reciente?",
+            yes: "Sí", no: "No",
+            q15_opt3: "Fue hace mucho tiempo",
+            q16: "16. ¿Prefieres:",
+            q16_opt1: "Un círculo pequeño y leal", q16_opt2: "Una gran red", q16_opt3: "Estar solo",
+            q17: "17. Tus amigos te describirían como:",
+            q17_opt1: "Un líder", q17_opt2: "Un consejero", q17_opt3: "Alguien divertido", q17_opt4: "Misterioso", q17_opt5: "Confiable y estable",
+            q18: "18. ¿Usas redes sociales para mantener amistades?",
+            q18_opt1: "Mucho", q18_opt2: "Moderadamente", q18_opt3: "Poco", q18_opt4: "Nunca",
+            q19: "19. ¿Tienes un "mejor amigo"?",
+            q19_opt3: "Mi pareja", q19_opt4: "Mi mascota",
+            q20: "20. Tu círculo social tiende a:",
+            q20_opt1: "Crecer", q20_opt2: "Permanecer estable", q20_opt3: "Reducirse",
+            work_title: "💼 Tu vida profesional",
+            q_range_21_30: "Preguntas 21 a 30",
+            q21: "21. ¿Cuál es tu estado profesional?",
+            q21_opt1: "Empleado", q21_opt2: "Autónomo", q21_opt3: "Estudiante", q21_opt4: "Buscando empleo", q21_opt5: "Jubilado",
+            q22: "22. ¿Cuál es tu ingreso mensual neto aproximado?",
+            q22_opt1: "Menos de 1000€", q22_opt5: "Más de 5000€",
+            q23: "23. ¿Estás satisfecho con tu trabajo actual? (1-10)",
+            q24: "24. Tu relación con tus compañeros es:",
+            q24_opt1: "Excelente", q24_opt2: "Buena", q24_opt3: "Neutral", q24_opt4: "Tensa", q24_opt5: "Tóxica",
+            q25: "25. Tu nivel de motivación actual:",
+            q26: "26. ¿Trabajas en tu campo de estudio/sueños?",
+            q26_opt1: "Sí, exactamente", q26_opt2: "Más o menos", q26_opt3: "No en absoluto",
+            q27: "27. Tu superior jerárquico es:",
+            q27_opt1: "Un mentor", q27_opt2: "Correcto", q27_opt3: "Ausente", q27_opt4: "Difícil",
+            q28: "28. ¿Te ves cambiando de profesión en 5 años?",
+            q28_opt1: "Ciertamente", q28_opt2: "Probablemente", q28_opt3: "Poco probable", q28_opt4: "Nunca",
+            q29: "29. Tu equilibrio vida laboral/personal:",
+            q30: "30. ¿Te sientes valorado en el trabajo?",
+            q30_opt1: "Muy valorado", q30_opt2: "Moderadamente", q30_opt3: "Poco", q30_opt4: "No en absoluto",
+            love_title: "💕 Tu vida sentimental",
+            q_range_31_40: "Preguntas 31 a 40",
+            q31: "31. ¿Cuál es tu estado amoroso?",
+            q31_opt1: "Casado/Pareja de hecho", q31_opt2: "En pareja", q31_opt3: "Soltero", q31_opt4: "Es complicado", q31_opt5: "Recientemente separado",
+            q32: "32. ¿Desde cuándo estás en esta situación?",
+            q32_opt1: "Menos de 6 meses", q32_opt2: "6 meses - 2 años", q32_opt3: "2 - 5 años", q32_opt4: "5 - 10 años", q32_opt5: "Más de 10 años",
+            q33: "33. Tu relación actual (o última) te aporta:",
+            q33_opt1: "Realización", q33_opt2: "Seguridad", q33_opt3: "Pasión", q33_opt4: "Tormento", q33_opt5: "No mucho",
+            q34: "34. Tu nivel de confianza en el amor:",
+            q35: "35. ¿Has sido infiel alguna vez?",
+            q35_opt3: "Lo he pensado",
+            q36: "36. Tu pareja ideal debe sobre todo ser:",
+            q36_opt1: "Estable y confiable", q36_opt2: "Ambicioso", q36_opt3: "Divertido y ligero", q36_opt4: "Intelectual", q36_opt5: "Apasionado",
+            q37: "37. La comunicación en tu pareja es:",
+            q37_opt1: "Excelente", q37_opt2: "Buena", q37_opt3: "Difícil", q37_opt4: "Inexistente",
+            q38: "38. Sueñas con:",
+            q38_opt1: "Casarte", q38_opt2: "Tener hijos", q38_opt3: "Tu libertad", q38_opt4: "Conocer a alguien", q38_opt5: "Reconstruir",
+            q39: "39. Tu relación con tu cuerpo/intimidad:",
+            q40: "40. Tus relaciones pasadas han sido mayoritariamente:",
+            q40_opt1: "Duraderas", q40_opt2: "Cortas", q40_opt3: "Tóxicas", q40_opt4: "Intensas pero breves",
+            wellbeing_title: "🌿 Tu bienestar y entorno",
+            q_range_41_50: "Preguntas 41 a 50",
+            q41: "41. Tu nivel de estrés general:",
+            q42: "42. Tu calidad de sueño:",
+            q42_opt1: "Excelente", q42_opt2: "Buena", q42_opt3: "Media", q42_opt4: "Mala",
+            q43: "43. ¿Haces ejercicio regularmente?",
+            q43_opt1: "Diariamente", q43_opt2: "Semanalmente", q43_opt3: "Ocasionalmente", q43_opt4: "Nunca",
+            q44: "44. Tu entorno de vida es:",
+            q44_opt1: "Urbano", q44_opt2: "Suburbano", q44_opt3: "Rural", q44_opt4: "En el extranjero",
+            q45: "45. ¿Te sientes seguro donde vives?",
+            q45_opt1: "Muy seguro", q45_opt2: "Moderadamente", q45_opt3: "Poco", q45_opt4: "No en absoluto",
+            q46: "46. Tu relación con el dinero:",
+            q46_opt1: "Soy ahorrador", q46_opt2: "Gasto fácilmente", q46_opt3: "Tengo deudas", q46_opt4: "Invierto",
+            q47: "47. ¿Te sientes libre en tu día a día? (1-10)",
+            q48: "48. ¿Tienes un proyecto importante en curso?",
+            q48_opt1: "Profesional", q48_opt2: "Personal", q48_opt3: "Ninguno", q48_opt4: "Varios",
+            q49: "49. Tu espiritualidad/filosofía de vida:",
+            q49_opt1: "Religioso", q49_opt2: "Espiritual", q49_opt3: "Agnóstico", q49_opt4: "Ateo", q49_opt5: "Filósofo",
+            q50: "50. Si pudieras cambiar UNA cosa mañana, sería:",
+            q50_opt1: "Mi trabajo", q50_opt2: "Mi hogar", q50_opt3: "Mi relación", q50_opt4: "Mi salud", q50_opt5: "Mis finanzas", q50_opt6: "Nada, todo va bien",
+            btn_generate: "Generar mi predicción detallada",
+            load_1: "Calculando tu carta natal completa...",
+            load_2: "Analizando tránsitos planetarios en 5 años...",
+            load_3: "Generando informe narrativo personalizado...",
+            your_future: "Tu futuro detallado",
+            report_generated: "Informe generado el",
+            sun: "Sol", moon: "Luna", ascendant: "Ascendente",
+            astro_map: "🌟 Tu mapa astral personal",
+            report_5y: "📋 Informe de predicción a 5 años",
+            report_desc: "Este informe fue generado por nuestra IA cruzando tu carta natal completa con tu perfil psicológico extraído de las 50 preguntas.",
+            pred_work_title: "Carrera y Finanzas",
+            pred_love_title: "Amor y Relaciones",
+            pred_family_title: "Familia y Hogar",
+            pred_friends_title: "Amigos y Vida Social",
+            pred_wellbeing_title: "Bienestar, Salud y Entorno",
+            premium_title: "👑 Visión a 10 años y Plan de mejora",
+            premium_desc: "Desbloquea el análisis completo a largo plazo y recibe un plan de acción personalizado.",
+            pred_10y_title: "Visión decenal detallada",
+            pred_suggestions_title: "Plan de acción personalizado",
+            pred_warnings_title: "Alertas y períodos críticos",
+            premium_price_text: "Acceso ilimitado al informe completo<br>Pago único seguro",
+            btn_unlock: "Desbloquear ahora",
+            btn_restart: "🔄 Nueva predicción",
+            signs: ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],
+            planets: {'Soleil':'Sol','Lune':'Luna','Mercure':'Mercurio','Venus':'Venus','Mars':'Marte','Jupiter':'Júpiter','Saturne':'Saturno','Uranus':'Urano','Neptune':'Neptuno','Pluton':'Plutón'},
+            planetDesc: {'Soleil':'tu esencia','Lune':'tus emociones','Mercure':'tu comunicación','Venus':'tu amor','Mars':'tu acción','Jupiter':'tu expansión','Saturne':'tus desafíos','Uranus':'tus rupturas','Neptune':'tus sueños','Pluton':'tus transformaciones'},
+            signTraits: {
+                'Aries':{e:'fuego',t:'impulsivo, valiente, pionero',c:'la paciencia'},
+                'Tauro':{e:'tierra',t:'estable, sensual, perseverante',c:'la adaptación'},
+                'Géminis':{e:'aire',t:'curioso, adaptable, comunicativo',c:'la concentración'},
+                'Cáncer':{e:'agua',t:'intuitivo, protector, emocional',c:'el desapego'},
+                'Leo':{e:'fuego',t:'carismático, creativo, leal',c:'la humildad'},
+                'Virgo':{e:'tierra',t:'analítico, servicial, perfeccionista',c:'la aceptación'},
+                'Libra':{e:'aire',t:'diplomático, esteta, equitativo',c:'la decisión'},
+                'Escorpio':{e:'agua',t:'intenso, estratega, transformador',c:'el perdón'},
+                'Sagitario':{e:'fuego',t:'aventurero, filósofo, optimista',c:'el compromiso'},
+                'Capricornio':{e:'tierra',t:'ambicioso, disciplinado, pragmático',c:'la espontaneidad'},
+                'Acuario':{e:'aire',t:'original, humanista, independiente',c:'la intimidad'},
+                'Piscis':{e:'agua',t:'compasivo, imaginativo, espiritual',c:'los límites'}
+            },
+            date_pred: "dentro de {months} meses",
+            date_spring: "primavera {year}",
+            date_autumn: "otoño {year}",
+            date_year: "el año {year}",
+            alert_burnout: "Alerta roja bienestar",
+            consolidation: "consolidación natural",
+            evolution: "evolución necesaria",
+            turbulence: "turbulencia profesional",
+            preparation: "preparación",
+            alert: "Alerta",
+            period_critical: "período crítico",
+            period_favorable: "período favorable",
+            period_intense: "período intenso"
+        },
+
+        it: {
+            tagline: "L'IA che legge il tuo futuro nelle stelle",
+            welcome_title: "🔮 Benvenuto",
+            welcome_desc: "Il nostro algoritmo di IA, combinato con un'analisi astrologica completa del tuo tema natale (tutti i pianeti, case e aspetti), genererà una predizione dettagliata della tua vita tra 5 anni. Rispondi alle 50 domande con sincerità per un'analisi ottimale.",
+            discover_title: "✨ Cosa scoprirai:",
+            discover_1: "Il tuo tema natale completo (Sole, Luna, Mercurio, Venere, Marte, Giove, Saturno, Urano, Nettuno, Plutone)",
+            discover_2: "Un rapporto narrativo dettagliato e personalizzato per ogni area della tua vita",
+            discover_3: "Predizioni temporali precise (quando avverranno gli eventi chiave)",
+            discover_4: "Le tue opportunità, sfide e periodi critici futuri",
+            btn_start: "Inizia la mia analisi",
+            identity_title: "👤 La tua identità cosmica",
+            label_pseudo: "Il tuo pseudonimo",
+            ph_pseudo: "Come vorresti essere chiamato?",
+            label_birthdate: "Data di nascita",
+            label_birthtime: "Ora di nascita",
+            label_birthplace: "Luogo di nascita",
+            ph_birthplace: "Città, Paese",
+            label_gender: "Sesso alla nascita (per analisi energetica)",
+            opt_female: "Femminile", opt_male: "Maschio", opt_nb: "Non binario",
+            btn_continue: "Continua",
+            past_title: "⏳ Il tuo passato e famiglia",
+            q_range_1_10: "Domande da 1 a 10",
+            q1: "1. Come descriveresti la tua infanzia?",
+            q1_opt1: "Molto felice", q1_opt2: "Stabile", q1_opt3: "Difficile", q1_opt4: "Caotica",
+            q2: "2. Qual è la tua posizione tra i fratelli?",
+            q2_opt1: "Maggiore", q2_opt2: "Minore", q2_opt3: "Di mezzo", q2_opt4: "Figlio unico",
+            q3: "3. I tuoi genitori sono ancora insieme?",
+            q3_opt1: "Sì", q3_opt2: "No", q3_opt3: "Uno o entrambi defunti",
+            q4: "4. Con quale frequenza vedi la tua famiglia?",
+            q4_opt1: "Quotidianamente", q4_opt2: "Settimanalmente", q4_opt3: "Mensilmente", q4_opt4: "Raramente/Mai",
+            q5: "5. Hai figli?",
+            q5_opt1: "Sì", q5_opt2: "No", q5_opt3: "Aspetto un figlio", q5_opt4: "È nei miei piani",
+            q6: "6. Qual è stato il più grande trauma della tua vita? (scala 1-10)",
+            q7: "7. Il tuo rapporto con tua madre è:",
+            q7_opt1: "Eccellente", q7_opt2: "Buono", q7_opt3: "Teso", q7_opt4: "Inesistente",
+            q8: "8. Il tuo rapporto con tuo padre è:",
+            q8_opt1: "Eccellente", q8_opt2: "Buono", q8_opt3: "Teso", q8_opt4: "Inesistente",
+            q9: "9. Ti sei mai trasferito lontano dalla tua città natale?",
+            q9_opt1: "Sì", q9_opt2: "No", q9_opt3: "Sì, all'estero",
+            q10: "10. Quale emozione domina quando pensi al tuo passato?",
+            q10_opt1: "Nostalgia", q10_opt2: "Rimpianto", q10_opt3: "Orgoglio", q10_opt4: "Rabbia", q10_opt5: "Pace",
+            friends_title: "🤝 La tua cerchia sociale",
+            q_range_11_20: "Domande da 11 a 20",
+            q11: "11. Quanti amici stretti hai?",
+            q11_opt4: "Più di 10",
+            q12: "12. I tuoi amici sono principalmente:",
+            q12_opt1: "D'infanzia", q12_opt2: "Di studi", q12_opt3: "Di lavoro", q12_opt4: "Dei social media", q12_opt5: "Un misto",
+            q13: "13. Con quale frequenza esci con amici?",
+            q13_opt1: "Quasi quotidianamente", q13_opt2: "Una volta a settimana", q13_opt3: "Una volta al mese", q13_opt4: "Raramente",
+            q14: "14. Ti senti supportato dai tuoi amici? (1-10)",
+            q15: "15. Hai vissuto un tradimento amichevole recente?",
+            yes: "Sì", no: "No",
+            q15_opt3: "È stato molto tempo fa",
+            q16: "16. Preferisci:",
+            q16_opt1: "Una cerchia ristretta e leale", q16_opt2: "Una grande rete", q16_opt3: "Essere solo",
+            q17: "17. I tuoi amici ti descriverebbero come:",
+            q17_opt1: "Un leader", q17_opt2: "Un consigliere", q17_opt3: "Divertente", q17_opt4: "Misterioso", q17_opt5: "Affidabile e stabile",
+            q18: "18. Usi i social media per mantenere le amicizie?",
+            q18_opt1: "Molto", q18_opt2: "Moderatamente", q18_opt3: "Poco", q18_opt4: "Mai",
+            q19: "19. Hai un "migliore amico"?",
+            q19_opt3: "Il mio partner", q19_opt4: "Il mio animale",
+            q20: "20. La tua cerchia sociale tende a:",
+            q20_opt1: "Crescere", q20_opt2: "Rimanere stabile", q20_opt3: "Ridursi",
+            work_title: "💼 La tua vita professionale",
+            q_range_21_30: "Domande da 21 a 30",
+            q21: "21. Qual è il tuo stato professionale?",
+            q21_opt1: "Dipendente", q21_opt2: "Autonomo", q21_opt3: "Studente", q21_opt4: "In cerca di lavoro", q21_opt5: "Pensionato",
+            q22: "22. Qual è il tuo reddito mensile netto approssimativo?",
+            q22_opt1: "Meno di 1000€", q22_opt5: "Più di 5000€",
+            q23: "23. Sei soddisfatto del tuo lavoro attuale? (1-10)",
+            q24: "24. Il tuo rapporto con i colleghi è:",
+            q24_opt1: "Eccellente", q24_opt2: "Buono", q24_opt3: "Neutrale", q24_opt4: "Teso", q24_opt5: "Tossico",
+            q25: "25. Il tuo livello di motivazione attuale:",
+            q26: "26. Lavori nel campo dei tuoi studi/sogni?",
+            q26_opt1: "Sì, esattamente", q26_opt2: "Più o meno", q26_opt3: "Per niente",
+            q27: "27. Il tuo superiore gerarchico è:",
+            q27_opt1: "Un mentore", q27_opt2: "Discreto", q27_opt3: "Assente", q27_opt4: "Difficile",
+            q28: "28. Ti vedi a cambiare mestiere tra 5 anni?",
+            q28_opt1: "Certamente", q28_opt2: "Probabilmente", q28_opt3: "Poco probabile", q28_opt4: "Mai",
+            q29: "29. Il tuo equilibrio vita lavoro/privata:",
+            q30: "30. Ti senti valorizzato al lavoro?",
+            q30_opt1: "Molto valorizzato", q30_opt2: "Moderatamente", q30_opt3: "Poco", q30_opt4: "Per niente",
+            love_title: "💕 La tua vita sentimentale",
+            q_range_31_40: "Domande da 31 a 40",
+            q31: "31. Qual è il tuo stato amoroso?",
+            q31_opt1: "Sposato/Convivente", q31_opt2: "In coppia", q31_opt3: "Single", q31_opt4: "È complicato", q31_opt5: "Recentemente separato",
+            q32: "32. Da quanto tempo sei in questa situazione?",
+            q32_opt1: "Meno di 6 mesi", q32_opt2: "6 mesi - 2 anni", q32_opt3: "2 - 5 anni", q32_opt4: "5 - 10 anni", q32_opt5: "Più di 10 anni",
+            q33: "33. La tua relazione attuale (o ultima) ti porta:",
+            q33_opt1: "Realizzazione", q33_opt2: "Sicurezza", q33_opt3: "Passione", q33_opt4: "Tormento", q33_opt5: "Non molto",
+            q34: "34. Il tuo livello di fiducia nell'amore:",
+            q35: "35. Sei mai stato infedele?",
+            q35_opt3: "Ci ho pensato",
+            q36: "36. Il tuo partner ideale deve prima di tutto essere:",
+            q36_opt1: "Stabile e affidabile", q36_opt2: "Ambizioso", q36_opt3: "Divertente e leggero", q36_opt4: "Intellettuale", q36_opt5: "Appassionato",
+            q37: "37. La comunicazione nella tua coppia è:",
+            q37_opt1: "Eccellente", q37_opt2: "Buona", q37_opt3: "Difficile", q37_opt4: "Inesistente",
+            q38: "38. Sogni di:",
+            q38_opt1: "Sposarti", q38_opt2: "Avere figli", q38_opt3: "La tua libertà", q38_opt4: "Incontrare qualcuno", q38_opt5: "Ricostruire",
+            q39: "39. Il tuo rapporto con il corpo/intimità:",
+            q40: "40. Le tue relazioni passate sono state principalmente:",
+            q40_opt1: "Durature", q40_opt2: "Brevi", q40_opt3: "Tossiche", q40_opt4: "Intense ma brevi",
+            wellbeing_title: "🌿 Il tuo benessere e ambiente",
+            q_range_41_50: "Domande da 41 a 50",
+            q41: "41. Il tuo livello di stress generale:",
+            q42: "42. La qualità del tuo sonno:",
+            q42_opt1: "Eccellente", q42_opt2: "Buona", q42_opt3: "Media", q42_opt4: "Scarsa",
+            q43: "43. Fai sport regolarmente?",
+            q43_opt1: "Quotidianamente", q43_opt2: "Settimanalmente", q43_opt3: "Occasionalmente", q43_opt4: "Mai",
+            q44: "44. Il tuo ambiente di vita è:",
+            q44_opt1: "Urbano", q44_opt2: "Periferico", q44_opt3: "Rurale", q44_opt4: "All'estero",
+            q45: "45. Ti senti al sicuro dove vivi?",
+            q45_opt1: "Molto al sicuro", q45_opt2: "Moderatamente", q45_opt3: "Poco", q45_opt4: "Per niente",
+            q46: "46. Il tuo rapporto con il denaro:",
+            q46_opt1: "Sono un risparmiatore", q46_opt2: "Spendo facilmente", q46_opt3: "Ho debiti", q46_opt4: "Investo",
+            q47: "47. Ti senti libero nella tua quotidianità? (1-10)",
+            q48: "48. Hai un progetto importante in corso?",
+            q48_opt1: "Professionale", q48_opt2: "Personale", q48_opt3: "Nessuno", q48_opt4: "Diversi",
+            q49: "49. La tua spiritualità/filosofia di vita:",
+            q49_opt1: "Religioso", q49_opt2: "Spirituale", q49_opt3: "Agnostico", q49_opt4: "Ateo", q49_opt5: "Filosofo",
+            q50: "50. Se potessi cambiare UNA cosa domani, sarebbe:",
+            q50_opt1: "Il mio lavoro", q50_opt2: "La mia casa", q50_opt3: "La mia relazione", q50_opt4: "La mia salute", q50_opt5: "Le mie finanze", q50_opt6: "Niente, va tutto bene",
+            btn_generate: "Genera la mia predizione dettagliata",
+            load_1: "Calcolando il tuo tema natale completo...",
+            load_2: "Analizzando i transiti planetari in 5 anni...",
+            load_3: "Generando rapporto narrativo personalizzato...",
+            your_future: "Il tuo futuro dettagliato",
+            report_generated: "Rapporto generato il",
+            sun: "Sole", moon: "Luna", ascendant: "Ascendente",
+            astro_map: "🌟 La tua carta astrale personale",
+            report_5y: "📋 Rapporto di predizione a 5 anni",
+            report_desc: "Questo rapporto è stato generato dalla nostra IA incrociando il tuo tema natale completo con il tuo profilo psicologico estratto dalle 50 domande.",
+            pred_work_title: "Carriera e Finanze",
+            pred_love_title: "Amore e Relazioni",
+            pred_family_title: "Famiglia e Casa",
+            pred_friends_title: "Amici e Vita Sociale",
+            pred_wellbeing_title: "Benessere, Salute e Ambiente",
+            premium_title: "👑 Visione a 10 anni e Piano di miglioramento",
+            premium_desc: "Sblocca l'analisi completa a lungo termine e ricevi un piano d'azione personalizzato.",
+            pred_10y_title: "Visione decennale dettagliata",
+            pred_suggestions_title: "Piano d'azione personalizzato",
+            pred_warnings_title: "Allerte e periodi critici",
+            premium_price_text: "Accesso illimitato al rapporto completo<br>Pagamento unico sicuro",
+            btn_unlock: "Sblocca ora",
+            btn_restart: "🔄 Nuova predizione",
+            signs: ['Ariete','Toro','Gemelli','Cancro','Leone','Vergine','Bilancia','Scorpione','Sagittario','Capricorno','Acquario','Pesci'],
+            planets: {'Soleil':'Sole','Lune':'Luna','Mercure':'Mercurio','Venus':'Venere','Mars':'Marte','Jupiter':'Giove','Saturne':'Saturno','Uranus':'Urano','Neptune':'Nettuno','Pluton':'Plutone'},
+            planetDesc: {'Soleil':'la tua essenza','Lune':'le tue emozioni','Mercure':'la tua comunicazione','Venus':'il tuo amore','Mars':'la tua azione','Jupiter':'la tua espansione','Saturne':'le tue sfide','Uranus':'le tue rotture','Neptune':'i tuoi sogni','Pluton':'le tue trasformazioni'},
+            signTraits: {
+                'Ariete':{e:'fuoco',t:'impulsivo, coraggioso, pioniere',c:'la pazienza'},
+                'Toro':{e:'terra',t:'stabile, sensuale, perseverante',c:'l'adattamento'},
+                'Gemelli':{e:'aria',t:'curioso, adattabile, comunicativo',c:'la concentrazione'},
+                'Cancro':{e:'acqua',t:'intuitivo, protettivo, emotivo',c:'il distacco'},
+                'Leone':{e:'fuoco',t:'carismatico, creativo, leale',c:'l'umiltà'},
+                'Vergine':{e:'terra',t:'analitico, servizievole, perfezionista',c:'l'accettazione'},
+                'Bilancia':{e:'aria',t:'diplomatico, esteta, equo',c:'la decisione'},
+                'Scorpione':{e:'acqua',t:'intenso, stratega, trasformatore',c:'il perdono'},
+                'Sagittario':{e:'fuoco',t:'avventuroso, filosofo, ottimista',c:'l'impegno'},
+                'Capricorno':{e:'terra',t:'ambizioso, disciplinato, pragmatico',c:'la spontaneità'},
+                'Acquario':{e:'aria',t:'originale, umanitario, indipendente',c:'l'intimità'},
+                'Pesci':{e:'acqua',t:'compassionevole, immaginativo, spirituale',c:'i limiti'}
+            },
+            date_pred: "entro {months} mesi",
+            date_spring: "primavera {year}",
+            date_autumn: "autunno {year}",
+            date_year: "l'anno {year}",
+            alert_burnout: "Allerta rossa benessere",
+            consolidation: "consolidamento naturale",
+            evolution: "evoluzione necessaria",
+            turbulence: "turbulenza professionale",
+            preparation: "preparazione",
+            alert: "Allerta",
+            period_critical: "periodo critico",
+            period_favorable: "periodo favorevole",
+            period_intense: "periodo intenso"
+        },
+
+        de: {
+            tagline: "Die KI, die deine Zukunft in den Sternen liest",
+            welcome_title: "🔮 Willkommen",
+            welcome_desc: "Unser KI-Algorithmus, kombiniert mit einer vollständigen astrologischen Analyse deines Geburtshoroskops (alle Planeten, Häuser und Aspekte), wird eine detaillierte Vorhersage deines Lebens in 5 Jahren generieren. Beantworte die 50 Fragen aufrichtig für eine optimale Analyse.",
+            discover_title: "✨ Was du entdecken wirst:",
+            discover_1: "Dein vollständiges Geburtshoroskop (Sonne, Mond, Merkur, Venus, Mars, Jupiter, Saturn, Uranus, Neptun, Pluto)",
+            discover_2: "Ein detaillierter und personalisierter narrativer Bericht für jeden Bereich deines Lebens",
+            discover_3: "Präzise zeitliche Vorhersagen (wann Schlüsselereignisse eintreten werden)",
+            discover_4: "Deine Chancen, Herausforderungen und kritischen Perioden, die kommen",
+            btn_start: "Meine Analyse starten",
+            identity_title: "👤 Deine kosmische Identität",
+            label_pseudo: "Dein Pseudonym",
+            ph_pseudo: "Wie möchtest du genannt werden?",
+            label_birthdate: "Geburtsdatum",
+            label_birthtime: "Geburtszeit",
+            label_birthplace: "Geburtsort",
+            ph_birthplace: "Stadt, Land",
+            label_gender: "Geschlecht bei Geburt (für energetische Analyse)",
+            opt_female: "Weiblich", opt_male: "Männlich", opt_nb: "Nicht-binär",
+            btn_continue: "Weiter",
+            past_title: "⏳ Deine Vergangenheit und Familie",
+            q_range_1_10: "Fragen 1 bis 10",
+            q1: "1. Wie würdest du deine Kindheit beschreiben?",
+            q1_opt1: "Sehr glücklich", q1_opt2: "Stabil", q1_opt3: "Schwierig", q1_opt4: "Chaotisch",
+            q2: "2. Was ist deine Position unter den Geschwistern?",
+            q2_opt1: "Älteste(r)", q2_opt2: "Jüngste(r)", q2_opt3: "Mittlere(r)", q2_opt4: "Einzelkind",
+            q3: "3. Sind deine Eltern noch zusammen?",
+            q3_opt1: "Ja", q3_opt2: "Nein", q3_opt3: "Ein oder beide verstorben",
+            q4: "4. Wie oft siehst du deine Familie?",
+            q4_opt1: "Täglich", q4_opt2: "Wöchentlich", q4_opt3: "Monatlich", q4_opt4: "Selten/Nie",
+            q5: "5. Hast du Kinder?",
+            q5_opt1: "Ja", q5_opt2: "Nein", q5_opt3: "Ich erwarte ein Kind", q5_opt4: "Es ist in meinen Plänen",
+            q6: "6. Was war das größte Trauma deines Lebens? (Skala 1-10)",
+            q7: "7. Deine Beziehung zu deiner Mutter ist:",
+            q7_opt1: "Hervorragend", q7_opt2: "Gut", q7_opt3: "Gespannt", q7_opt4: "Nicht existent",
+            q8: "8. Deine Beziehung zu deinem Vater ist:",
+            q8_opt1: "Hervorragend", q8_opt2: "Gut", q8_opt3: "Gespannt", q8_opt4: "Nicht existent",
+            q9: "9. Bist du schon weit weg von deiner Heimatstadt gezogen?",
+            q9_opt1: "Ja", q9_opt2: "Nein", q9_opt3: "Ja, ins Ausland",
+            q10: "10. Welche Emotion dominiert, wenn du an deine Vergangenheit denkst?",
+            q10_opt1: "Nostalgie", q10_opt2: "Bedauern", q10_opt3: "Stolz", q10_opt4: "Wut", q10_opt5: "Frieden",
+            friends_title: "🤝 Dein sozialer Kreis",
+            q_range_11_20: "Fragen 11 bis 20",
+            q11: "11. Wie viele enge Freunde hast du?",
+            q11_opt4: "Mehr als 10",
+            q12: "12. Deine Freunde sind hauptsächlich:",
+            q12_opt1: "Aus der Kindheit", q12_opt2: "Vom Studium", q12_opt3: "Von der Arbeit", q12_opt4: "Aus sozialen Medien", q12_opt5: "Eine Mischung",
+            q13: "13. Wie oft gehst du mit Freunden aus?",
+            q13_opt1: "Fast täglich", q13_opt2: "Einmal pro Woche", q13_opt3: "Einmal pro Monat", q13_opt4: "Selten",
+            q14: "14. Fühlst du dich von deinen Freunden unterstützt? (1-10)",
+            q15: "15. Hast du kürzlich einen Freundschaftsverrat erlebt?",
+            yes: "Ja", no: "Nein",
+            q15_opt3: "Es war vor langer Zeit",
+            q16: "16. Bevorzugst du:",
+            q16_opt1: "Einen kleinen loyalen Kreis", q16_opt2: "Ein großes Netzwerk", q16_opt3: "Allein sein",
+            q17: "17. Deine Freunde würden dich als beschreiben:",
+            q17_opt1: "Einen Anführer", q17_opt2: "Einen Berater", q17_opt3: "Jemanden Lustigen", q17_opt4: "Mysteriös", q17_opt5: "Zuverlässig und stabil",
+            q18: "18. Nutzt du soziale Medien, um Freundschaften zu pflegen?",
+            q18_opt1: "Sehr viel", q18_opt2: "Mäßig", q18_opt3: "Wenig", q18_opt4: "Nie",
+            q19: "19. Hast du einen "besten Freund"?",
+            q19_opt3: "Mein Partner", q19_opt4: "Mein Haustier",
+            q20: "20. Dein sozialer Kreis neigt dazu:",
+            q20_opt1: "Zu wachsen", q20_opt2: "Stabil zu bleiben", q20_opt3: "Sich zu verkleinern",
+            work_title: "💼 Dein Berufsleben",
+            q_range_21_30: "Fragen 21 bis 30",
+            q21: "21. Was ist dein beruflicher Status?",
+            q21_opt1: "Angestellte(r)", q21_opt2: "Selbstständige(r)", q21_opt3: "Student(in)", q21_opt4: "Auf Jobsuche", q21_opt5: "Rentner(in)",
+            q22: "22. Was ist dein ungefähres monatliches Nettoeinkommen?",
+            q22_opt1: "Weniger als 1000€", q22_opt5: "Mehr als 5000€",
+            q23: "23. Bist du mit deiner aktuellen Arbeit zufrieden? (1-10)",
+            q24: "24. Deine Beziehung zu deinen Kollegen ist:",
+            q24_opt1: "Hervorragend", q24_opt2: "Gut", q24_opt3: "Neutral", q24_opt4: "Gespannt", q24_opt5: "Toxisch",
+            q25: "25. Dein aktuelles Motivationsniveau:",
+            q26: "26. Arbeitest du in deinem Studien-/Traumbereich?",
+            q26_opt1: "Ja, genau", q26_opt2: "Mehr oder weniger", q26_opt3: "Gar nicht",
+            q27: "27. Dein Vorgesetzter ist:",
+            q27_opt1: "Ein Mentor", q27_opt2: "In Ordnung", q27_opt3: "Abwesend", q27_opt4: "Schwierig",
+            q28: "28. Siehst du dich in 5 Jahren im Beruf wechseln?",
+            q28_opt1: "Sicherlich", q28_opt2: "Wahrscheinlich", q28_opt3: "Unwahrscheinlich", q28_opt4: "Niemals",
+            q29: "29. Deine Work-Life-Balance:",
+            q30: "30. Fühlst du dich bei der Arbeit geschätzt?",
+            q30_opt1: "Sehr geschätzt", q30_opt2: "Mäßig", q30_opt3: "Wenig", q30_opt4: "Gar nicht",
+            love_title: "💕 Dein Liebesleben",
+            q_range_31_40: "Fragen 31 bis 40",
+            q31: "31. Was ist dein Beziehungsstatus?",
+            q31_opt1: "Verheiratet/Lebenspartnerschaft", q31_opt2: "In einer Beziehung", q31_opt3: "Single", q31_opt4: "Es ist kompliziert", q31_opt5: "Kürzlich getrennt",
+            q32: "32. Seit wann bist du in dieser Situation?",
+            q32_opt1: "Weniger als 6 Monate", q32_opt2: "6 Monate - 2 Jahre", q32_opt3: "2 - 5 Jahre", q32_opt4: "5 - 10 Jahre", q32_opt5: "Mehr als 10 Jahre",
+            q33: "33. Deine aktuelle (oder letzte) Beziehung bringt dir:",
+            q33_opt1: "Erfüllung", q33_opt2: "Sicherheit", q33_opt3: "Leidenschaft", q33_opt4: "Qual", q33_opt5: "Nicht viel",
+            q34: "34. Dein Vertrauensniveau in die Liebe:",
+            q35: "35. Warst du schon einmal untreu?",
+            q35_opt3: "Ich habe darüber nachgedacht",
+            q36: "36. Dein idealer Partner sollte vor allem sein:",
+            q36_opt1: "Stabil und zuverlässig", q36_opt2: "Ehrgeizig", q36_opt3: "Lustig und leicht", q36_opt4: "Intellektuell", q36_opt5: "Leidenschaftlich",
+            q37: "37. Die Kommunikation in deiner Beziehung ist:",
+            q37_opt1: "Hervorragend", q37_opt2: "Gut", q37_opt3: "Schwierig", q37_opt4: "Nicht existent",
+            q38: "38. Du träumst von:",
+            q38_opt1: "Heiraten", q38_opt2: "Kindern haben", q38_opt3: "Deiner Freiheit", q38_opt4: "Jemandem begegnen", q38_opt5: "Wiederaufbauen",
+            q39: "39. Deine Beziehung zu deinem Körper/Intimität:",
+            q40: "40. Deine vergangenen Beziehungen waren hauptsächlich:",
+            q40_opt1: "Lang anhaltend", q40_opt2: "Kurz", q40_opt3: "Toxisch", q40_opt4: "Intensiv aber kurz",
+            wellbeing_title: "🌿 Dein Wohlbefinden und Umfeld",
+            q_range_41_50: "Fragen 41 bis 50",
+            q41: "41. Dein allgemeiner Stresslevel:",
+            q42: "42. Deine Schlafqualität:",
+            q42_opt1: "Hervorragend", q42_opt2: "Gut", q42_opt3: "Durchschnittlich", q42_opt4: "Schlecht",
+            q43: "43. Treibst du regelmäßig Sport?",
+            q43_opt1: "Täglich", q43_opt2: "Wöchentlich", q43_opt3: "Gelegentlich", q43_opt4: "Nie",
+            q44: "44. Deine Lebensumgebung ist:",
+            q44_opt1: "Städtisch", q44_opt2: "Vorstädtisch", q44_opt3: "Ländlich", q44_opt4: "Im Ausland",
+            q45: "45. Fühlst du dich sicher, wo du lebst?",
+            q45_opt1: "Sehr sicher", q45_opt2: "Mäßig", q45_opt3: "Wenig", q45_opt4: "Gar nicht",
+            q46: "46. Deine Beziehung zum Geld:",
+            q46_opt1: "Ich bin ein Sparer", q46_opt2: "Ich gebe leicht aus", q46_opt3: "Ich habe Schulden", q46_opt4: "Ich investiere",
+            q47: "47. Fühlst du dich frei in deinem Alltag? (1-10)",
+            q48: "48. Hast du ein wichtiges Projekt in Arbeit?",
+            q48_opt1: "Beruflich", q48_opt2: "Persönlich", q48_opt3: "Keines", q48_opt4: "Mehrere",
+            q49: "49. Deine Spiritualität/Lebensphilosophie:",
+            q49_opt1: "Religiös", q49_opt2: "Spirituell", q49_opt3: "Agnostisch", q49_opt4: "Atheist", q49_opt5: "Philosoph",
+            q50: "50. Wenn du EINE Sache morgen ändern könntest, wäre es:",
+            q50_opt1: "Meine Arbeit", q50_opt2: "Mein Zuhause", q50_opt3: "Meine Beziehung", q50_opt4: "Meine Gesundheit", q50_opt5: "Meine Finanzen", q50_opt6: "Nichts, alles ist gut",
+            btn_generate: "Meine detaillierte Vorhersage generieren",
+            load_1: "Berechne dein vollständiges Geburtshoroskop...",
+            load_2: "Analysiere planetarische Transite über 5 Jahre...",
+            load_3: "Generiere personalisierten narrativen Bericht...",
+            your_future: "Deine detaillierte Zukunft",
+            report_generated: "Bericht generiert am",
+            sun: "Sonne", moon: "Mond", ascendant: "Aszendent",
+            astro_map: "🌟 Deine persönliche astrologische Karte",
+            report_5y: "📋 5-Jahres-Vorhersagebericht",
+            report_desc: "Dieser Bericht wurde von unserer KI generiert, indem dein vollständiges Geburtshoroskop mit deinem psychologischen Profil aus den 50 Fragen gekreuzt wurde.",
+            pred_work_title: "Karriere & Finanzen",
+            pred_love_title: "Liebe & Beziehungen",
+            pred_family_title: "Familie & Zuhause",
+            pred_friends_title: "Freunde & Sozialleben",
+            pred_wellbeing_title: "Wohlbefinden, Gesundheit & Umfeld",
+            premium_title: "👑 10-Jahres-Vision & Verbesserungsplan",
+            premium_desc: "Schalte die vollständige Langzeitanalyse frei und erhalte einen personalisierten Aktionsplan.",
+            pred_10y_title: "Detaillierte Dekaden-Vision",
+            pred_suggestions_title: "Personalisierter Aktionsplan",
+            pred_warnings_title: "Warnungen und kritische Perioden",
+            premium_price_text: "Unbegrenzter Zugang zum vollständigen Bericht<br>Sichere Einmalzahlung",
+            btn_unlock: "Jetzt freischalten",
+            btn_restart: "🔄 Neue Vorhersage",
+            signs: ['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'],
+            planets: {'Soleil':'Sonne','Lune':'Mond','Mercure':'Merkur','Venus':'Venus','Mars':'Mars','Jupiter':'Jupiter','Saturne':'Saturn','Uranus':'Uranus','Neptune':'Neptun','Pluton':'Pluto'},
+            planetDesc: {'Soleil':'dein Wesen','Lune':'deine Emotionen','Mercure':'deine Kommunikation','Venus':'deine Liebe','Mars':'deine Aktion','Jupiter':'deine Expansion','Saturne':'deine Herausforderungen','Uranus':'deine Brüche','Neptune':'deine Träume','Pluton':'deine Transformationen'},
+            signTraits: {
+                'Widder':{e:'Feuer',t:'impulsiv, mutig, Pionier',c:'die Geduld'},
+                'Stier':{e:'Erde',t:'stabil, sinnlich, beharrlich',c:'die Anpassung'},
+                'Zwillinge':{e:'Luft',t:'neugierig, anpassungsfähig, kommunikativ',c:'die Konzentration'},
+                'Krebs':{e:'Wasser',t:'intuitiv, beschützend, emotional',c:'das Loslassen'},
+                'Löwe':{e:'Feuer',t:'charismatisch, kreativ, loyal',c:'die Bescheidenheit'},
+                'Jungfrau':{e:'Erde',t:'analytisch, hilfsbereit, perfektionistisch',c:'die Akzeptanz'},
+                'Waage':{e:'Luft',t:'diplomatisch, ästhetisch, fair',c:'die Entscheidung'},
+                'Skorpion':{e:'Wasser',t:'intensiv, strategisch, transformierend',c:'die Vergebung'},
+                'Schütze':{e:'Feuer',t:'abenteuerlustig, philosophisch, optimistisch',c:'das Engagement'},
+                'Steinbock':{e:'Erde',t:'ehrgeizig, diszipliniert, pragmatisch',c:'die Spontaneität'},
+                'Wassermann':{e:'Luft',t:'originell, humanitär, unabhängig',c:'die Intimität'},
+                'Fische':{e:'Wasser',t:'mitfühlend, einfallsreich, spirituell',c:'die Grenzen'}
+            },
+            date_pred: "innerhalb von {months} Monaten",
+            date_spring: "Frühling {year}",
+            date_autumn: "Herbst {year}",
+            date_year: "das Jahr {year}",
+            alert_burnout: "Rote Wohlbefinden-Warnung",
+            consolidation: "natürliche Konsolidierung",
+            evolution: "notwendige Evolution",
+            turbulence: "berufliche Turbulenz",
+            preparation: "Vorbereitung",
+            alert: "Warnung",
+            period_critical: "kritische Periode",
+            period_favorable: "günstige Periode",
+            period_intense: "intensive Periode"
+        },
+
+        ru: {
+            tagline: "ИИ, который читает ваше будущее в звездах",
+            welcome_title: "🔮 Добро пожаловать",
+            welcome_desc: "Наш ИИ-алгоритм в сочетании с полным астрологическим анализом вашей натальной карты (все планеты, дома и аспекты) сгенерирует детальное предсказание вашей жизни через 5 лет. Ответьте на 50 вопросов честно для оптимального анализа.",
+            discover_title: "✨ Что вы откроете:",
+            discover_1: "Ваша полная натальная карта (Солнце, Луна, Меркурий, Венера, Марс, Юпитер, Сатурн, Уран, Нептун, Плутон)",
+            discover_2: "Детальный персонализированный повествовательный отчет для каждой сферы вашей жизни",
+            discover_3: "Точные временные предсказания (когда произойдут ключевые события)",
+            discover_4: "Ваши возможности, вызовы и критические периоды впереди",
+            btn_start: "Начать мой анализ",
+            identity_title: "👤 Ваша космическая идентичность",
+            label_pseudo: "Ваш псевдоним",
+            ph_pseudo: "Как бы вы хотели, чтобы вас называли?",
+            label_birthdate: "Дата рождения",
+            label_birthtime: "Время рождения",
+            label_birthplace: "Место рождения",
+            ph_birthplace: "Город, Страна",
+            label_gender: "Пол при рождении (для энергетического анализа)",
+            opt_female: "Женский", opt_male: "Мужской", opt_nb: "Небинарный",
+            btn_continue: "Продолжить",
+            past_title: "⏳ Ваше прошлое и семья",
+            q_range_1_10: "Вопросы 1-10",
+            q1: "1. Как бы вы описали свое детство?",
+            q1_opt1: "Очень счастливое", q1_opt2: "Стабильное", q1_opt3: "Трудное", q1_opt4: "Хаотичное",
+            q2: "2. Каково ваше положение среди братьев и сестер?",
+            q2_opt1: "Старший(ая)", q2_opt2: "Младший(ая)", q2_opt3: "Средний(ая)", q2_opt4: "Единственный ребенок",
+            q3: "3. Ваши родители все еще вместе?",
+            q3_opt1: "Да", q3_opt2: "Нет", q3_opt3: "Один или оба умерли",
+            q4: "4. Как часто вы видите свою семью?",
+            q4_opt1: "Ежедневно", q4_opt2: "Еженедельно", q4_opt3: "Ежемесячно", q4_opt4: "Редко/Никогда",
+            q5: "5. У вас есть дети?",
+            q5_opt1: "Да", q5_opt2: "Нет", q5_opt3: "Жду ребенка", q5_opt4: "В планах",
+            q6: "6. Какова была величайшая травма в вашей жизни? (шкала 1-10)",
+            q7: "7. Ваши отношения с матерью:",
+            q7_opt1: "Отличные", q7_opt2: "Хорошие", q7_opt3: "Напряженные", q7_opt4: "Не существуют",
+            q8: "8. Ваши отношения с отцом:",
+            q8_opt1: "Отличные", q8_opt2: "Хорошие", q8_opt3: "Напряженные", q8_opt4: "Не существуют",
+            q9: "9. Вы когда-нибудь переезжали далеко от родного города?",
+            q9_opt1: "Да", q9_opt2: "Нет", q9_opt3: "Да, за границу",
+            q10: "10. Какая эмоция доминирует, когда вы думаете о прошлом?",
+            q10_opt1: "Ностальгия", q10_opt2: "Сожаление", q10_opt3: "Гордость", q10_opt4: "Гнев", q10_opt5: "Покой",
+            friends_title: "🤝 Ваш социальный круг",
+            q_range_11_20: "Вопросы 11-20",
+            q11: "11. Сколько у вас близких друзей?",
+            q11_opt4: "Более 10",
+            q12: "12. Ваши друзья в основном:",
+            q12_opt1: "Из детства", q12_opt2: "Из учебы", q12_opt3: "С работы", q12_opt4: "Из соцсетей", q12_opt5: "Смешанные",
+            q13: "13. Как часто вы гуляете с друзьями?",
+            q13_opt1: "Почти ежедневно", q13_opt2: "Раз в неделю", q13_opt3: "Раз в месяц", q13_opt4: "Редко",
+            q14: "14. Чувствуете ли вы поддержку друзей? (1-10)",
+            q15: "15. Пережили ли вы недавнее предательство друга?",
+            yes: "Да", no: "Нет",
+            q15_opt3: "Это было давно",
+            q16: "16. Вы предпочитаете:",
+            q16_opt1: "Малый верный круг", q16_opt2: "Большую сеть", q16_opt3: "Быть одному",
+            q17: "17. Ваши друзья описали бы вас как:",
+            q17_opt1: "Лидера", q17_opt2: "Советника", q17_opt3: "Веселого человека", q17_opt4: "Загадочного", q17_opt5: "Надежного и стабильного",
+            q18: "18. Используете ли вы соцсети для поддержания дружбы?",
+            q18_opt1: "Много", q18_opt2: "Умеренно", q18_opt3: "Мало", q18_opt4: "Никогда",
+            q19: "19. Есть ли у вас "лучший друг"?",
+            q19_opt3: "Мой партнер", q19_opt4: "Мое животное",
+            q20: "20. Ваш социальный круг имеет тенденцию:",
+            q20_opt1: "Расти", q20_opt2: "Оставаться стабильным", q20_opt3: "Сокращаться",
+            work_title: "💼 Ваша профессиональная жизнь",
+            q_range_21_30: "Вопросы 21-30",
+            q21: "21. Каков ваш профессиональный статус?",
+            q21_opt1: "Наемный работник", q21_opt2: "Самозанятый", q21_opt3: "Студент", q21_opt4: "В поиске", q21_opt5: "Пенсионер",
+            q22: "22. Каков ваш примерный ежемесячный доход?",
+            q22_opt1: "Менее 1000€", q22_opt5: "Более 5000€",
+            q23: "23. Довольны ли вы текущей работой? (1-10)",
+            q24: "24. Ваши отношения с коллегами:",
+            q24_opt1: "Отличные", q24_opt2: "Хорошие", q24_opt3: "Нейтральные", q24_opt4: "Напряженные", q24_opt5: "Токсичные",
+            q25: "25. Ваш текущий уровень мотивации:",
+            q26: "26. Работаете ли вы в сфере своей мечты/учебы?",
+            q26_opt1: "Да, точно", q26_opt2: "Более или менее", q26_opt3: "Совсем нет",
+            q27: "27. Ваш начальник:",
+            q27_opt1: "Наставник", q27_opt2: "Нормальный", q27_opt3: "Отсутствует", q27_opt4: "Сложный",
+            q28: "28. Видите ли вы себя меняющим профессию через 5 лет?",
+            q28_opt1: "Определенно", q28_opt2: "Вероятно", q28_opt3: "Маловероятно", q28_opt4: "Никогда",
+            q29: "29. Ваш баланс работа/личная жизнь:",
+            q30: "30. Чувствуете ли вы себя ценным на работе?",
+            q30_opt1: "Очень ценным", q30_opt2: "Умеренно", q30_opt3: "Мало", q30_opt4: "Совсем нет",
+            love_title: "💕 Ваша личная жизнь",
+            q_range_31_40: "Вопросы 31-40",
+            q31: "31. Каков ваш семейный статус?",
+            q31_opt1: "Женат/Замужем", q31_opt2: "В отношениях", q31_opt3: "Одинок(а)", q31_opt4: "Все сложно", q31_opt5: "Недавно расстались",
+            q32: "32. Как долго вы в этой ситуации?",
+            q32_opt1: "Менее 6 месяцев", q32_opt2: "6 мес - 2 года", q32_opt3: "2 - 5 лет", q32_opt4: "5 - 10 лет", q32_opt5: "Более 10 лет",
+            q33: "33. Ваши текущие (или последние) отношения приносят:",
+            q33_opt1: "Самореализацию", q33_opt2: "Безопасность", q33_opt3: "Страсть", q33_opt4: "Мучение", q33_opt5: "Не много",
+            q34: "34. Ваш уровень доверия к любви:",
+            q35: "35. Были ли вы неверны?",
+            q35_opt3: "Думал(а) об этом",
+            q36: "36. Ваш идеальный партнер должен прежде всего быть:",
+            q36_opt1: "Стабильным и надежным", q36_opt2: "Амбициозным", q36_opt3: "Веселым и легким", q36_opt4: "Интеллектуалом", q36_opt5: "Страстным",
+            q37: "37. Общение в вашей паре:",
+            q37_opt1: "Отличное", q37_opt2: "Хорошее", q37_opt3: "Сложное", q37_opt4: "Не существует",
+            q38: "38. Вы мечтаете о:",
+            q38_opt1: "Браке", q38_opt2: "Детях", q38_opt3: "Свободе", q38_opt4: "Встрече с кем-то", q38_opt5: "Восстановлении",
+            q39: "39. Ваши отношения с телом/интимностью:",
+            q40: "40. Ваши прошлые отношения были в основном:",
+            q40_opt1: "Долгими", q40_opt2: "Короткими", q40_opt3: "Токсичными", q40_opt4: "Интенсивными, но короткими",
+            wellbeing_title: "🌿 Ваше благополучие и окружение",
+            q_range_41_50: "Вопросы 41-50",
+            q41: "41. Ваш общий уровень стресса:",
+            q42: "42. Качество вашего сна:",
+            q42_opt1: "Отличное", q42_opt2: "Хорошее", q42_opt3: "Среднее", q42_opt4: "Плохое",
+            q43: "43. Занимаетесь ли вы спортом регулярно?",
+            q43_opt1: "Ежедневно", q43_opt2: "Еженедельно", q43_opt3: "Время от времени", q43_opt4: "Никогда",
+            q44: "44. Ваша среда обитания:",
+            q44_opt1: "Городская", q44_opt2: "Пригород", q44_opt3: "Сельская", q44_opt4: "За границей",
+            q45: "45. Чувствуете ли вы себя в безопасности там, где живете?",
+            q45_opt1: "Очень безопасно", q45_opt2: "Умеренно", q45_opt3: "Мало", q45_opt4: "Совсем нет",
+            q46: "46. Ваши отношения с деньгами:",
+            q46_opt1: "Я бережливый", q46_opt2: "Легко трачу", q46_opt3: "У меня долги", q46_opt4: "Инвестирую",
+            q47: "47. Чувствуете ли вы себя свободным в повседневной жизни? (1-10)",
+            q48: "48. Есть ли у вас важный проект в работе?",
+            q48_opt1: "Профессиональный", q48_opt2: "Личный", q48_opt3: "Никакой", q48_opt4: "Несколько",
+            q49: "49. Ваша духовность/жизненная философия:",
+            q49_opt1: "Религиозный", q49_opt2: "Духовный", q49_opt3: "Агностик", q49_opt4: "Атеист", q49_opt5: "Философ",
+            q50: "50. Если бы вы могли изменить ОДНУ вещь завтра, это было бы:",
+            q50_opt1: "Работа", q50_opt2: "Жилье", q50_opt3: "Отношения", q50_opt4: "Здоровье", q50_opt5: "Финансы", q50_opt6: "Ничего, все хорошо",
+            btn_generate: "Сгенерировать мое детальное предсказание",
+            load_1: "Расчет вашей полной натальной карты...",
+            load_2: "Анализ планетарных транзитов на 5 лет...",
+            load_3: "Генерация персонализированного повествовательного отчета...",
+            your_future: "Ваше детальное будущее",
+            report_generated: "Отчет сгенерирован",
+            sun: "Солнце", moon: "Луна", ascendant: "Асцендент",
+            astro_map: "🌟 Ваша персональная астрологическая карта",
+            report_5y: "📋 Отчет предсказаний на 5 лет",
+            report_desc: "Этот отчет был сгенерирован нашим ИИ путем перекрестного анализа вашей полной натальной карты с вашим психологическим профилем, извлеченным из 50 вопросов.",
+            pred_work_title: "Карьера и Финансы",
+            pred_love_title: "Любовь и Отношения",
+            pred_family_title: "Семья и Дом",
+            pred_friends_title: "Друзья и Социальная жизнь",
+            pred_wellbeing_title: "Благополучие, Здоровье и Окружение",
+            premium_title: "👑 Видение на 10 лет и План улучшений",
+            premium_desc: "Разблокируйте полный долгосрочный анализ и получите персонализированный план действий.",
+            pred_10y_title: "Детальное десятилетнее видение",
+            pred_suggestions_title: "Персонализированный план действий",
+            pred_warnings_title: "Предупреждения и критические периоды",
+            premium_price_text: "Неограниченный доступ к полному отчету<br>Безопасный разовый платеж",
+            btn_unlock: "Разблокировать сейчас",
+            btn_restart: "🔄 Новое предсказание",
+            signs: ['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы'],
+            planets: {'Soleil':'Солнце','Lune':'Луна','Mercure':'Меркурий','Venus':'Венера','Mars':'Марс','Jupiter':'Юпитер','Saturne':'Сатурн','Uranus':'Уран','Neptune':'Нептун','Pluton':'Плутон'},
+            planetDesc: {'Soleil':'ваша сущность','Lune':'ваши эмоции','Mercure':'ваше общение','Venus':'ваша любовь','Mars':'ваше действие','Jupiter':'ваше расширение','Saturne':'ваши вызовы','Uranus':'ваши разрывы','Neptune':'ваши мечты','Pluton':'ваши трансформации'},
+            signTraits: {
+                'Овен':{e:'огонь',t:'импульсивный, храбрый, первопроходец',c:'терпение'},
+                'Телец':{e:'земля',t:'стабильный, чувственный, настойчивый',c:'адаптация'},
+                'Близнецы':{e:'воздух',t:'любопытный, адаптивный, коммуникабельный',c:'концентрация'},
+                'Рак':{e:'вода',t:'интуитивный, защитный, эмоциональный',c:'отпускание'},
+                'Лев':{e:'огонь',t:'харизматичный, творческий, верный',c:'смирение'},
+                'Дева':{e:'земля',t:'аналитичный, услужливый, перфекционист',c:'принятие'},
+                'Весы':{e:'воздух',t:'дипломатичный, эстет, справедливый',c:'решительность'},
+                'Скорпион':{e:'вода',t:'интенсивный, стратег, трансформатор',c:'прощение'},
+                'Стрелец':{e:'огонь',t:'любящий приключения, философ, оптимист',c:'обязательство'},
+                'Козерог':{e:'земля',t:'амбициозный, дисциплинированный, прагматичный',c:'спонтанность'},
+                'Водолей':{e:'воздух',t:'оригинальный, гуманист, независимый',c:'интимность'},
+                'Рыбы':{e:'вода',t:'сострадательный, воображающий, духовный',c:'границы'}
+            },
+            date_pred: "через {months} месяцев",
+            date_spring: "весна {year}",
+            date_autumn: "осень {year}",
+            date_year: "год {year}",
+            alert_burnout: "Красная тревога благополучия",
+            consolidation: "естественная консолидация",
+            evolution: "необходимая эволюция",
+            turbulence: "профессиональная турбулентность",
+            preparation: "подготовка",
+            alert: "Тревога",
+            period_critical: "критический период",
+            period_favorable: "благоприятный период",
+            period_intense: "интенсивный период"
+        },
+
+        zh: {
+            tagline: "在星空中读懂你未来的AI",
+            welcome_title: "🔮 欢迎",
+            welcome_desc: "我们的AI算法结合完整的占星分析（所有行星、宫位和相位），将生成你未来5年生活的详细预测。请真诚回答50个问题以获得最佳分析。",
+            discover_title: "✨ 你将发现：",
+            discover_1: "你的完整本命盘（太阳、月亮、水星、金星、火星、木星、土星、天王星、海王星、冥王星）",
+            discover_2: "针对你生活每个领域的详细个性化叙述报告",
+            discover_3: "精确的时间预测（关键事件何时发生）",
+            discover_4: "你未来的机遇、挑战和关键时期",
+            btn_start: "开始我的分析",
+            identity_title: "👤 你的宇宙身份",
+            label_pseudo: "你的昵称",
+            ph_pseudo: "你希望被怎么称呼？",
+            label_birthdate: "出生日期",
+            label_birthtime: "出生时间",
+            label_birthplace: "出生地点",
+            ph_birthplace: "城市，国家",
+            label_gender: "出生性别（用于能量分析）",
+            opt_female: "女性", opt_male: "男性", opt_nb: "非二元性别",
+            btn_continue: "继续",
+            past_title: "⏳ 你的过去和家庭",
+            q_range_1_10: "问题 1-10",
+            q1: "1. 你会如何描述你的童年？",
+            q1_opt1: "非常快乐", q1_opt2: "稳定", q1_opt3: "困难", q1_opt4: "混乱",
+            q2: "2. 你在兄弟姐妹中的位置是？",
+            q2_opt1: "老大", q2_opt2: "老幺", q2_opt3: "中间", q2_opt4: "独生子女",
+            q3: "3. 你的父母还在一起吗？",
+            q3_opt1: "是", q3_opt2: "否", q3_opt3: "一方或双方已故",
+            q4: "4. 你多久见一次家人？",
+            q4_opt1: "每天", q4_opt2: "每周", q4_opt3: "每月", q4_opt4: "很少/从不",
+            q5: "5. 你有孩子吗？",
+            q5_opt1: "有", q5_opt2: "没有", q5_opt3: "等待孩子", q5_opt4: "在计划中",
+            q6: "6. 你人生中最大的创伤是什么？（1-10分）",
+            q7: "7. 你与母亲的关系是：",
+            q7_opt1: "极好", q7_opt2: "良好", q7_opt3: "紧张", q7_opt4: "不存在",
+            q8: "8. 你与父亲的关系是：",
+            q8_opt1: "极好", q8_opt2: "良好", q8_opt3: "紧张", q8_opt4: "不存在",
+            q9: "9. 你曾经远离家乡搬家吗？",
+            q9_opt1: "是", q9_opt2: "否", q9_opt3: "是，去了国外",
+            q10: "10. 当你回忆过去时，哪种情绪占主导？",
+            q10_opt1: "怀旧", q10_opt2: "后悔", q10_opt3: "自豪", q10_opt4: "愤怒", q10_opt5: "平静",
+            friends_title: "🤝 你的社交圈",
+            q_range_11_20: "问题 11-20",
+            q11: "11. 你有多少亲密朋友？",
+            q11_opt4: "超过10个",
+            q12: "12. 你的朋友主要来自：",
+            q12_opt1: "童年", q12_opt2: "学校", q12_opt3: "工作", q12_opt4: "社交媒体", q12_opt5: "混合",
+            q13: "13. 你多久和朋友出去一次？",
+            q13_opt1: "几乎每天", q13_opt2: "每周一次", q13_opt3: "每月一次", q13_opt4: "很少",
+            q14: "14. 你感到朋友支持你吗？（1-10分）",
+            q15: "15. 你最近经历过朋友的背叛吗？",
+            yes: "是", no: "否",
+            q15_opt3: "那是很久以前的事了",
+            q16: "16. 你更喜欢：",
+            q16_opt1: "小而忠诚的圈子", q16_opt2: "庞大的网络", q16_opt3: "独处",
+            q17: "17. 你的朋友会把你描述为：",
+            q17_opt1: "领导者", q17_opt2: "顾问", q17_opt3: "有趣的人", q17_opt4: "神秘的人", q17_opt5: "可靠稳定的人",
+            q18: "18. 你使用社交媒体来维持友谊吗？",
+            q18_opt1: "很多", q18_opt2: "适度", q18_opt3: "很少", q18_opt4: "从不",
+            q19: "19. 你有"最好的朋友"吗？",
+            q19_opt3: "我的伴侣", q19_opt4: "我的宠物",
+            q20: "20. 你的社交圈倾向于：",
+            q20_opt1: "扩大", q20_opt2: "保持稳定", q20_opt3: "缩小",
+            work_title: "💼 你的职业生活",
+            q_range_21_30: "问题 21-30",
+            q21: "21. 你的职业状态是什么？",
+            q21_opt1: "雇员", q21_opt2: "自由职业", q21_opt3: "学生", q21_opt4: "求职中", q21_opt5: "退休",
+            q22: "22. 你每月净收入大约是多少？",
+            q22_opt1: "少于1000欧元", q22_opt5: "超过5000欧元",
+            q23: "23. 你对目前工作满意吗？（1-10分）",
+            q24: "24. 你与同事的关系是：",
+            q24_opt1: "极好", q24_opt2: "良好", q24_opt3: "中立", q24_opt4: "紧张", q24_opt5: "有毒",
+            q25: "25. 你目前的动力水平：",
+            q26: "26. 你在你的学习/梦想领域工作吗？",
+            q26_opt1: "是的，完全", q26_opt2: "或多或少", q26_opt3: "完全没有",
+            q27: "27. 你的上级是：",
+            q27_opt1: "导师", q27_opt2: "还可以", q27_opt3: "缺席", q27_opt4: "难相处",
+            q28: "28. 你觉得自己5年内会换工作吗？",
+            q28_opt1: "肯定会", q28_opt2: "可能会", q28_opt3: "不太可能", q28_opt4: "永远不会",
+            q29: "29. 你的工作与生活平衡：",
+            q30: "30. 你在工作中感到被重视吗？",
+            q30_opt1: "非常被重视", q30_opt2: "适度", q30_opt3: "很少", q30_opt4: "完全没有",
+            love_title: "💕 你的感情生活",
+            q_range_31_40: "问题 31-40",
+            q31: "31. 你的感情状态是什么？",
+            q31_opt1: "已婚/同居", q31_opt2: "恋爱中", q31_opt3: "单身", q31_opt4: "很复杂", q31_opt5: "最近分手",
+            q32: "32. 你处于这种情况多久了？",
+            q32_opt1: "不到6个月", q32_opt2: "6个月-2年", q32_opt3: "2-5年", q32_opt4: "5-10年", q32_opt5: "超过10年",
+            q33: "33. 你当前（或上一段）关系带给你：",
+            q33_opt1: "成就感", q33_opt2: "安全感", q33_opt3: "激情", q33_opt4: "痛苦", q33_opt5: "没什么",
+            q34: "34. 你对爱情的信任度：",
+            q35: "35. 你曾经不忠过吗？",
+            q35_opt3: "想过",
+            q36: "36. 你的理想伴侣首先应该是：",
+            q36_opt1: "稳定可靠", q36_opt2: "有野心", q36_opt3: "风趣轻松", q36_opt4: "知识分子", q36_opt5: "充满激情",
+            q37: "37. 你们关系中的沟通是：",
+            q37_opt1: "极好", q37_opt2: "良好", q37_opt3: "困难", q37_opt4: "不存在",
+            q38: "38. 你梦想着：",
+            q38_opt1: "结婚", q38_opt2: "有孩子", q38_opt3: "自由", q38_opt4: "遇见某人", q38_opt5: "重建",
+            q39: "39. 你与身体/亲密的关系：",
+            q40: "40. 你过去的关系大多是：",
+            q40_opt1: "持久的", q40_opt2: "短暂的", q40_opt3: "有毒的", q40_opt4: "激烈但短暂",
+            wellbeing_title: "🌿 你的幸福感和环境",
+            q_range_41_50: "问题 41-50",
+            q41: "41. 你的总体压力水平：",
+            q42: "42. 你的睡眠质量：",
+            q42_opt1: "极好", q42_opt2: "良好", q42_opt3: "一般", q42_opt4: "差",
+            q43: "43. 你经常运动吗？",
+            q43_opt1: "每天", q43_opt2: "每周", q43_opt3: "偶尔", q43_opt4: "从不",
+            q44: "44. 你的生活环境是：",
+            q44_opt1: "城市", q44_opt2: "郊区", q44_opt3: "乡村", q44_opt4: "国外",
+            q45: "45. 你感到住在那里安全吗？",
+            q45_opt1: "非常安全", q45_opt2: "适度", q45_opt3: "很少", q45_opt4: "完全不",
+            q46: "46. 你与金钱的关系：",
+            q46_opt1: "我是储蓄者", q46_opt2: "容易花钱", q46_opt3: "我有债务", q46_opt4: "我投资",
+            q47: "47. 你在日常生活中感到自由吗？（1-10分）",
+            q48: "48. 你有正在进行的重要项目吗？",
+            q48_opt1: "职业", q48_opt2: "个人", q48_opt3: "没有", q48_opt4: "多个",
+            q49: "49. 你的灵性/人生哲学：",
+            q49_opt1: "宗教", q49_opt2: "灵性", q49_opt3: "不可知论", q49_opt4: "无神论", q49_opt5: "哲学家",
+            q50: "50. 如果你明天可以改变一件事，会是：",
+            q50_opt1: "我的工作", q50_opt2: "我的住所", q50_opt3: "我的关系", q50_opt4: "我的健康", q50_opt5: "我的财务", q50_opt6: "没什么，一切都好",
+            btn_generate: "生成我的详细预测",
+            load_1: "计算你的完整本命盘...",
+            load_2: "分析5年行星过境...",
+            load_3: "生成个性化叙述报告...",
+            your_future: "你的详细未来",
+            report_generated: "报告生成于",
+            sun: "太阳", moon: "月亮", ascendant: "上升星座",
+            astro_map: "🌟 你的个人星图",
+            report_5y: "📋 5年预测报告",
+            report_desc: "本报告由我们的AI通过交叉分析你的完整本命盘和从50个问题中提取的心理档案生成。",
+            pred_work_title: "事业与财务",
+            pred_love_title: "爱情与关系",
+            pred_family_title: "家庭与住所",
+            pred_friends_title: "朋友与社交生活",
+            pred_wellbeing_title: "幸福感、健康与环境",
+            premium_title: "👑 10年愿景与改进计划",
+            premium_desc: "解锁完整的长期分析并获得个性化行动计划。",
+            pred_10y_title: "详细的十年愿景",
+            pred_suggestions_title: "个性化行动计划",
+            pred_warnings_title: "警报与关键时期",
+            premium_price_text: "无限访问完整报告<br>安全的一次性付款",
+            btn_unlock: "立即解锁",
+            btn_restart: "🔄 新预测",
+            signs: ['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座'],
+            planets: {'Soleil':'太阳','Lune':'月亮','Mercure':'水星','Venus':'金星','Mars':'火星','Jupiter':'木星','Saturne':'土星','Uranus':'天王星','Neptune':'海王星','Pluton':'冥王星'},
+            planetDesc: {'Soleil':'你的本质','Lune':'你的情感','Mercure':'你的沟通','Venus':'你的爱','Mars':'你的行动','Jupiter':'你的扩张','Saturne':'你的挑战','Uranus':'你的突破','Neptune':'你的梦想','Pluton':'你的转变'},
+            signTraits: {
+                '白羊座':{e:'火',t:'冲动、勇敢、开拓者',c:'耐心'},
+                '金牛座':{e:'土',t:'稳定、感性、坚持不懈',c:'适应'},
+                '双子座':{e:'风',t:'好奇、适应性强、善于沟通',c:'专注'},
+                '巨蟹座':{e:'水',t:'直觉、保护、情感丰富',c:'放手'},
+                '狮子座':{e:'火',t:'有魅力、有创意、忠诚',c:'谦逊'},
+                '处女座':{e:'土',t:'分析、乐于助人、完美主义',c:'接受'},
+                '天秤座':{e:'风',t:'外交、审美、公正',c:'决策'},
+                '天蝎座':{e:'水',t:'强烈、战略、变革',c:'宽恕'},
+                '射手座':{e:'火',t:'爱冒险、哲学、乐观',c:'承诺'},
+                '摩羯座':{e:'土',t:'有野心、自律、务实',c:'自发'},
+                '水瓶座':{e:'风',t:'原创、人道、独立',c:'亲密'},
+                '双鱼座':{e:'水',t:'富有同情心、想象力、灵性',c:'界限'}
+            },
+            date_pred: "{months}个月内",
+            date_spring: "{year}年春季",
+            date_autumn: "{year}年秋季",
+            date_year: "{year}年",
+            alert_burnout: "幸福感红色警报",
+            consolidation: "自然巩固",
+            evolution: "必要进化",
+            turbulence: "职业动荡",
+            preparation: "准备",
+            alert: "警报",
+            period_critical: "关键时期",
+            period_favorable: "有利时期",
+            period_intense: "紧张时期"
+        }
+    };
+
+
+    let currentLang = 'fr';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        updatePageLanguage();
+    }
+
+    function t(key, replacements = {}) {
+        const dict = i18n[currentLang];
+        let text = dict[key] || key;
+        for (const [k, v] of Object.entries(replacements)) {
+            text = text.replace(`{${k}}`, v);
+        }
+        return text;
+    }
+
+    function updatePageLanguage() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.dataset.i18n;
+            el.textContent = t(key);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.dataset.i18nPlaceholder;
+            el.placeholder = t(key);
+        });
+        document.documentElement.lang = currentLang;
+    }
+
+    // ==================== DATA & STATE ====================
+    const answers = {};
+    let astroData = {};
+    let userAge = 0;
+
+    // ==================== UI HELPERS ====================
+    function createStars() {
+        const container = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.setProperty('--duration', (Math.random() * 4 + 2) + 's');
+            container.appendChild(star);
+        }
+    }
+    createStars();
+
+    function nextStep(stepId) {
+        document.querySelectorAll('.card, #step-results').forEach(el => el.classList.add('hidden'));
+        const target = document.getElementById(stepId);
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectOption(btn, question, value) {
+        answers[question] = value;
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+
+    function updateSlider(slider, displayId) {
+        document.getElementById(displayId).textContent = slider.value + '/10';
+        answers[slider.id] = parseInt(slider.value);
+    }
+
+    function validateIdentity() {
+        const pseudo = document.getElementById('pseudo').value.trim();
+        const birthdate = document.getElementById('birthdate').value;
+        const birthtime = document.getElementById('birthtime').value;
+        const birthplace = document.getElementById('birthplace').value.trim();
+
+        if (!pseudo || !birthdate || !birthtime || !birthplace) {
+            alert(t('fill_required'));
+            return;
+        }
+        if (!answers.gender) {
+            alert(t('select_gender'));
+            return;
+        }
+
+        const birth = new Date(birthdate);
+        const today = new Date();
+        userAge = today.getFullYear() - birth.getFullYear();
+        const m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) userAge--;
+
+        answers.pseudo = pseudo;
+        answers.birthdate = birthdate;
+        answers.birthtime = birthtime;
+        answers.birthplace = birthplace;
+
+        nextStep('step-past');
+    }
+
+    // ==================== ASTRO ENGINE ====================
+    function calculateAstro(birthdate, birthtime) {
+        const date = new Date(birthdate + 'T' + birthtime);
+        const jd = (date.getTime() / 86400000) + 2440587.5;
+
+        const planets = {
+            'Soleil': { color: '#fbbf24', speed: 0.9856, base: 280.46, size: 18, symbol: '☉' },
+            'Lune': { color: '#e2e8f0', speed: 13.1764, base: 218.32, size: 16, symbol: '☽' },
+            'Mercure': { color: '#a78bfa', speed: 4.0923, base: 252.25, size: 12, symbol: '☿' },
+            'Venus': { color: '#f472b6', speed: 1.6021, base: 181.98, size: 14, symbol: '♀' },
+            'Mars': { color: '#ef4444', speed: 0.5240, base: 355.43, size: 13, symbol: '♂' },
+            'Jupiter': { color: '#d97706', speed: 0.0831, base: 34.35, size: 20, symbol: '♃' },
+            'Saturne': { color: '#fbbf24', speed: 0.0334, base: 50.08, size: 18, symbol: '♄' },
+            'Uranus': { color: '#22d3ee', speed: 0.0117, base: 314.05, size: 16, symbol: '♅' },
+            'Neptune': { color: '#3b82f6', speed: 0.0060, base: 304.35, size: 16, symbol: '♆' },
+            'Pluton': { color: '#a855f7', speed: 0.0040, base: 238.93, size: 12, symbol: '♇' }
+        };
+
+        const results = {};
+        for (const [name, data] of Object.entries(planets)) {
+            let lon = (data.base + data.speed * (jd - 2451545.0)) % 360;
+            if (lon < 0) lon += 360;
+            const perturbation = Math.sin(jd * 0.01 + data.base) * 2;
+            lon = (lon + perturbation) % 360;
+
+            results[name] = {
+                longitude: lon,
+                sign: getZodiacSign(lon),
+                house: Math.floor(lon / 30) + 1,
+                color: data.color,
+                size: data.size,
+                symbol: data.symbol,
+                degree: Math.floor(lon % 30),
+                minutes: Math.floor((lon % 30 - Math.floor(lon % 30)) * 60)
+            };
+        }
+        return results;
+    }
+
+    function getZodiacSign(degree) {
+        return t('signs')[Math.floor(degree / 30)];
+    }
+
+    function getAscendant(birthdate, birthtime) {
+        const hour = parseInt(birthtime.split(':')[0]);
+        return t('signs')[Math.floor((hour + new Date(birthdate).getMonth()) / 2) % 12];
+    }
+
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function generateRichParagraph(templates, context) {
+        let text = pick(templates);
+        text = text.replace(/\{(\w+)\}/g, (match, key) => context[key] || match);
+        return text;
+    }
+
+    // ==================== PREDICTION GENERATORS ====================
+    function generateWorkPrediction(sun, moon, asc, mars, jupiter, saturne) {
+        const sat = answers.q23 || 5;
+        const mot = answers.q25 || 5;
+        const change = answers.q28;
+        const income = answers.q22;
+        const val = answers.q30;
+        const eq = answers.q29 || 5;
+        const sup = answers.q27;
+        const align = answers.q26;
+        const col = answers.q24;
+        const st = t('signTraits')[sun];
+
+        let paragraphs = [];
+        const ctx = { sun, marsSign: mars.sign, saturneSign: saturne.sign, jupiterSign: jupiter.sign, mercureSign: astroData['Mercure'].sign, st };
+        paragraphs.push('<p>' + generateRichParagraph(t('work_openers'), ctx) + '</p>');
+
+        let current = `<p>${t('current_situation')} `;
+        if (sat >= 7 && mot >= 7) {
+            current += `${t('phase_consolidation')} (${sat}/10) ${t('combined_with')} ${t('strong_motivation')} (${mot}/10). `;
+            if (change === 'certain' || change === 'probable') {
+                current += `${t('inner_call_change')} <span class="date-pred">${t('date_pred', {months: '18-24'})}</span>. `;
+                if (align === 'non') current += `${t('closer_to_passion')}`;
+                else current += `${t('climb_higher')}`;
+            } else {
+                current += `${t('stay_domain')} <span class="date-pred">${t('date_pred', {months: '12-18'})}</span>. `;
+            }
+            current += `${t('income_growth')} <span class="highlight">25-40%</span>.</p>`;
+        } else if (sat <= 4 || mot <= 4) {
+            current += `${t('turbulence_zone')} (${sat}/10) ${t('and_or')} (${mot}/10). `;
+            if (change === 'certain' || change === 'probable') {
+                current += `${t('change_necessary')} `;
+                if (answers.q21 === 'chomeur') current += `${t('find_soon')} <span class="date-pred">${t('date_pred', {months: '6-9'})}</span>. `;
+                else current += `${t('transition_period')} <span class="date-pred">${t('date_pred', {months: '3-8'})}</span>. `;
+            } else {
+                current += `${t('hesitate_move')} ${t('forced_hand')} <span class="date-pred">${t('date_pred', {months: '24'})}</span>. `;
+            }
+            current += `</p>`;
+        } else {
+            current += `${t('constructive_questioning')} `;
+            current += `${t('next_18_months')} `;
+            current += `${t('stable_finances')}</p>`;
+        }
+        paragraphs.push(current);
+
+        let env = `<p>${t('work_environment')} `;
+        if (col === 'toxique' || col === 'tendue') {
+            env += `${t('toxic_weight')} <span class="highlight">{moon}</span>. `;
+            env = env.replace('{moon}', moon);
+            env += `${t('confrontation_coming')} <span class="date-pred">${t('date_pred', {months: '8-14'})}</span>. `;
+        } else if (col === 'excellente' || col === 'bonne') {
+            env += `${t('colleagues_asset')} `;
+            env += `${t('ally_opportunity')} <span class="date-pred">${t('date_pred', {months: '10-16'})}</span>. `;
+        } else {
+            env += `${t('functional_distance')}`;
+        }
+        if (sup === 'mentor') env += `${t('mentor_precious')}`;
+        else if (sup === 'tyrannique') env += `${t('manager_brake')} <span class="date-pred">${t('date_pred', {months: '18'})}</span>. `;
+        env += `</p>`;
+        paragraphs.push(env);
+
+        let fin = `<p>${t('financial_outlook')} `;
+        if (income === 'moins1000' || income === '1000-2000') {
+            fin += `${t('precarious_now')} <span class="highlight">${t('significant_improvement')}</span>. `;
+            fin += `${t('reach_comfort')} <span class="date-pred">${t('date_pred', {months: '24-36'})}</span>. `;
+        } else if (income === 'plus5000') {
+            fin += `${t('comfortable_income')} `;
+            fin += `${t('diversify_sources')}`;
+        } else {
+            fin += `${t('average_income')} <span class="highlight">15-25%</span>. `;
+            fin += `${t('unexpected_boost')} <span class="date-pred">${t('date_pred', {months: '14-20'})}</span>. `;
+        }
+        if (answers.q46 === 'endette') fin += `${t('prioritize_debt')} <span class="date-pred">${t('date_autumn', {year: '2027'})}</span>. `;
+        else if (answers.q46 === 'invest') fin += `${t('investment_sense')} <span class="date-pred">${t('date_spring', {year: '2027'})}</span>. `;
+        fin += `</p>`;
+        paragraphs.push(fin);
+
+        let close = `<p>${t('horizon_5y')} `;
+        if (change === 'certain' || (sat <= 4 && mot <= 4)) {
+            close += `${t('different_activity')} <span class="highlight">${t('reinvention_role')}</span>. `;
+        } else {
+            close += `${t('recognized_reference')} <span class="highlight">${t('internal_evolution')}</span>. `;
+        }
+        close += `${t('year_2028')} <span class="highlight">2028</span> ${t('career_turning_point')}</p>`;
+        paragraphs.push(close);
+
+        return paragraphs.join('');
+    }
+
+    function generateLovePrediction(sun, moon, venus, mars) {
+        const status = answers.q31;
+        const trust = answers.q34 || 5;
+        const duration = answers.q32;
+        const quality = answers.q33;
+        const comm = answers.q37;
+        const dream = answers.q38;
+        const body = answers.q39 || 5;
+        const past = answers.q40;
+        const ideal = answers.q36;
+        const st = t('signTraits')[sun];
+
+        let paragraphs = [];
+        const ctx = { venusSign: venus.sign, moon, marsSign: mars.sign, sun, st, ideal: ideal || t('stable') };
+        paragraphs.push('<p>' + generateRichParagraph(t('love_openers'), ctx) + '</p>');
+
+        let current = `<p>`;
+        if (status === 'celib' || status === 'separe') {
+            current += `${t('celibacy_preparation')} `;
+            if (trust >= 7) {
+                current += `${t('trust_asset')} (${trust}/10). `;
+                current += `${t('significant_encounter')} <span class="date-pred">${t('date_pred', {months: '8-15'})}</span>. `;
+                current += `${t('different_from_usual')}`;
+            } else {
+                current += `${t('mistrust_understandable')} (${trust}/10). `;
+                current += `${t('encounter_will_come')} `;
+                current += `${t('therapeutic_work')} <span class="date-pred">${t('date_pred', {months: '6-12'})}</span>. `;
+            }
+            if (dream === 'rencontre') current += `${t('desire_accelerates')}`;
+            if (dream === 'liberte') current += `${t('freedom_legitimate')}`;
+        } else if (status === 'marie' || status === 'relation') {
+            const years = duration || '6m-2a';
+            current += `${t('reevaluation_phase')} `;
+            if (quality === 'tourmente' || quality === 'rien') {
+                current += `${t('relationship_no_longer_nourishes')} `;
+                current += `${t('forced_clarification')} <span class="date-pred">${t('date_pred', {months: '12-18'})}</span>. `;
+                if (comm === 'excellente' || comm === 'bonne') current += `${t('peaceful_separation')}`;
+                else current += `${t('painful_confrontations')}`;
+            } else if (quality === 'epanouissement' || quality === 'securite') {
+                current += `${t('solid_bases')} `;
+                current += `${t('routine_threatens')} `;
+                current += `${t('common_project')} <span class="date-pred">${t('date_pred', {months: '24'})}</span>. `;
+                if (dream === 'enfants') current += `${t('fertile_period')} <span class="date-pred">${t('date_spring', {year: '2027'})}</span>. `;
+            } else {
+                current += `${t('intense_passion')} `;
+                current += `${t('choose_transform')} <span class="date-pred">${t('date_pred', {months: '18'})}</span>. `;
+            }
+        } else {
+            current += `${t('complicated_ambivalence')} `;
+            current += `${t('forced_decision')} <span class="date-pred">${t('date_pred', {months: '6-10'})}</span>. `;
+        }
+        current += `</p>`;
+        paragraphs.push(current);
+
+        let intimacy = `<p>${t('physical_intimacy')} `;
+        if (body >= 7) {
+            intimacy += `${t('body_connection')} `;
+            intimacy += `${t('attract_authentic')}`;
+        } else if (body <= 4) {
+            intimacy += `${t('body_conflict')} `;
+            intimacy += `${t('body_work')} <span class="date-pred">${t('date_pred', {months: '12'})}</span>. `;
+        } else {
+            intimacy += `${t('exploration_phase')}`;
+        }
+        if (answers.q35 === 'oui') intimacy += `${t('infidelity_pattern')}`;
+        intimacy += `</p>`;
+        paragraphs.push(intimacy);
+
+        let future = `<p>${t('at_5_years')} `;
+        if (status === 'celib' || status === 'separe') {
+            if (trust >= 6) future += `${t('in_couple')} `;
+            else future += `${t('chosen_solitude')} `;
+        } else if ((quality === 'tourmente' || quality === 'rien') && (comm === 'difficile' || comm === 'inexistante')) {
+            future += `${t('out_of_relationship')} `;
+        } else {
+            future += `${t('deeper_commitment')} `;
+        }
+        future += ` ${t('year_2029')} <span class="highlight">2029</span> ${t('love_turning_point')}</p>`;
+        paragraphs.push(future);
+
+        return paragraphs.join('');
+    }
+
+    function generateFamilyPrediction(sun, moon, saturne) {
+        const childhood = answers.q1;
+        const freq = answers.q4;
+        const hasChildren = answers.q5;
+        const mom = answers.q7;
+        const dad = answers.q8;
+        const moved = answers.q9;
+        const emotion = answers.q10;
+        const trauma = answers.q6 || 5;
+
+        let paragraphs = [];
+        let childhoodText = childhood === 'heureuse' || childhood === 'stable' ? t('stable_childhood') : t('difficult_childhood');
+        const ctx = { moon, saturneSign: saturne.sign, childhoodText };
+        paragraphs.push('<p>' + generateRichParagraph(t('family_openers'), ctx) + '</p>');
+
+        let rel = `<p>${t('current_family_relations')} `;
+        if (mom === 'inexistante' || dad === 'inexistante') {
+            rel += `${t('absent_parent_void')} `;
+            if (emotion === 'paix') rel += `${t('made_peace')}`;
+            else rel += `${t('unresolved_void')} <span class="date-pred">${t('date_pred', {months: '12'})}</span>. `;
+        } else if (mom === 'tendue' || dad === 'tendue') {
+            rel += `${t('parent_tensions')} <span class="date-pred">${t('date_pred', {months: '12-18'})}</span>. `;
+            rel += `${t('set_boundaries')}`;
+        } else {
+            rel += `${t('healthy_links')} `;
+        }
+        if (freq === 'rare') rel += `${t('distance_intensifies')}`;
+        rel += `</p>`;
+        paragraphs.push(rel);
+
+        let children = `<p>${t('descendance_question')} `;
+        if (hasChildren === 'projet' || hasChildren === 'attend') {
+            children += `${t('child_major_turning')} <span class="highlight">${t('major_turning')}</span>. `;
+            children += `${t('favorable_period')} <span class="date-pred">${t('date_autumn', {year: '2026'})} - ${t('date_spring', {year: '2027'})}</span>. `;
+        } else if (hasChildren === 'oui') {
+            children += `${t('children_key_phase')} `;
+            children += `${t('exceptional_presence')} <span class="date-pred">${t('date_pred', {months: '36'})}</span>. `;
+        } else {
+            children += `${t('no_child_yet')} `;
+            if (answers.q5 === 'non' && (answers.q38 === 'enfants' || answers.q38 === 'mariage')) {
+                children += `${t('latent_desire')} <span class="date-pred">${t('date_pred', {months: '24-36'})}</span>. `;
+            } else {
+                children += `${t('chosen_family')}`;
+            }
+        }
+        children += `</p>`;
+        paragraphs.push(children);
+
+        let home = `<p>${t('domestic_environment')} `;
+        if (moved === 'etranger') home += `${t('expatriation_continues')} <span class="date-pred">${t('date_pred', {months: '24-48'})}</span>. `;
+        else if (moved === 'oui') home += `${t('already_left')} <span class="date-pred">${t('date_pred', {months: '36'})}</span>. `;
+        else home += `${t('stayed_close')} `;
+        if (answers.q50 === 'logement') home += `${t('housing_desire')} <span class="date-pred">${t('date_pred', {months: '8-14'})}</span>. `;
+        home += `</p>`;
+        paragraphs.push(home);
+
+        return paragraphs.join('');
+    }
+
+    function generateFriendsPrediction(sun, moon) {
+        const count = answers.q11;
+        const support = answers.q14 || 5;
+        const trend = answers.q20;
+        const betray = answers.q15;
+        const best = answers.q19;
+        const desc = answers.q17;
+        const social = answers.q18;
+        const st = t('signTraits')[sun];
+
+        let paragraphs = [];
+        let descText = desc === 'leader' ? t('leader_text') : desc === 'conseiller' ? t('advisor_text') : desc === 'drole' ? t('funny_text') : t('reliable_text');
+        const ctx = { sun, desc: desc || 'balanced', descText, st, mercureSign: astroData['Mercure'].sign };
+        paragraphs.push('<p>' + generateRichParagraph(t('friends_openers'), ctx) + '</p>');
+
+        let circle = `<p>${t('current_circle')} `;
+        if (trend === 'reduire' || count === '0-2') {
+            circle += `${t('purification_phase')} <span class="highlight">${t('social_purification')}</span>. `;
+            circle += `${t('distillation')}`;
+        } else if (trend === 'grandir') {
+            circle += `${t('new_encounters')} `;
+            circle += `${t('superficiality_warning')}`;
+        } else {
+            circle += `${t('stable_composition')} `;
+            circle += `${t('friendship_crisis')} <span class="date-pred">${t('date_pred', {months: '12-20'})}</span>. `;
+        }
+        circle = circle.replace('{count}', count || 'few');
+        if (betray === 'oui') circle += `${t('recent_betrayal_effect')}`;
+        circle += `</p>`;
+        paragraphs.push(circle);
+
+        let supportText = `<p>${t('perceived_support')} (${support}/10) `;
+        if (support >= 7) {
+            supportText += `${t('support_pillar')} `;
+            supportText += `${t('friend_crisis_coming')}`;
+        } else if (support <= 4) {
+            supportText += `${t('insufficient_support')} `;
+            supportText += `${t('need_help_coming')} <span class="date-pred">${t('date_pred', {months: '6-12'})}</span>. `;
+        } else {
+            supportText += `${t('correct_support')} `;
+            supportText += `${t('acquaintance_to_friend')}`;
+        }
+        if (best === 'conjoint') supportText += `${t('partner_best_friend')}`;
+        supportText += `</p>`;
+        paragraphs.push(supportText);
+
+        let future = `<p>${t('in_5_years_social')} `;
+        if (social === 'tres') future += `${t('social_media_intensive')}`;
+        future += `${t('more_selective')} ${t('true_friendship_measure')}</p>`;
+        paragraphs.push(future);
+
+        return paragraphs.join('');
+    }
+
+    function generateWellbeingPrediction(sun, moon, saturne) {
+        const stress = answers.q41 || 5;
+        const sleep = answers.q42;
+        const sport = answers.q43;
+        const env = answers.q44;
+        const security = answers.q45;
+        const freedom = answers.q47 || 5;
+        const healthWish = answers.q50;
+        const st = t('signTraits')[sun];
+
+        let paragraphs = [];
+        let stressText = stress >= 7 ? `${t('high_stress')} (${stress}/10)` : stress <= 3 ? `${t('low_stress')}` : `${t('moderate_stress')}`;
+        const ctx = { saturneSign: saturne.sign, moon, stressText, marsSign: astroData['Mars'].sign, sun, st };
+        paragraphs.push('<p>' + generateRichParagraph(t('wellbeing_openers'), ctx) + '</p>');
+
+        let body = `<p>${t('physical_plane')} `;
+        if (sleep === 'mauvaise' && stress >= 7) {
+            body += `${t('red_alert')} <span class="highlight">${t('alert_burnout')}</span>. `;
+            body += `${t('without_intervention')} <span class="date-pred">${t('date_pred', {months: '3-6'})}</span>. `;
+            body += `${t('sleep_ritual')}`;
+        } else if (sport === 'jamais' && (sleep === 'mauvaise' || sleep === 'moyenne')) {
+            body += `${t('no_sport_poor_sleep')} `;
+            body += `${t('twenty_minutes_walk')} <span class="date-pred">${t('date_pred', {months: '4'})}</span>. `;
+        } else if (sport === 'quotidien' || sport === 'hebdo') {
+            body += `${t('regular_sport')} `;
+            body += `${t('add_relaxation')}`;
+        } else {
+            body += `${t('mixed_signals')}`;
+        }
+        if (healthWish === 'sante') body += `${t('health_priority')}`;
+        body += `</p>`;
+        paragraphs.push(body);
+
+        let mind = `<p>${t('psychological_plane')} `;
+        if (freedom >= 8) {
+            mind += `${t('inner_freedom_shield')} `;
+            mind += `${t('protection_depression')}`;
+        } else if (freedom <= 4) {
+            mind += `${t('feel_imprisoned')} `;
+            mind += `${t('courageous_choice')} <span class="date-pred">${t('date_pred', {months: '12'})}</span>. `;
+        } else {
+            mind += `${t('oscillate_freedom')} `;
+        }
+        if (answers.q49 === 'spirituel' || answers.q49 === 'religieux') mind += `${t('spiritual_anchor')}`;
+        mind += `</p>`;
+        paragraphs.push(mind);
+
+        let envText = `<p>${t('living_environment')} `;
+        if (env === 'urbain') {
+            envText += `${t('urban_stimulates')} `;
+            envText += `${t('need_retreat')}`;
+        } else if (env === 'rural') {
+            envText += `${t('rural_soothes')} `;
+            envText += `${t('isolation_risk')}`;
+        } else {
+            envText += `${t('acceptable_compromise')}`;
+        }
+        if (security === 'pas' || security === 'peu') envText += `${t('felt_insecurity')}`;
+        envText = envText.replace('{env}', env || 'current');
+        envText += `</p>`;
+        paragraphs.push(envText);
+
+        let close = `<p>${t('at_5_years_wellbeing')} `;
+        if (stress >= 7 && sleep === 'mauvaise' && sport === 'jamais') {
+            close += `${t('if_nothing_changes')} `;
+        } else if (stress <= 4 && sleep !== 'mauvaise' && (sport === 'hebdo' || sport === 'quotidien')) {
+            close += `${t('wellbeing_model')}`;
+        } else {
+            close += `${t('imperfect_balance')}`;
+        }
+        close += ` ${t('year_2028')} <span class="highlight">2028</span> ${t('health_turning_point')}</p>`;
+        paragraphs.push(close);
+
+        return paragraphs.join('');
+    }
+
+    function generatePremiumContent(sun, moon, asc, saturne) {
+        const age = userAge;
+        const satReturn = age < 30 ? 29 : 58;
+        const yearsToSat = satReturn - age;
+        const dict = i18n[currentLang];
+
+        let tenYears = `<p>${t('decade_horizon')} <span class="highlight">${t('saturn_return')}</span> (${satReturn} ${t('years_old')}). `;
+        tenYears += `${t('cycle_end')} `;
+        if (answers.q50 === 'rien') tenYears += `${t('current_satisfaction_good_omen')}`;
+        else tenYears += `${t('current_challenges_saturn_asks')} ${yearsToSat} ${t('years_to_resolve')}`;
+        tenYears += `</p><p>${t('financial_situation_10y')} <span class="highlight">${dict.q22 === 'plus5000' ? t('very_comfortable') : dict.q22 === 'moins1000' ? t('stabilized') : t('superior_40_60')}</span>. `;
+        tenYears += `${t('love_definitive_form')} `;
+        tenYears += `${t('social_circle_essential')} `;
+        tenYears += `</p><p>${t('existential_level')} <span class="highlight">${t('signTraits')[sun].t}</span> ${t('more_than_ever')}. ${t('urgency_dissipated')} ${t('you_will_be_free')}</p>`;
+
+        let suggestions = `<p><strong>1. ${t('pred_work_title')}:</strong> ${(answers.q23 || 5) < 6 ? t('explore_other_tracks') : t('capitalize_position')}</p>`;
+        suggestions += `<p><strong>2. ${t('pred_love_title')}:</strong> ${(answers.q34 || 5) < 5 ? t('work_self_esteem') : t('dont_take_for_granted')}</p>`;
+        suggestions += `<p><strong>3. ${t('pred_wellbeing_title')}:</strong> ${(answers.q43 === 'jamais') ? t('twenty_minutes_walk') : t('maintain_routine')}</p>`;
+        suggestions += `<p><strong>4. ${t('pred_work_title')} ${t('finances')}:</strong> ${(answers.q46 === 'depense') ? t('automatic_transfer') : t('diversify_investments')}</p>`;
+        suggestions += `<p><strong>5. ${t('spirituality_growth')}:</strong> ${t('ten_minutes_meditation')}</p>`;
+        suggestions += `<p><strong>6. ${t('pred_wellbeing_title')}:</strong> ${t('create_sanctuary')}</p>`;
+
+        let warnings = `<p>• <strong>${t('period_critical')}:</strong> ${t('next_birthday_critical')}</p>`;
+        warnings += `<p>• <strong>${t('pred_friends_title')}:</strong> ${t('toxic_person_detect')}</p>`;
+        warnings += `<p>• <strong>${t('pred_wellbeing_title')}:</strong> ${(answers.q41 || 5) > 7 ? t('nervous_system_overloaded') : t('watch_sleep_diet')}</p>`;
+        warnings += `<p>• <strong>${t('pred_work_title')} ${t('finances')}:</strong> ${t('avoid_risky_investment')}</p>`;
+        warnings += `<p>• <strong>${t('pred_love_title')}:</strong> ${answers.q35 === 'oui' ? t('betrayal_patterns') : t('external_temptation')}</p>`;
+        warnings += `<p>• <strong>${t('pred_family_title')}:</strong> ${t('unexpected_family_event')} <span class="date-pred">${t('date_pred', {months: '24-36'})}</span>.</p>`;
+
+        document.getElementById('pred-10y').innerHTML = tenYears;
+        document.getElementById('pred-suggestions').innerHTML = suggestions;
+        document.getElementById('pred-warnings').innerHTML = warnings;
+    }
+
+    // ==================== MAIN GENERATION ====================
+    function generateReport() {
+        for (let i = 6; i <= 50; i++) {
+            const el = document.getElementById('q' + i);
+            if (el && el.type === 'range') answers['q' + i] = parseInt(el.value);
+        }
+
+        astroData = calculateAstro(answers.birthdate, answers.birthtime);
+        const ascendant = getAscendant(answers.birthdate, answers.birthtime);
+
+        nextStep('step-loading');
+
+        const lines = [
+            [t('load_1'), t('load_2'), t('load_3')],
+            [t('crossing_psychological'), t('analyzing_50_answers'), t('identifying_patterns')],
+            [t('generating_narrative'), t('personalizing_predictions'), t('finalizing')]
+        ];
+        let phase = 0;
+        const interval = setInterval(() => {
+            if (phase < lines.length) {
+                document.getElementById('loading-line-1').textContent = lines[phase][0];
+                document.getElementById('loading-line-2').textContent = lines[phase][1];
+                document.getElementById('loading-line-3').textContent = lines[phase][2];
+                phase++;
+            }
+        }, 900);
+
+        setTimeout(() => {
+            clearInterval(interval);
+            displayResults(ascendant);
+        }, 3200);
+    }
+
+    function displayResults(ascendant) {
+        nextStep('step-results');
+
+        document.getElementById('result-pseudo').textContent = answers.pseudo;
+        const dateOpts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('result-date').textContent = new Date().toLocaleDateString(
+            currentLang === 'zh' ? 'zh-CN' : currentLang === 'ru' ? 'ru-RU' : currentLang === 'de' ? 'de-DE' : currentLang === 'it' ? 'it-IT' : currentLang === 'es' ? 'es-ES' : 'fr-FR', 
+            dateOpts
+        );
+
+        document.getElementById('meta-sun').textContent = astroData['Soleil'].sign;
+        document.getElementById('meta-moon').textContent = astroData['Lune'].sign;
+        document.getElementById('meta-asc').textContent = ascendant;
+        document.getElementById('meta-jup').textContent = astroData['Jupiter'].sign;
+
+        const chart = document.getElementById('astro-chart');
+        chart.innerHTML = '';
+        const centerX = 140, centerY = 140, radius = 110;
+
+        for (const [name, data] of Object.entries(astroData)) {
+            const angle = (data.longitude - 90) * (Math.PI / 180);
+            const x = centerX + radius * Math.cos(angle);
+            const y = centerY + radius * Math.sin(angle);
+
+            const planet = document.createElement('div');
+            planet.className = 'planet';
+            planet.style.left = x + 'px';
+            planet.style.top = y + 'px';
+            planet.style.background = data.color;
+            planet.style.width = data.size + 'px';
+            planet.style.height = data.size + 'px';
+            planet.title = `${data.symbol} ${t('planets')[name]} ${t('in')} ${data.sign} ${data.degree}°${data.minutes}' (${t('house')} ${data.house})`;
+            chart.appendChild(planet);
+        }
+
+        const grid = document.getElementById('astro-grid');
+        grid.innerHTML = '';
+        for (const [name, data] of Object.entries(astroData)) {
+            const item = document.createElement('div');
+            item.className = 'astro-item';
+            item.innerHTML = `<strong>${data.symbol} ${t('planets')[name]}</strong><span>${data.sign} — ${t('house')} ${data.house}<br>${data.degree}° ${data.minutes}'<br><em style="font-size:0.8rem; opacity:0.7;">${t('planetDesc')[name]}</em></span>`;
+            grid.appendChild(item);
+        }
+
+        const sun = astroData['Soleil'].sign;
+        const moon = astroData['Lune'].sign;
+        const venus = astroData['Venus'];
+        const mars = astroData['Mars'];
+        const jupiter = astroData['Jupiter'];
+        const saturne = astroData['Saturne'];
+
+        document.getElementById('pred-work').innerHTML = generateWorkPrediction(sun, moon, ascendant, mars, jupiter, saturne);
+        document.getElementById('pred-love').innerHTML = generateLovePrediction(sun, moon, venus, mars);
+        document.getElementById('pred-family').innerHTML = generateFamilyPrediction(sun, moon, saturne);
+        document.getElementById('pred-friends').innerHTML = generateFriendsPrediction(sun, moon);
+        document.getElementById('pred-wellbeing').innerHTML = generateWellbeingPrediction(sun, moon, saturne);
+
+        generatePremiumContent(sun, moon, ascendant, saturne);
+    }
+
+    function unlockPremium() {
+        const btn = document.querySelector('#premium-overlay .btn');
+        btn.textContent = t('processing');
+        btn.disabled = true;
+
+        setTimeout(() => {
+            document.getElementById('premium-overlay').style.display = 'none';
+            document.getElementById('premium-content').classList.remove('premium-lock');
+            document.getElementById('premium-content').style.filter = 'none';
+            document.getElementById('premium-content').style.pointerEvents = 'all';
+        }, 1500);
+    }
+    </script>
+</body>
+</html>
